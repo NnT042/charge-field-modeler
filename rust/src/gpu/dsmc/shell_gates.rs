@@ -2808,6 +2808,25 @@ fn report_deuteron() {
     // CFM_D_RDAMP damps w_perp.
     let l_spin: f64 = env("CFM_D_LSPIN", "0").parse().unwrap();
     let rdamp: f64 = env("CFM_D_RDAMP", "0").parse().unwrap();
+    // Doc §15.74 neutron axis rule TEST (off by default): CFM_D_NALIGN = k
+    // (1/tu) pulls each neutron's angular momentum toward the line of the
+    // stream it takes in from the other bodies' photons (momentum brought
+    // in, TALLY_SRC_IN, emitter tags of other bodies; averaged over
+    // CFM_D_NALIGN_T tu), parallel or antiparallel, whichever is nearer:
+    // dL = k L_s (s - a (a.s)) dt. Mathis nmr.pdf / nuc2.pdf: a pole is held
+    // by the stream channelled through it. 0 = off (bit-identical).
+    let nalign: f64 = env("CFM_D_NALIGN", "0").parse().unwrap();
+    let nalign_t: f64 = env("CFM_D_NALIGN_T", "10").parse().unwrap();
+    // CFM_D_NALIGN_SRC: how the stream line is found. "stream" (default):
+    // each source category's momentum is flipped onto the neutron's axis
+    // side before summing (photons entering the two poles travel opposite
+    // ways; summed raw they cancel along the axis and leave the sideways
+    // part). "sum": the raw sum (q74_a/b). "paxis": no measurement, the
+    // nearest proton's spin axis (the beam the neutron sits in; control).
+    let nalign_src = env("CFM_D_NALIGN_SRC", "stream");
+    // CFM_D_NALIGN_MODE: "turn" (default; axis turned directly toward the source), "torque" (a x s, use with CFM_D_RDAMP), "push" (q74_a-d, broken)
+    let nalign_mode = env("CFM_D_NALIGN_MODE", "turn");
+    let mut s_avg = vec![DVec3::ZERO; n];
     let mut q: Vec<glam::DQuat> = (0..n)
         .map(|b| glam::DQuat::from_rotation_arc(DVec3::Z, custom_axes.as_ref().map(|a| a[b]).unwrap_or(ors[b].spin_axis())))
         .collect();
@@ -2818,7 +2837,7 @@ fn report_deuteron() {
     // outward means it comes apart.
     let freeze = env("CFM_D_FREEZE", "0") == "1";
     let mut l_ang: Vec<DVec3> = (0..n).map(|b| q[b] * DVec3::Z * l_spin).collect();
-    println!("rotation: inertia {inertia:e}, L_spin {l_spin:e}, damp {rdamp}");
+    println!("rotation: inertia {inertia:e}, L_spin {l_spin:e}, damp {rdamp}, neutron align {nalign} over {nalign_t} tu, source {nalign_src}, mode {nalign_mode}");
     println!("layout {layout}: orients {ors:?}, start {:?}", x.iter().map(|p| (p.x, p.y, p.z)).collect::<Vec<_>>());
     let mut v = vec![DVec3::ZERO; n];
     let is_e: Vec<bool> = classes.iter().map(|c| *c == "electron").collect();
@@ -2938,6 +2957,47 @@ fn report_deuteron() {
                 let jr = jr - a * jr.dot(a);
                 twin[b] += jr;
                 l_ang[b] += jr;
+                if nalign > 0.0 && classes[b] == "neutron" && !t.src_in.is_empty() {
+                    let mut sv = DVec3::ZERO;
+                    for c in 0..20 {
+                        let tag = c / 4;
+                        if tag == 0 || tag == b + 1 {
+                            continue;
+                        }
+                        let i = (b * 20 + c) * 6;
+                        let vc = DVec3::new(t.src_in[i] as f64, t.src_in[i + 1] as f64, t.src_in[i + 2] as f64);
+                        sv += if nalign_src == "sum" || vc.dot(a) >= 0.0 { vc } else { -vc };
+                    }
+                    if nalign_src == "paxis" {
+                        let near = (0..n).filter(|&k| classes[k] == "proton").min_by(|&i, &k| (x[i] - x[b]).length().total_cmp(&(x[k] - x[b]).length()));
+                        sv = near.map(|k| q[k] * DVec3::Z).unwrap_or(DVec3::ZERO);
+                    }
+                    let f = (dt / nalign_t).min(1.0);
+                    s_avg[b] = s_avg[b] * (1.0 - f) + sv * f;
+                    let sh = s_avg[b].normalize_or_zero();
+                    let sh = if sh.dot(a) < 0.0 { -sh } else { sh };
+                    match nalign_mode.as_str() {
+                        // q74_a-d form: L added along the target. Toy test
+                        // (no field) drives the axis out to 90 deg: a
+                        // follower torque that pumps the tumble.
+                        "push" => l_ang[b] += (sh - a * sh.dot(a)) * nalign * l_spin * dt,
+                        // Conservative aligning torque (potential -a.s):
+                        // precesses about s, needs CFM_D_RDAMP to settle.
+                        "torque" => l_ang[b] += a.cross(sh) * nalign * l_spin * dt,
+                        // Direct turn of the axis (and L with it) toward s
+                        // at rate nalign per radian of misalignment.
+                        _ => {
+                            let ax = a.cross(sh);
+                            let s = ax.length();
+                            if s > 1e-12 {
+                                let r = glam::DQuat::from_axis_angle(ax / s, nalign * s.min(1.0).asin() * dt);
+                                q[b] = (r * q[b]).normalize();
+                                l_ang[b] = r * l_ang[b];
+                            }
+                        }
+                    }
+                }
+                let a = q[b] * DVec3::Z;
                 // Damping acts on the tumble part of L only.
                 let lperp = l_ang[b] - a * l_ang[b].dot(a);
                 l_ang[b] -= lperp * rdamp * dt;

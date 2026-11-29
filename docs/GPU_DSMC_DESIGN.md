@@ -6128,6 +6128,61 @@ it may not). Funnel and edge aim stay test knobs, off by default.
 
 Files: reference/tc73 (q73_a..f, q73e*.sh, progress files), scripts/isabelle/queue73.
 
+### 15.74 tc74: a neutron axis rule (2026-11-28, both machines)
+
+**Idea.** In Mathis's neutron the charge channel runs pole to pole (nmr.pdf, nuc2.pdf), so in a chain the
+neutron's axis should line up with the stream through it. tc73 found that the neutron axes stay on lab z while
+the chain line swings after the proton's axis. The test: let each neutron's axis turn toward a target direction s
+at rate κ. This is a test knob only, off by default:
+
+- `CFM_D_NALIGN=κ` (0 = off) sets the rate.
+- `CFM_D_NALIGN_T` (10 tu) is the averaging time for s.
+- `CFM_D_NALIGN_SRC` picks s:
+  - `stream`: the source tally's other-body momentum into the neutron, each category flipped onto the axis side before summing.
+  - `sum`: the raw sum.
+  - `paxis`: the nearest proton's spin axis (the control).
+- `CFM_D_NALIGN_MODE` picks how the turn is applied:
+  - `turn` (default): turns q and L directly toward s at rate κ per radian of misalignment.
+  - `torque`: a conservative torque a×s, which needs CFM_D_RDAMP to settle.
+  - `push`: the first, faulty form.
+
+All runs: free n-p-n, aim 1 → edge −1, seed 49344, 1200 tu.
+
+**The first form was faulty (q74_a–d).** `push` added L along the target, (s − a(s·a))·κ·L_s. Under the gyro
+update (ω = L⊥/I, axial part reset to L_s) that does not pull the axis in. It acts as a follower torque that pumps
+the tumble: the toy (reference/tc74/gyro_toy.py, no field) takes a 17° tilt to 65° by 240 tu and to 90° by
+600 tu. The aligning torque is a×s (from the potential −a·s), and it precesses without damping. Every `push` run
+shows the fault:
+
+- q74_a (sum, κ 0.05, stopped ~700 tu): neutrons 64° from the line by 100 tu; the proton slid out and the chain came apart.
+- q74_b (sum, κ 0.01): neutrons to 75° by 600 tu; apart by ~450 tu.
+- q74_c (stream, κ 0.02): neutrons 80° by 450 tu; proton 0.35 off at 200 tu, apart after.
+- q74_d (paxis, κ 0.02, stopped ~880 tu): the target was ~lab z, yet the neutrons went 0.3° → 52° → 88° at 100/400/800 tu, as in the toy.
+
+These say nothing about the idea itself.
+
+**Fixed rule (`turn`, κ 0.02).** In the toy the tilt goes 17° → 1.6° in 120 tu and stays at 0.
+
+- **q74_e, source stream:** the neutron axes do track the line (≤10°, mostly 1–3°). But the proton's
+  tilt-growing torque grows: A −430..−907 at 100–350 tu, against −150..−300 per degree in tc73. Its tilt reaches
+  ~10°, it is pushed off the line from ~350 tu (0.39 at 400, 1.7 at 500), and it is apart by ~550 tu. That is
+  worse than no rule (600–750 tu).
+- **q74_f, source paxis (neutron axes kept parallel to the proton's):** **holds the full 1200 tu**, the first free
+  n-p-n to do so. The proton's tilt stays ≤4° to ~950 tu, then rises to 6–12° at 1050–1150 tu; it stays within
+  0.18 of the line and the gaps stay 2.0–2.35. Its torque now has a large righting part: R +250..+550, against
+  +20..+110 in tc73. The tilt-growing part A swings sign. The last 200 tu show tilt starting to grow, so this may
+  be a much slower version of the same loop and not a fixed point.
+
+**Reading.** The direction the neutron points matters. Parallel to the proton (a coaxial stack) gives the proton
+a strong righting torque from the neutrons' beams and beats the follower loop. Pointed along the measured local
+stream, the neutron tilts a little differently from the proton, and its beam then adds to the tilt-growing torque.
+`paxis` is a control, not physics: a neutron has no way to read the proton's axis except through the field.
+Physical candidates: an s that weights the proton's beam (a neutron's intake from the nearest proton along the
+pole), or a coupling between the bodies' spins through the shared channel. Seed 1 and a run past 1200 tu would
+show whether q74_f really holds.
+
+Files: reference/tc74 (q74_a..f, q74e*.sh, progress files, gyro_toy.py), scripts/isabelle/queue74.
+
 ## 12. Out of scope for this step
 
 Moving or rotating bodies (atom-mode coupling), the Godot live view, >44M photons,
