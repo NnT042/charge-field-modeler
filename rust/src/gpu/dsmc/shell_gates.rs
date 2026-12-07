@@ -2470,7 +2470,7 @@ fn report_deuteron() {
         // CFM_D_POLAR=normal (doc §15.30): trapped releases leave along the
         // surface normal over the polar opening.
         // CFM_D_COPIES (doc §15.45): trace copies per body (1 = real ball only).
-        config.rough = RoughParams { intake: d_intake, intake_neutron: d_intake_n, maze_speed: d_speed, through_hole: d_hole, polar_release_normal: env("CFM_D_POLAR", "axial").contains("normal"), polar_release_through: env("CFM_D_POLAR", "axial").contains("through"), ball_copies: env("CFM_D_COPIES", "1").parse().unwrap(), polar_beam: env("CFM_D_BEAM", "0.3333333333").parse().unwrap(), local_pairing: env("CFM_D_LOCALPAIR", "0") == "1", ..config.rough };
+        config.rough = RoughParams { intake: d_intake, intake_neutron: d_intake_n, maze_speed: d_speed, through_hole: d_hole, polar_release_normal: env("CFM_D_POLAR", "axial").contains("normal"), polar_release_through: env("CFM_D_POLAR", "axial").contains("through"), ball_copies: env("CFM_D_COPIES", "1").parse().unwrap(), polar_beam: env("CFM_D_BEAM", "0.3333333333").parse().unwrap(), local_pairing: env("CFM_D_LOCALPAIR", "0") == "1", dodge: env("CFM_D_DODGE", "0") == "1", ..config.rough };
         // CFM_D_PIPE (doc §15.51): pipe test on "p", "n" or "pn" bodies;
         // CFM_D_PIPE_DEG max angle to the axis, CFM_D_PIPE_MOUTH mouth radius.
         let pipe = env("CFM_D_PIPE", "");

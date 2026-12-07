@@ -767,6 +767,29 @@ fn try_pair(i: u32, j: u32, key_base: u32, draw0: u32, g_max: f32, size_max: f32
         return;
     }
 
+    // Dodging (bit 29 of maze_mode): reject candidate pairs that
+    // are not converging AND are spaced beyond the grid cell, where
+    // NTC's random draw paired them only because they share a bin.
+    // Fixes false scatter from parallel streamers co-occupying a cell
+    // without the "protected lane" hack. Thermal photons at close
+    // range pass through regardless of relative heading.
+    if ((params.maze_mode >> 29u) & 1u) != 0u {
+        let rel_v = da * pa.d.w - db * pb.d.w;
+        let s = pa.a.xyz - pb.a.xyz;
+        let approach = -dot(rel_v, s); // > 0 = closing in
+        let g2 = dot(rel_v, rel_v);
+        // Comovers (g≈0): never hit each other; reject unless
+        // they're genuinely closing (rare, from residual speed diff).
+        // Non-comovers: use approach+separation to filter.
+        if (g2 < 1e-6) {
+            if (approach < 1e-6) {
+                return;
+            }
+        } else if (approach <= 0.0 && dot(s, s) > params.cell_h * params.cell_h) {
+            return;
+        }
+    }
+
     let a_emitted = (pa.c[0] & FLAG_KIND_EMITTED) != 0u;
     let b_emitted = (pb.c[0] & FLAG_KIND_EMITTED) != 0u;
     if (params.d5_far_zone_gate != 0u && !a_emitted && !b_emitted && !within) {
