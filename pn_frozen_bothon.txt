@@ -1,0 +1,152 @@
+warning: variable `LAMBDA` should have a snake case name
+   --> src\gpu\dsmc\shell_gates.rs:915:9
+    |
+915 |     let LAMBDA: f64 = env("CFM_C_LAMBDA", "3").parse().unwrap();
+    |         ^^^^^^ help: convert the identifier to snake case: `lambda`
+    |
+    = note: `#[warn(non_snake_case)]` (part of `#[warn(nonstandard_style)]`) on by default
+
+warning: `charge_field_modeler` (lib test) generated 1 warning
+    Finished `release` profile [optimized] target(s) in 0.36s
+     Running unittests src\lib.rs (rust\target\release\deps\charge_field_modeler-34fc537e4f6005ee.exe)
+
+running 1 test
+=== deuteron: pn axial, sep0 3, mass 1e6, damp 0, fixed centre true, lambda 0.3, n_a 8000, h 0.25, dt 0.06, phi 0.667, r_d 6 ===
+intake Envelope { p: 1.0 }, neutron intake None, through hole 0.2222222222, maze speed EjectSurface, pipe 'pn' within 20 deg, mouth 0.2222222222, lane 1, swirl 0 deg, channel spin rule 0 eta 0 quantum 0 edge 0, held helix level 0 (radius 0.0000)
+photon mix norm Off: mean birth mass 1.000, hit-box factor 1.000, mass scale 1.0000, sigma scale 1.0000
+pipe focus None edge None
+DSMC WARNING: 3 cell(s) exceeded MAX_CELL this step -- collisions there are biased; refine h
+DSMC WARNING: 4 cell(s) exceeded MAX_CELL this step -- collisions there are biased; refine h
+DSMC WARNING: 4 cell(s) exceeded MAX_CELL this step -- collisions there are biased; refine h
+DSMC WARNING: 4 cell(s) exceeded MAX_CELL this step -- collisions there are biased; refine h
+DSMC WARNING: 4 cell(s) exceeded MAX_CELL this step -- collisions there are biased; refine h
+DSMC WARNING: 4 cell(s) exceeded MAX_CELL this step -- collisions there are biased; refine h
+DSMC WARNING: 8 cell(s) exceeded MAX_CELL this step -- collisions there are biased; refine h
+DSMC WARNING: 8 cell(s) exceeded MAX_CELL this step -- collisions there are biased; refine h
+DSMC WARNING: 8 cell(s) exceeded MAX_CELL this step -- collisions there are biased; refine h
+DSMC WARNING: 8 cell(s) exceeded MAX_CELL this step -- collisions there are biased; refine h
+DSMC WARNING: 8 cell(s) exceeded MAX_CELL this step -- collisions there are biased; refine h
+DSMC WARNING: 8 cell(s) exceeded MAX_CELL this step -- collisions there are biased; refine h
+DSMC WARNING: 8 cell(s) exceeded MAX_CELL this step -- collisions there are biased; refine h
+DSMC WARNING: 8 cell(s) exceeded MAX_CELL this step -- collisions there are biased; refine h
+DSMC WARNING: 8 cell(s) exceeded MAX_CELL this step -- collisions there are biased; refine h
+DSMC WARNING: 8 cell(s) exceeded MAX_CELL this step -- collisions there are biased; refine h
+DSMC WARNING: 8 cell(s) exceeded MAX_CELL this step -- collisions there are biased; refine h
+DSMC WARNING: 10 cell(s) exceeded MAX_CELL this step -- collisions there are biased; refine h
+DSMC WARNING: 11 cell(s) exceeded MAX_CELL this step -- collisions there are biased; refine h
+DSMC WARNING: 11 cell(s) exceeded MAX_CELL this step -- collisions there are biased; refine h
+DSMC WARNING: 11 cell(s) exceeded MAX_CELL this step -- collisions there are biased; refine h
+DSMC WARNING: 12 cell(s) exceeded MAX_CELL this step -- collisions there are biased; refine h
+DSMC WARNING: 12 cell(s) exceeded MAX_CELL this step -- collisions there are biased; refine h
+DSMC WARNING: 11 cell(s) exceeded MAX_CELL this step -- collisions there are biased; refine h
+DSMC WARNING: 8 cell(s) exceeded MAX_CELL this step -- collisions there are biased; refine h
+DSMC WARNING: 6 cell(s) exceeded MAX_CELL this step -- collisions there are biased; refine h
+DSMC WARNING: 7 cell(s) exceeded MAX_CELL this step -- collisions there are biased; refine h
+DSMC WARNING: 7 cell(s) exceeded MAX_CELL this step -- collisions there are biased; refine h
+DSMC WARNING: 4 cell(s) exceeded MAX_CELL this step -- collisions there are biased; refine h
+DSMC WARNING: 4 cell(s) exceeded MAX_CELL this step -- collisions there are biased; refine h
+DSMC WARNING: 1 cell(s) exceeded MAX_CELL this step -- collisions there are biased; refine h
+DSMC WARNING: 1 cell(s) exceeded MAX_CELL this step -- collisions there are biased; refine h
+test gpu::dsmc::shell_gates::report_deuteron has been running for over 60 seconds
+self-force neutron: (-7.5, -15.1, -12879.8) per unit time
+self-torque neutron: (+3.1, +6.5, +0.2) per unit time
+self-force neutron along its axis -12879.8, across 16.9
+alone neutron: photon spin torque: net along axis +19.29, across 0.26 | in along axis: S- +7.23 S+ +13.00 N- +6.77 N+ +12.33 | out along axis +20.04 | selective in (S+ and N-) +19.77
+alone neutron: collisions near body 0's poles (s<1, within 45 deg; per unit time, s<0.5 in brackets): | N total 142745 a-a 19001 (5105) a-o 32180 (10415) a-x 0 (0) o-o 91564 (42927) o-x 0 (0) x-x 0 (0) | S total 77197 a-a 20858 (5410) a-o 28923 (9040) a-x 0 (0) o-o 27416 (13355) o-x 0 (0) x-x 0 (0)
+alone neutron: pipe: photons turned onto the axis per unit time: 119
+push by source, body 0 neutron (pole facing the centre: north); per unit time: photons | force toward the centre, pair / alone / difference | torque across the axis (size), pair / alone / difference
+  ambient (never captured) N entry:   11596 /       0 |   -2672.0 /      +0.0 /  -2672.0 |     +2.0 /     +0.0 /     +2.0 | crossed part:      0 photons, force +0.0, torque +0.0
+  ambient (never captured) S entry:   11822 /       0 |   +3029.2 /      +0.0 /  +3029.2 |     +4.8 /     +0.0 /     +4.8 | crossed part:      0 photons, force +0.0, torque +0.0
+  own emission             N entry:    2696 /       0 |    -905.3 /      +0.0 /   -905.3 |     +1.7 /     +0.0 /     +1.7 | crossed part:      0 photons, force +0.0, torque +0.0
+  own emission             S entry:    2855 /       0 |   +1070.2 /      +0.0 /  +1070.2 |     +2.2 /     +0.0 /     +2.2 | crossed part:      0 photons, force +0.0, torque +0.0
+  recoil of what it sends out      :                   |  -13403.5 /      +0.0 / -13403.5 |     +2.4 /     +0.0 /     +2.4
+  total                            :                   |  -12881.5 /      +0.0 / -12881.5 |     +7.2 /     +0.0 /     +7.2
+pipe focus None edge None
+self-force proton : (-10.7, -14.2, +9.7) per unit time
+self-torque proton : (-3.9, +9.6, -2.6) per unit time
+self-force proton  along its axis +9.7, across 17.8
+alone proton : photon spin torque: net along axis +0.19, across 0.59 | in along axis: S- +2.72 S+ +4.79 N- -2.68 N+ -4.69 | out along axis -0.04 | selective in (S+ and N-) +2.11
+alone proton : collisions near body 0's poles (s<1, within 45 deg; per unit time, s<0.5 in brackets): | N total 53776 a-a 29703 (7577) a-o 20445 (6268) a-x 0 (0) o-o 3628 (1312) o-x 0 (0) x-x 0 (0) | S total 53989 a-a 29831 (7603) a-o 20526 (6281) a-x 0 (0) o-o 3632 (1314) o-x 0 (0) x-x 0 (0)
+alone proton : pipe: photons turned onto the axis per unit time: 949
+push by source, body 0 proton (pole facing the centre: north); per unit time: photons | force toward the centre, pair / alone / difference | torque across the axis (size), pair / alone / difference
+  ambient (never captured) N entry:    6904 /       0 |   -3582.0 /      +0.0 /  -3582.0 |     +2.9 /     +0.0 /     +2.9 | crossed part:      0 photons, force +0.0, torque +0.0
+  ambient (never captured) S entry:    6911 /       0 |   +3596.4 /      +0.0 /  +3596.4 |     +3.2 /     +0.0 /     +3.2 | crossed part:      0 photons, force +0.0, torque +0.0
+  own emission             N entry:    4927 /       0 |   -1583.6 /      +0.0 /  -1583.6 |     +4.7 /     +0.0 /     +4.7 | crossed part:      0 photons, force +0.0, torque +0.0
+  own emission             S entry:    4913 /       0 |   +1578.7 /      +0.0 /  +1578.7 |     +3.6 /     +0.0 /     +3.6 | crossed part:      0 photons, force +0.0, torque +0.0
+  recoil of what it sends out      :                   |      +0.2 /      +0.0 /     +0.2 |     +0.0 /     +0.0 /     +0.0
+  total                            :                   |      +9.7 /      +0.0 /     +9.7 |    +10.4 /     +0.0 /    +10.4
+rotation: inertia 0e0, L_spin 0e0, damp 0, neutron align 0 over 10 tu, source stream, mode turn
+layout chain: orients [PoleOn, PoleOn], start [(-0.0, -0.0, -1.5), (0.0, 0.0, 1.5)]
+pipe focus None edge None
+t   30.00: gaps 3.0000 | gap rates +0.00000 | interaction along +e: p -1702 n -3322 | contact steps 0 | captures/time 24168 28762
+t   60.00: gaps 3.0000 | gap rates +0.00000 | interaction along +e: p -1720 n -3295 | contact steps 0 | captures/time 24205 28768
+t   90.00: gaps 3.0000 | gap rates +0.00000 | interaction along +e: p -1718 n -3257 | contact steps 0 | captures/time 24203 28733
+t  120.00: gaps 3.0000 | gap rates +0.00000 | interaction along +e: p -1743 n -3183 | contact steps 0 | captures/time 24229 28691
+distance 0-1 (proton-neutron): range 3.000 .. 3.000; last quarter mean 3.000
+drift of the stack centre +0.000
+spin torque about each body's own axis (+ = spins it up along its axis): p0 +8, n1 -4
+cluster torque about z: orbital +0, bodies' own +4, total +4
+body 0 proton  photon spin torque: net along axis +25.48, across 0.09 | in along axis: S- +4.24 S+ +7.50 N- +4.91 N+ +8.84 | out along axis +0.02 | selective in (S+ and N-) +12.42
+body 1 neutron photon spin torque: net along axis +14.04, across 0.31 | in along axis: S- +6.37 S+ +11.60 N- +5.89 N+ +10.83 | out along axis +20.65 | selective in (S+ and N-) +17.49
+push by source, body 0 proton (pole facing the centre: north); per unit time: photons | force toward the centre, pair / alone / difference | torque across the axis (size), pair / alone / difference
+  ambient (never captured) N entry:    5391 /    6904 |   -2832.9 /   -3582.0 /   +749.1 |     +3.9 /     +2.9 /     +3.5 | crossed part:      0 photons, force +0.0, torque +0.0
+  ambient (never captured) S entry:    6196 /    6911 |   +3254.1 /   +3596.4 /   -342.4 |     +2.4 /     +3.2 /     +4.9 | crossed part:      0 photons, force +0.0, torque +0.0
+  own emission             N entry:    4401 /    4927 |   -1449.2 /   -1583.6 /   +134.4 |     +2.3 /     +4.7 /     +6.9 | crossed part:   2713 photons, force -1279.4, torque +0.1
+  own emission             S entry:    4338 /    4913 |   +1373.2 /   +1578.7 /   -205.4 |     +4.8 /     +3.6 /     +3.5 | crossed part:   2057 photons, force +892.6, torque +1.5
+  from n1                  N entry:    3946 /       0 |   -2609.0 /      +0.0 /  -2609.0 |     +1.4 /     +0.0 /     +1.4 | crossed part:   2220 photons, force -1415.7, torque +2.3
+  from n1                  S entry:     541 /       0 |    +260.2 /      +0.0 /   +260.2 |     +1.4 /     +0.0 /     +1.4 | crossed part:    492 photons, force +235.7, torque +1.4
+  recoil of what it sends out      :                   |    +292.3 /      +0.2 /   +292.1 |     +0.0 /     +0.0 /     +0.0
+  total                            :                   |   -1711.4 /      +9.7 /  -1721.0 |     +8.1 /    +10.4 /    +13.2
+push by source, body 1 neutron (pole facing the centre: south); per unit time: photons | force toward the centre, pair / alone / difference | torque across the axis (size), pair / alone / difference
+  ambient (never captured) N entry:   11330 /   11596 |   +2741.8 /   +2672.0 /    +69.8 |     +1.7 /     +2.0 /     +2.6 | crossed part:      0 photons, force +0.0, torque +0.0
+  ambient (never captured) S entry:   10760 /   11822 |   -2490.1 /   -3029.2 /   +539.1 |     +7.9 /     +4.8 /     +3.3 | crossed part:      0 photons, force +0.0, torque +0.0
+  from p0                  N entry:    1003 /       0 |    +129.0 /      +0.0 /   +129.0 |     +1.8 /     +0.0 /     +1.8 | crossed part:    959 photons, force +132.0, torque +1.8
+  from p0                  S entry:    2219 /       0 |    -786.5 /      +0.0 /   -786.5 |     +2.2 /     +0.0 /     +2.2 | crossed part:   2013 photons, force -702.3, torque +2.4
+  own emission             N entry:    1908 /    2696 |    +742.4 /    +905.3 /   -162.9 |     +0.8 /     +1.7 /     +2.3 | crossed part:   1246 photons, force +385.6, torque +1.0
+  own emission             S entry:    1525 /    2855 |    -562.1 /   -1070.2 /   +508.1 |     +1.8 /     +2.2 /     +2.5 | crossed part:   1245 photons, force -420.5, torque +1.4
+  recoil of what it sends out      :                   |  +16371.5 /  +13403.5 /  +2968.0 |     +2.5 /     +2.4 /     +0.7
+  total                            :                   |  +16146.0 /  +12881.5 /  +3264.5 |     +6.7 /     +7.2 /     +5.3
+collisions per unit time by emitter: all 13919798, ambient-ambient 10890244, ambient-p0 1609544, p0-p0 224191, ambient-n1 807772, n1-n1 317970, CROSS p0-n1 70077
+pair: collisions near body 0's poles (s<1, within 45 deg; per unit time, s<0.5 in brackets): | N total 65870 a-a 13812 (3443) a-o 11810 (3462) a-x 16297 (6431) o-o 2578 (877) o-x 6620 (2975) x-x 14754 (5285) | S total 54565 a-a 27944 (6717) a-o 17605 (5231) a-x 4435 (1867) o-o 2882 (1038) o-x 1417 (685) x-x 283 (195)
+pipe: photons turned onto the axis per unit time: p0 2357, n1 133
+beam fate (neutron trapped releases 28738/tu): first pp collision, share of releases | inside own envelope: ambient 0.000 own 0.000 other 0.000 | inside another body: ambient 0.000 own 0.000 other 0.000 | outside envelopes: ambient 0.144 own 0.831 other 0.022
+beam fate: first collisions inside another body by distance from its axis (0.05 bins): 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000
+beam fate: captured by another body, clean 0.002 after a collision 0.137 | recaptured by the emitter, clean 0.000 after a collision 0.119
+beam near exit (s<1 outside envelope, within 45 deg of axis): collisions per release: total 9.609 | ambient 1.596 fresh beam 0.817 own other 6.935 other body 0.261
+beam near exit by 0.1 bin (ambient/fresh/own/other): 0.062/0.092/0.282/0.009 0.099/0.239/0.531/0.015 0.115/0.216/0.649/0.018 0.123/0.088/0.699/0.021 0.157/0.099/0.863/0.026 0.177/0.037/0.870/0.029 0.189/0.021/0.810/0.031 0.207/0.016/0.760/0.034 0.226/0.005/0.753/0.038 0.240/0.005/0.717/0.039
+screen body 0 proton  at (-0.00,-0.00,-1.50) axis (+0.00,+0.00,+1.00): force (+0,+0,-1721) |1721| inward -1721 | toward neighbours n1:-1721 | tilt torque 13 (-4,-13,+0), axis pushed toward (-13,+4,+0)
+screen body 1 neutron at (+0.00,+0.00,+1.50) axis (+0.00,+0.00,+1.00): force (+0,+0,-3264) |3264| inward +3264 | toward neighbours p0:+3264 | tilt torque 5 (-5,-0,+0), axis pushed toward (-0,+5,+0)
+test gpu::dsmc::shell_gates::report_deuteron ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 306 filtered out; finished in 2851.74s
+
+     Running unittests src\bin\atom_lab.rs (rust\target\release\deps\atom_lab-5ee49d161d473f0f.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\bin\dump_alignment.rs (rust\target\release\deps\dump_alignment-635a469860c45c73.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\bin\dump_drag_curves.rs (rust\target\release\deps\dump_drag_curves-4aae5de62b3b84ef.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\bin\dump_loops.rs (rust\target\release\deps\dump_loops-9ae48079cb7e1dc1.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\bin\dump_orient_sweep.rs (rust\target\release\deps\dump_orient_sweep-a56558bd4af92f1f.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
