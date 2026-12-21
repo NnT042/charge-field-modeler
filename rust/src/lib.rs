@@ -5,6 +5,7 @@ pub mod atom_scenarios;
 pub mod calibration;
 mod calibration_view;
 pub mod charge_flow;
+pub mod contact_shape;
 #[cfg(feature = "gpu")]
 pub mod gpu;
 mod atom_sim;

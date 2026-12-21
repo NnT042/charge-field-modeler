@@ -2851,6 +2851,20 @@ fn report_deuteron() {
     }
     let mut win = vec![DVec3::ZERO; n];
     let mut twin = vec![DVec3::ZERO; n];
+    // Doc §15.75 shaped contact TEST (off by default): CFM_D_SHAPE=trace makes
+    // the hard contact the trace's washer (flat faces, polar hole) scaled to the
+    // envelope reach, so contact impulses act off the centre line and turn the
+    // bodies (Mathis's posts, stack.html). "sphere" = the old contact (bit-identical).
+    let shape: Option<crate::contact_shape::Washer> = match env("CFM_D_SHAPE", "sphere").as_str() {
+        "trace" => {
+            let t = crate::contact_shape::trace_extent(crate::baryon_shells::PROTON_STATES[0], 20000);
+            let w = crate::contact_shape::Washer::from_trace(t, contact / 2.0);
+            println!("contact shape: trace washer {w:?} from {t:?}");
+            Some(w)
+        }
+        _ => None,
+    };
+    let mut ctorque = vec![DVec3::ZERO; n];
     let mut fsum = vec![DVec3::ZERO; n];
     let mut tsum = vec![DVec3::ZERO; n];
     // Doc §15.36: the axial part of each body's torque (spin-up of its own
@@ -2908,6 +2922,45 @@ fn report_deuteron() {
             let mut contacts_now = 0;
             for i in 0..n {
                 for k in i + 1..n {
+                    if let Some(w) = shape.as_ref().filter(|_| !freeze && !is_e[i] && !is_e[k]) {
+                        // Doc §15.75: washer contact. The impulse acts at the
+                        // contact point, so it turns both bodies (tumble part
+                        // of L; the axial part is reset by the spin update).
+                        let rotating = inertia > 0.0;
+                        if let Some(c) = crate::contact_shape::contact(w, x[i], q[i], x[k], q[k]) {
+                            let nrm = c.normal;
+                            let (wi, wk) = (m_b[k] / (m_b[i] + m_b[k]), m_b[i] / (m_b[i] + m_b[k]));
+                            x[i] -= nrm * c.depth * wi;
+                            x[k] += nrm * c.depth * wk;
+                            let (ri, rk) = (c.point - x[i], c.point - x[k]);
+                            let omega = |b: usize| {
+                                if !rotating {
+                                    return DVec3::ZERO;
+                                }
+                                let a = q[b] * DVec3::Z;
+                                (l_ang[b] - a * l_ang[b].dot(a)) / inertia
+                            };
+                            let vrel = (v[k] + omega(k).cross(rk)) - (v[i] + omega(i).cross(ri));
+                            let vn = vrel.dot(nrm);
+                            if vn < 0.0 {
+                                let mut denom = 1.0 / m_b[i] + 1.0 / m_b[k];
+                                if rotating {
+                                    denom += (ri.cross(nrm).length_squared() + rk.cross(nrm).length_squared()) / inertia;
+                                }
+                                let jv = nrm * (-2.0 * vn / denom);
+                                v[i] -= jv / m_b[i];
+                                v[k] += jv / m_b[k];
+                                if rotating {
+                                    l_ang[i] += ri.cross(-jv);
+                                    l_ang[k] += rk.cross(jv);
+                                    ctorque[i] += ri.cross(-jv);
+                                    ctorque[k] += rk.cross(jv);
+                                }
+                            }
+                            contacts_now += 1;
+                        }
+                        continue;
+                    }
                     let d = x[k] - x[i];
                     let r = d.length();
                     let c_ik = rad[i] + rad[k];
@@ -3076,6 +3129,19 @@ fn report_deuteron() {
                         let (rr, aa) = if tl.length() > 1e-9 && u.length() > 1e-9 { (twin[b].dot(u / u.length()) / tw, -twin[b].dot(tl / tl.length()) / tw) } else { (0.0, 0.0) };
                         line += &format!(" {:.1} {:+.0} {:+.0}", tl.length().clamp(0.0, 1.0).asin().to_degrees(), rr, aa);
                     }
+                }
+                if shape.is_some() && n >= 2 {
+                    // Doc §15.75: the contact's own torque, split the same way.
+                    let l = (x[n - 1] - x[0]).normalize_or_zero();
+                    line += " | contact R A";
+                    for b in 0..n {
+                        let a = q[b] * DVec3::Z;
+                        let tl = a - l * a.dot(l);
+                        let u = a.cross(l);
+                        let (rr, aa) = if tl.length() > 1e-9 && u.length() > 1e-9 { (ctorque[b].dot(u / u.length()) / tw, -ctorque[b].dot(tl / tl.length()) / tw) } else { (0.0, 0.0) };
+                        line += &format!(" {rr:+.0} {aa:+.0}");
+                    }
+                    ctorque = vec![DVec3::ZERO; n];
                 }
                 twin = vec![DVec3::ZERO; n];
             }

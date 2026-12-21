@@ -1,0 +1,247 @@
+//! Doc §15.75 shaped hard contact (test knob `CFM_D_SHAPE=trace`, off by default).
+//!
+//! The deuteron harness's hard contact is a sphere of the envelope radius. A
+//! contact force between spheres runs through both centres, so it can never put
+//! a torque on either body. Mathis's alpha (stack.html) needs that torque: the
+//! neutrons are "posts" that keep the spinning proton disks from turning, "and
+//! they could not resist turning except by mechanical means".
+//!
+//! The body photons actually hit is the trace: the outer ball swept over its
+//! inner spins. Sampled from `ShellBody` (see [`Washer::from_trace`]) it is a
+//! flat washer: ball centres at r 0.347..0.688, |z| <= 0.375, ball radius
+//! 0.125, so material reaches r 0.222..0.813 and |z| <= 0.5 (the 0.222 is the
+//! measured clear polar hole). This module keeps the envelope's reach (1 in
+//! every axis direction, so every contact distance the harness has used stays
+//! the same along and across the axis) but gives the contact the trace's flat
+//! faces and hole: the washer scaled radially and axially to the envelope.
+//! A tilted body pressing on a flat face then bears on its rim, off its centre,
+//! and the contact turns both bodies.
+//!
+//! Pure geometry: no constant here is chosen, all come from the trace and the
+//! envelope radius.
+
+use glam::{DQuat, DVec2, DVec3};
+
+/// A rounded washer in its own frame (axis = local Z): the solid of revolution
+/// of the rectangle r in [r_in, r_out], |z| <= half_h, with its edges rounded
+/// by `round`.
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct Washer {
+    pub r_in: f64,
+    pub r_out: f64,
+    pub half_h: f64,
+    pub round: f64,
+}
+
+/// One contact between bodies i and k.
+#[derive(Clone, Copy, Debug)]
+pub struct Contact {
+    /// World point midway between the two surfaces.
+    pub point: DVec3,
+    /// Unit normal from body i toward body k (push k along +normal, i along -normal).
+    pub normal: DVec3,
+    /// Overlap depth (> 0).
+    pub depth: f64,
+}
+
+/// The trace's swept extent: ball-centre radii, ball-centre |z| maximum, ball radius.
+#[derive(Clone, Copy, Debug)]
+pub struct TraceExtent {
+    pub c_rmin: f64,
+    pub c_rmax: f64,
+    pub c_zmax: f64,
+    pub ball_r: f64,
+}
+
+/// Sample a body's trace (its ball over four turns of the slowest level).
+pub fn trace_extent(signs: [f64; 4], samples: usize) -> TraceExtent {
+    let mut b = crate::baryon_shells::ShellBody::new(DVec3::ZERO, DQuat::IDENTITY, 1.0, signs);
+    let slowest = (0..4).map(|i| b.rate(i).abs()).filter(|r| *r > 0.0).fold(f64::INFINITY, f64::min);
+    let window = 4.0 * std::f64::consts::TAU / slowest;
+    let step = window / samples as f64;
+    let (mut rmin, mut rmax, mut zmax, mut rb) = (f64::MAX, 0.0f64, 0.0f64, 0.0);
+    for _ in 0..samples {
+        let s = b.ball();
+        let r = DVec2::new(s.center.x, s.center.y).length();
+        rmin = rmin.min(r);
+        rmax = rmax.max(r);
+        zmax = zmax.max(s.center.z.abs());
+        rb = s.radius;
+        b.advance(step);
+    }
+    TraceExtent { c_rmin: rmin, c_rmax: rmax, c_zmax: zmax, ball_r: rb }
+}
+
+impl Washer {
+    /// The trace washer scaled to reach `envelope` along and across the axis.
+    /// Radial scale s_r = envelope / (c_rmax + ball_r), axial s_z = envelope /
+    /// (c_zmax + ball_r); the hole scales radially; the edge rounding is the
+    /// ball radius at the smaller of the two scales.
+    pub fn from_trace(t: TraceExtent, envelope: f64) -> Self {
+        let s_r = envelope / (t.c_rmax + t.ball_r);
+        let s_z = envelope / (t.c_zmax + t.ball_r);
+        let round = t.ball_r * s_r.min(s_z);
+        let r_in = ((t.c_rmin - t.ball_r) * s_r).max(0.0);
+        Washer { r_in, r_out: envelope, half_h: envelope, round }
+    }
+
+    /// Signed distance to the core (the unrounded-by-`round` rectangle of
+    /// revolution); the washer's own surface is at core distance `round`.
+    pub fn core_sdf(&self, p: DVec3) -> f64 {
+        let r = DVec2::new(p.x, p.y).length();
+        let rc = 0.5 * (self.r_in + self.r_out);
+        let w = (0.5 * (self.r_out - self.r_in) - self.round).max(0.0);
+        let hz = (self.half_h - self.round).max(0.0);
+        let q = DVec2::new((r - rc).abs() - w, p.z.abs() - hz);
+        q.max(DVec2::ZERO).length() + q.x.max(q.y).min(0.0)
+    }
+
+    /// Points on the core boundary, local frame: the rectangle's four edges
+    /// (`per_edge` points each) times `n_az` azimuths.
+    fn core_boundary(&self, n_az: usize, per_edge: usize) -> Vec<DVec3> {
+        let rc = 0.5 * (self.r_in + self.r_out);
+        let w = (0.5 * (self.r_out - self.r_in) - self.round).max(0.0);
+        let hz = (self.half_h - self.round).max(0.0);
+        let (r0, r1) = (rc - w, rc + w);
+        let mut rz = Vec::with_capacity(4 * per_edge);
+        for j in 0..per_edge {
+            let f = j as f64 / per_edge as f64;
+            rz.push((r0 + (r1 - r0) * f, hz));
+            rz.push((r1, hz - 2.0 * hz * f));
+            rz.push((r1 - (r1 - r0) * f, -hz));
+            rz.push((r0, -hz + 2.0 * hz * f));
+        }
+        let mut out = Vec::with_capacity(rz.len() * n_az);
+        for a in 0..n_az {
+            let (s, c) = (a as f64 / n_az as f64 * std::f64::consts::TAU).sin_cos();
+            for &(r, z) in &rz {
+                out.push(DVec3::new(r * c, r * s, z));
+            }
+        }
+        out
+    }
+}
+
+fn world_sdf(w: &Washer, x: DVec3, q: DQuat, p: DVec3) -> f64 {
+    w.core_sdf(q.inverse() * (p - x))
+}
+
+fn world_grad(w: &Washer, x: DVec3, q: DQuat, p: DVec3) -> DVec3 {
+    let e = 1e-5;
+    let g = DVec3::new(
+        world_sdf(w, x, q, p + DVec3::X * e) - world_sdf(w, x, q, p - DVec3::X * e),
+        world_sdf(w, x, q, p + DVec3::Y * e) - world_sdf(w, x, q, p - DVec3::Y * e),
+        world_sdf(w, x, q, p + DVec3::Z * e) - world_sdf(w, x, q, p - DVec3::Z * e),
+    );
+    g.normalize_or_zero()
+}
+
+/// Deepest point of `a`'s core boundary inside `b`'s rounded washer: returns
+/// (point on a's core, core distance to b's core) of the minimum.
+fn deepest(w: &Washer, xa: DVec3, qa: DQuat, xb: DVec3, qb: DQuat, pts: &[DVec3]) -> (DVec3, f64) {
+    let mut best = (xa, f64::MAX);
+    for lp in pts {
+        let p = xa + qa * *lp;
+        let d = world_sdf(w, xb, qb, p);
+        if d < best.1 {
+            best = (p, d);
+        }
+    }
+    best
+}
+
+/// Contact between two equal washers at poses (xi, qi) and (xk, qk), or None.
+/// Sampled both ways (i's boundary against k, k's against i); the deeper wins.
+pub fn contact(w: &Washer, xi: DVec3, qi: DQuat, xk: DVec3, qk: DQuat) -> Option<Contact> {
+    // Quick reject: the washers fit inside spheres of radius sqrt(r_out^2 + half_h^2).
+    let reach = (w.r_out * w.r_out + w.half_h * w.half_h).sqrt();
+    if (xk - xi).length() > 2.0 * reach {
+        return None;
+    }
+    let pts = w.core_boundary(96, 24);
+    let gap = 2.0 * w.round;
+    let (pi, di) = deepest(w, xi, qi, xk, qk, &pts);
+    let (pk, dk) = deepest(w, xk, qk, xi, qi, &pts);
+    if di.min(dk) >= gap {
+        return None;
+    }
+    if di <= dk {
+        // Point on i's core inside k: k's gradient points out of k, toward i.
+        let n = -world_grad(w, xk, qk, pi);
+        Some(Contact { point: pi + n * (0.5 * di), normal: n, depth: gap - di })
+    } else {
+        // Point on k's core inside i: i's gradient points out of i, toward k.
+        let n = world_grad(w, xi, qi, pk);
+        Some(Contact { point: pk - n * (0.5 * dk), normal: n, depth: gap - dk })
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn trace_washer() -> Washer {
+        let t = trace_extent(crate::baryon_shells::PROTON_STATES[0], 20000);
+        Washer::from_trace(t, 1.0)
+    }
+
+    #[test]
+    fn trace_is_a_flat_washer_with_the_measured_hole() {
+        let t = trace_extent(crate::baryon_shells::PROTON_STATES[0], 20000);
+        // Material reach: hole ~0.222, equator ~0.813, axial ~0.5 (doc §15.75).
+        assert!((t.c_rmin - t.ball_r - 0.222).abs() < 0.01, "{t:?}");
+        assert!((t.c_rmax + t.ball_r - 0.813).abs() < 0.01, "{t:?}");
+        assert!((t.c_zmax + t.ball_r - 0.5).abs() < 0.01, "{t:?}");
+        let w = Washer::from_trace(t, 1.0);
+        assert!((w.r_out - 1.0).abs() < 1e-12 && (w.half_h - 1.0).abs() < 1e-12);
+        assert!(w.r_in > 0.25 && w.r_in < 0.29 && w.round > 0.14 && w.round < 0.16, "{w:?}");
+    }
+
+    #[test]
+    fn keeps_the_envelope_contact_distances() {
+        let w = trace_washer();
+        let q = DQuat::IDENTITY;
+        // Coaxial: touching at 2, overlap 0.1 at 1.9, along the axis.
+        assert!(contact(&w, DVec3::ZERO, q, DVec3::Z * 2.01, q).is_none());
+        let c = contact(&w, DVec3::ZERO, q, DVec3::Z * 1.9, q).unwrap();
+        assert!((c.depth - 0.1).abs() < 0.01 && c.normal.dot(DVec3::Z) > 0.999, "{c:?}");
+        // Side by side (equator to equator): touching at 2.
+        assert!(contact(&w, DVec3::ZERO, q, DVec3::X * 2.01, q).is_none());
+        let c = contact(&w, DVec3::ZERO, q, DVec3::X * 1.95, q).unwrap();
+        assert!((c.depth - 0.05).abs() < 0.01 && c.normal.dot(DVec3::X) > 0.999, "{c:?}");
+    }
+
+    #[test]
+    fn a_tilted_body_bears_on_its_low_rim_and_is_turned_back() {
+        let w = trace_washer();
+        // Upper body tilted 5 deg about +y (its axis leans toward +x), pressed
+        // onto the lower body's flat face.
+        let tilt = DQuat::from_rotation_y(5f64.to_radians());
+        let xk = DVec3::Z * 1.97;
+        let c = contact(&w, DVec3::ZERO, DQuat::IDENTITY, xk, tilt).expect("contact");
+        // Turning about +y lowers the +x rim of the tilted face: the contact
+        // is off axis there, near the rim.
+        let rk = c.point - xk;
+        assert!(rk.x > 0.5, "contact point {c:?}");
+        // The lower body pushes the upper one along +normal (~+z): the torque
+        // on the upper body, rk x F, must turn its axis back toward +z.
+        let torque = rk.cross(c.normal);
+        let axis = tilt * DVec3::Z;
+        // d(axis)/dt ~ torque x axis / L for a gyro; for a plain rigid turn the
+        // axis moves along torque x axis. Restoring = that motion lowers axis.x.
+        assert!(torque.cross(axis).x < 0.0, "torque {torque:?} axis {axis:?}");
+        // A sphere contact through the centres would give no torque at all.
+        assert!(torque.length() > 0.5);
+    }
+
+    #[test]
+    fn an_off_axis_post_carries_a_disk() {
+        // Mathis's alpha (stack.html): a proton disk above a neutron post that
+        // sits off its axis. The contact point is off the proton's centre line.
+        let w = trace_washer();
+        let q = DQuat::IDENTITY;
+        let c = contact(&w, DVec3::X * 1.0, q, DVec3::Z * 1.95, q).expect("post contact");
+        assert!(c.normal.dot(DVec3::Z) > 0.99, "{c:?}");
+        assert!(c.point.x > 0.2, "{c:?}");
+    }
+}

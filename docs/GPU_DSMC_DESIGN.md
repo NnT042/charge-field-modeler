@@ -6183,6 +6183,121 @@ show whether q74_f really holds.
 
 Files: reference/tc74 (q74_a..f, q74e*.sh, progress files, gyro_toy.py), scripts/isabelle/queue74.
 
+### 15.75 tc75: a contact shaped like the trace (2026-12-20)
+
+**Why.** q74_f held only with a control rule (neutron axes copied from the proton's). Mathis gives two
+reasons a neutron's axis follows the proton's:
+
+- neutron.pdf: "the charge moving through the nucleus will make them spin just like the protons. The
+  neutrons and protons will align their axes."
+- stack.html: the alpha's neutrons are posts that keep the proton disks from turning, and "they could not
+  resist turning except by mechanical means".
+
+The first is a field torque, and the engine already has it in each body's measured torque; tc73 put
+photon-carried spin at 100–1000× too small against L_s. The second is a contact torque, and the
+harness cannot make one. Its hard contact (§15.18) is a sphere of the envelope radius. A force between
+spheres runs through both centres, so it never turns either body, whatever the load.
+
+**What the body is.** Sampling the ball of `ShellBody` (PROTON_STATES[0]) over four turns of its
+slowest level gives a flat washer, not a ball:
+
+- ball centres at r 0.347–0.688 and |z| ≤ 0.375;
+- ball radius 0.125;
+- so material reaches r 0.222–0.813 and |z| ≤ 0.50.
+
+The 0.222 is the measured clear polar hole (CFM_D_BEAM). The envelope sphere (radius 1) is 0.19 larger
+across the axis and 0.5 larger along it.
+
+**Test knob `CFM_D_SHAPE=trace`** (default `sphere`, bit-identical). Module `contact_shape.rs`:
+
+- The contact takes the trace washer scaled to the envelope's reach. Every contact distance the harness
+  has used stays the same: 2 coaxial, 2 side by side.
+- It keeps the trace's flat faces and hole: r_in 0.273, r_out 1, half-height 1, edges rounded 0.154.
+  All of these come from the trace; none is chosen.
+- The contact is found by sampling each core's boundary against the other's signed distance. It is
+  resolved like §15.18 (mass-weighted push, elastic normal bounce), but the impulse acts at the contact
+  point, so it adds r × J to each body's L. The normal velocity there includes the bodies' tumble. The
+  axial part of the turn is dropped by the spin update, so the contact has no friction about the axis.
+- The log line adds `contact R A`: the contact's torque, split like the tilt split.
+
+The shape scaling is a choice. Bringing bodies to the trace's own touching distance (1.0 coaxial)
+would break two engine assumptions: `body_of` gives a photon to the first envelope that contains it, so
+envelopes must not overlap, and EjectSurface releases photons at the envelope.
+
+Unit tests (`contact_shape::tests`):
+- the trace washer's extent matches the numbers above;
+- the contact distances are kept;
+- a body tilted 5° bears on its low rim and is turned back;
+- an off-axis post carries a disk.
+
+24/24 DSMC gates pass (2026-12-20 14:12, on this code).
+
+**Runs.**
+- ISABELLE (queue75): q74_f repeated (paxis control), seeds 1 and 49344, 2400 tu.
+- ESTELLE: q75_a, free n-p-n, aim 1 → edge −1, no neutron rule, `CFM_D_SHAPE=trace`, seed 49344,
+  1200 tu. q75_b: the same with seed 1.
+- ISABELLE, after the repeats: He4 as Mathis's sandwich (stack.html, deut.pdf). Protons sit hole to hole
+  at z ±2 and spin the same way. The neutron posts sit at x ±1 with antiparallel axes. Three runs:
+  q75_alpha_a frozen; q75_alpha_b free with `SHAPE=trace`; q75_alpha_c free with sphere contact, as a
+  control. Under the washer the posts bear the proton faces about 0.5 off the axis. In the old layout
+  (protons at z ±1.9) nothing touched.
+
+**Results: n–p–n.** Angles are the largest value in any log window up to 800 tu, in degrees, from the logged
+positions and axes. "Line" runs from the lower to the upper neutron. "Open" is the time after which a gap
+stays above 2.3.
+
+| run | contact, neutron rule | seed | line tilt | proton vs line | neutrons vs proton | open (tu) |
+|---|---|---|---|---|---|---|
+| q73_b | sphere, none | 49344 | 24.6 | 21.7 | 19.9 | 701 |
+| q73_a | sphere, none | 1 | 16.7 | 16.4 | 18.7 | 691 |
+| q75_49344 (= q74_f, run on) | sphere, paxis | 49344 | 1.9 | 3.2 | 2.9 | 1122 |
+| q75_1 | sphere, paxis | 1 | 10.4 | 5.0 | 3.7 | 1132 |
+| q75_a | washer, none | 49344 | 1.8 | 1.6 | 2.9 | 1162 |
+| q75_b | washer, none | 1 | 1.5 | 2.6 | 4.0 | 1052 |
+
+- **With the washer contact and no neutron rule, the chain lasts as long as with the copied-axis control:**
+  ~1050–1160 tu against ~1120–1130, and ~700 with the sphere. Both seeds agree.
+- **Neither holds.** After ~900 tu the proton's axis leaves the line (8–26° by 1200 tu) and the gaps open.
+  The 2400 tu paxis runs ended at 1533 and 1603 tu, with the bodies apart.
+- q75_49344 repeats q74_f exactly up to 1200 tu, so it extends that run and is not another seed.
+- **How the washer helps is not shown.** Contact is rare (torque in 26 of 119 log windows, both seeds) and
+  its kicks are large, but their sums have no steady sign. The righting part to 1000 tu (lower neutron /
+  proton / upper neutron) is +6084 / +1778 / −587 for seed 49344 and +6326 / −7907 / +2806 for seed 1.
+  So the data do not show that the contact rights the bodies, only that the chain with it lasts longer.
+
+**Results: He4.** One seed (49344). Frozen force per body, + = toward the centre:
+
+| layout | protons | neutrons |
+|---|---|---|
+| sandwich: protons z ±2, neutron posts x ±1 (q75_alpha_a) | −1304 / −1289 | +623 / +632 |
+| inverse: neutrons z ±2, proton posts x ±1 (q75_alpha_d) | −1654 / −1665 | −162 / −131 |
+
+- **The sandwich comes apart at once.** Free, the protons leave along ±z (4.6 out at 170 tu) while the
+  neutrons stay side by side at 2.00. Washer (q75_alpha_b) and sphere (q75_alpha_c) give the same motion:
+  p–p 8.05 and 8.08 at 150 tu. The protons leave the posts, so the contact shape cannot matter.
+- **The inverse layout is no better.** Every body in it is pushed outward. It was only run frozen.
+- **What pushes the protons** (push by source, one proton, pair minus alone):
+
+| source | sandwich, body 0 | inverse, body 1 |
+|---|---|---|
+| photons from the two neutrons | −861 | −1192 |
+| photons from the other proton | −47 | −316 |
+| ambient (shadowing) | −582 | −95 |
+| own emission + recoil | +186 | −51 |
+| total | −1304 | −1654 |
+
+  The neutrons' photons are the largest part in both. The sandwich neutrons are held together by ambient
+  shadowing (+538 of the +623 on n1), not by the protons (+29).
+- **Reading note.** `toward neighbours` on the `screen body` line is the body's total force projected on
+  the direction to each neighbour. It does not say which neighbour causes it; use the push-by-source table.
+- Compare §15.69: with the lane, a proton coaxial with a neutron at contact feels only −150 / −36, against
+  −2480 without it. Here every neutron sits 27–63° off the proton's axis, so its photons miss the lane.
+  That fits, but no run varies the angle alone.
+- Not settled: the axial chain n–p–p–n (q75_alpha_e) is paused before its first result. It failed on every
+  body under the older settings. In that same older screen p–n–n–p was the axial layout with nothing pushed
+  out (n +1067 / +1103, p −1 / +257), so it is the natural next one to repeat here. These layouts also keep the envelope spacing (2), not the trace's own
+  touching distance.
+
 ## 12. Out of scope for this step
 
 Moving or rotating bodies (atom-mode coupling), the Godot live view, >44M photons,
