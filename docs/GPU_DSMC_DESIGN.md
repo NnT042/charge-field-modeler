@@ -6493,9 +6493,46 @@ Log: `gear F (x,y,z)` per body per unit time and its torque about the cluster's 
 - With mu 0 nothing changes (the new code runs only for mu > 0). Smoke run (120 steps, mu 0.5) ran clean;
   gear forces of tens per unit time, mostly between the two neutrons as the pair turns.
 
-**Queued (reference/tc76/q76.sh, started 10:18):** the dsmc gates on the new binary (cfm76.exe), then the
-free sandwich of q75_alpha_p (opening 0.5, washer, seed 49344) with a: mu 0.5, 1200 tu and b: mu 0.2,
-800 tu.
+**Runs (reference/tc76/q76.sh, ESTELLE, 10:18–14:54):** the dsmc gates on the new binary (cfm76.exe)
+pass, 24/24 (gates_q76.txt). Then the free sandwich of q75_alpha_p (opening 0.5, washer, seed 49344) with
+a: mu 0.5, 1200 tu and b: mu 0.2, 800 tu. Pair angle = azimuth of neutron 1 (starts at 0); tip = z of the
+neutrons; proton z = the two protons' z.
+
+| run | t (tu) | pair angle | neutron tip z | proton z | p-p | n-n |
+|---|---|---|---|---|---|---|
+| no gear (q75_alpha_p) | 300 | −41° | 0.00 | ∓2.01 | 4.02 | 2.00 |
+| | 450 | −87° | ∓0.02 | ∓2.04 | 4.08 | 2.01 |
+| | 800 | −243° | ∓1.04 | ∓3.08 | 6.15 | 3.83 |
+| | 1100 | −304° | ∓2.6 | ∓4.6 | 9.23 | 8.82 |
+| b: mu 0.2 | 300 | −7° | ∓0.02 | ∓2.04 | 4.07 | 2.00 |
+| | 600 | −37° | ∓0.09 | ∓2.10 | 4.20 | 2.01 |
+| | 790 | −73° | ∓0.33 | ∓2.38 | 4.76 | 2.12 |
+| a: mu 0.5 | 300 | −3° | 0.00 | ∓2.03 | 4.05 | 2.00 |
+| | 600 | −15° | ∓0.01 | ∓2.03 | 4.07 | 2.01 |
+| | 900 | −32° | ∓0.01 | ∓2.06 | 4.12 | 2.02 |
+| | 1050 | −40° | ∓0.05 | ∓2.06 | 4.14 | 2.01 |
+| | 1190 | −51° | ∓0.04 | ∓2.14 | 4.32 | 2.02 |
+
+- **The gear slows the pair's turn, and the sandwich holds longer.** With mu 0.5 the neutron pair turns
+  about 50° in 1190 tu, against about 90° in 450 tu without the gear. The neutrons stay flat
+  (tip ≤ 0.05), and p-p stays at 4.0–4.15 until ~1050 tu. Without the gear p-p is 9.2 at 1100. mu 0.2 is
+  in between: it is coming apart by 600–790 tu, about 150–200 tu later than with no gear.
+- **What the gear does.** The gear force acts mostly between the two neutrons: tens to ~150 per unit time,
+  sideways, in 84 of 119 intervals at mu 0.5 and 74 of 79 at mu 0.2. A proton face grips a neutron only now and then (18 of 119 intervals at
+  mu 0.5, 29 of 79 at mu 0.2), always sideways. Its torque about z on the orbital motion
+  averages +220..+290 (mu 0.5) and +195 (mu 0.2). That is against the proton-driven turning drive of
+  −170..−235 measured in §15.75. The impulse pair is internal, so the cluster's total angular momentum
+  does not change. The gear takes the pair's orbital turn and puts it into the neutrons' own tumble at the
+  contact.
+- **mu 0.5 still drifts.** Over 1190 tu the protons move off the axis sideways (p1 x −0.27, p2 +0.20), the
+  four p-n gaps become unequal (2.30–2.49), and p-p rises 4.14 → 4.32 in the last 150 tu. The run ended
+  before it either settled or came apart. The pair was then at only ~45°, so this late opening is not the
+  past-90° tipping of the run without the gear. A likely cause, not yet tested: the proton grips grow late
+  in the mu 0.5 run. Before 500 tu they are below ~75; at 581, 882, 1072 and 1082 tu they are 300–480.
+  They point the way the protons drift: proton 1 is pushed toward −x−y and drifts to −x, and proton 2 is
+  pushed toward +x and drifts to +x. So the spinning proton faces may be dragging themselves sideways off
+  the neutron posts.
+- One seed and one run for each mu. mu has no Mathis value yet; 0.5 and 0.2 are test values.
 
 ## 12. Out of scope for this step
 
