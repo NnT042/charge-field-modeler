@@ -6271,6 +6271,7 @@ stays above 2.3.
 |---|---|---|
 | sandwich: protons z ±2, neutron posts x ±1 (q75_alpha_a) | −1304 / −1289 | +623 / +632 |
 | inverse: neutrons z ±2, proton posts x ±1 (q75_alpha_d) | −1654 / −1665 | −162 / −131 |
+| **chain n–p–p–n: z −3, −1, +1, +3 (q75_alpha_e)** | **+2305 / +2251** | −86 / −73 |
 
 - **The sandwich comes apart at once.** Free, the protons leave along ±z (4.6 out at 170 tu) while the
   neutrons stay side by side at 2.00. Washer (q75_alpha_b) and sphere (q75_alpha_c) give the same motion:
@@ -6290,13 +6291,95 @@ stays above 2.3.
   shadowing (+538 of the +623 on n1), not by the protons (+29).
 - **Reading note.** `toward neighbours` on the `screen body` line is the body's total force projected on
   the direction to each neighbour. It does not say which neighbour causes it; use the push-by-source table.
-- Compare §15.69: with the lane, a proton coaxial with a neutron at contact feels only −150 / −36, against
-  −2480 without it. Here every neutron sits 27–63° off the proton's axis, so its photons miss the lane.
-  That fits, but no run varies the angle alone.
-- Not settled: the axial chain n–p–p–n (q75_alpha_e) is paused before its first result. It failed on every
-  body under the older settings. In that same older screen p–n–n–p was the axial layout with nothing pushed
-  out (n +1067 / +1103, p −1 / +257), so it is the natural next one to repeat here. These layouts also keep the envelope spacing (2), not the trace's own
-  touching distance.
+- **The chain is the first of the three that presses the protons in.** On the lower proton the +2306 is:
+  neutrons' photons +1584 (its own neutron's beam alone +1685), ambient shadowing +878, own emission +275,
+  the other proton −28, recoil −403. Each end neutron is pushed out weakly (−86 / −73), so the ends are
+  not held. Tilt torques are ≤ 9.
+- **One reading fits all three:** a neutron pushes the proton beside it away. In the chain the neutrons
+  are outside, so that push drives the protons together; in the other two layouts it drives them out.
+  The funnel makes this push strong even close to in line: −1392 for a p–n pair with the proton tilted 5°
+  (§15.72), against −150 / −36 with the lane alone (§15.69).
+- Under the older settings the same chain failed on every body (p −1141 / −950), so this result depends
+  on the present settings (lane, funnel aim 1 → edge −1, masspath mix, averaged maze).
+- **Limits.** One seed, frozen, on the line. Sideways slip, tilt and the loss of the end neutrons can only
+  show in a free run. These layouts also keep the envelope spacing (2), not the trace's own touching
+  distance.
+
+**Free n–p–p–n (q75_f, 2026-12-21, ESTELLE).** Same chain as q75_alpha_e, free, washer contact, no
+neutron rule, seed 49344, MASS 7e6, INERTIA 2.8e6, LSPIN 8.75e5. Script reference/tc75/q75f.sh.
+
+| t (tu) | gaps n1–p1 / p1–p2 / p2–n2 | force in (z) p1 / p2 | max sideways |
+|---|---|---|---|
+| 100 | 2.01 / 2.01 / 2.02 | +1871 / +1779 | 0.02 |
+| 300 | 2.13 / 2.03 / 2.12 | +496 / +431 | 0.05 |
+| 501 | 2.09 / 2.06 / 2.35 | +898 / +399 | 0.08 |
+| 701 | 2.76 / 2.12 / 2.62 | +1497 / +1336 | 0.33 |
+| 869 | 3.90 / 3.39 / 2.89 | stopped | 1.4 |
+
+- **The chain opens at ~480 tu** (last time every neighbour gap is ≤ 2.3), earlier than the free n–p–n with
+  the washer (~1050–1160). The protons stay pressed together until ~700 tu; the end neutrons leave first,
+  as the frozen run's weak outward push (−86 / −73) said they would, and then the chain slides sideways.
+- Tilts against the line stay small (≤ 8° in the 10-step samples). This failure is the ends not being held,
+  not the tilt loop of §15.73.
+- So n–p–p–n is not a stable alpha here either. The inward press on the protons comes from the end
+  neutrons' beams, and nothing holds the neutrons in.
+
+**Mathis on neutron strength in the alpha (deut.pdf, read 2026-12-21 via search_mathis).** The two He4
+neutrons sit side by side and antiparallel between the protons; one channels the up charge and the other
+the down, so each carries about half its 0.685 maximum, ~0.34 of a proton. Tritium (n–p–n on one axis) gives
+two neutrons 1.37 against one proton, more than the proton can channel, so by his account it is unstable;
+our free n–p–n coming apart fits that. Our present neutron takes in ~0.93 of a proton's photons (8260 vs
+8908, §15.59). In the old engine (§15.36) the sandwich held free 600 tu on two seeds with `deflect` 1/3
+(~0.05 of a proton) but not at 0.72 (~0.3); that engine also bound two bare protons (§15.39). Two frozen
+screens of the sandwich with weaker neutrons (`CFM_D_INTAKE_N=deflect0.72` and `deflect0.3333`,
+`CFM_D_PIPE=p`) were run after q75_f (q75g.sh).
+
+**Weaker neutrons, frozen sandwich (q75_alpha_g/h, seed 49344).** Force per body, + = toward the centre;
+neutron intake = the neutrons' captures per unit time over the protons'.
+
+| run | neutron intake | neutron / proton intake | protons | neutrons |
+|---|---|---|---|---|
+| q75_alpha_a, full neutron, PIPE=pn | ball | 7960 / 8300 = 0.96 | −1304 / −1289 | +623 / +632 |
+| q75_alpha_g, PIPE=p | deflect 0.72 | 7320 / 7900 = 0.93 | −587 / −582 | +1004 / +997 |
+| **q75_alpha_h, PIPE=p** | **deflect 1/3** | **1205 / 7580 = 0.16** | **+128 / +133** | **+555 / +534** |
+
+- **With near-inert neutrons every body in Mathis's sandwich is pressed inward**, the first He4 layout to
+  do so here. Tilt torques are ≤ 5 on every body (q75_alpha_a: 65 and 90).
+- What changes on the protons (body 0, pair minus alone): the ambient entries now push it in (+196 N, +96 S;
+  in g they were +168 / −229), and the neutrons' photons push it out far less (−101, against −621 in g). The neutrons are held by
+  ambient shadowing (+461 / +536 on n1).
+- **The old-engine mapping does not carry over.** deflect 0.72 here still takes in 0.93 of a proton's
+  photons, so g is not a weaker neutron; its smaller push on the protons than a's (−587 vs −1304) comes
+  mostly from turning the lane and funnel off on the neutrons (PIPE=p). Mathis's ~0.34 lies between
+  g (0.93) and h (0.16); an opening between 1/3 and 0.72 has not been run.
+
+**Free sandwich with near-inert neutrons (q75_alpha_i, q75h.sh).** As q75_alpha_h, free, washer contact,
+MASS 7e6, INERTIA 2.8e6, LSPIN 8.75e5, 8000 steps (480 tu), seed 49344. It did not come apart in 480 tu
+(the full-strength sandwich had its protons 4.6 out by 170 tu), but it is loosening:
+
+| t (tu) | p–p | n–n | p0–n1 / p0–n2 / n1–p3 / n2–p3 | neutron pair turned about z | pair tilt (z of n1 / n2) |
+|---|---|---|---|---|---|
+| 0 | 4.00 | 2.00 | 2.24 / 2.24 / 2.24 / 2.24 | 0° | 0 / 0 |
+| 120 | 4.02 | 2.00 | 2.25 / 2.26 / 2.25 / 2.24 | 5° | −0.01 / +0.01 |
+| 240 | 4.06 | 2.00 | 2.25 / 2.28 / 2.24 / 2.28 | 24° | −0.02 / +0.02 |
+| 360 | 4.17 | 2.02 | 2.26 / 2.42 / 2.28 / 2.31 | 54° | −0.04 / +0.07 |
+| 471 | 4.48 | 2.07 | 2.26 / 2.73 / 2.56 / 2.29 | 90° | −0.16 / +0.20 |
+
+- **The neutron pair turns about the proton axis, faster and faster** (~0.1°/tu at first, ~0.35°/tu at the
+  end). The frozen screen already showed the drive: cluster torque about z, orbital −235.
+- **As it turns, the pair tips** (n1 down, n2 up, ~10° by 470 tu), so two of the four p–n contacts open
+  (p0–n2 2.73, n1–p3 2.56), and the protons drift apart (p–p 4.00 → 4.48, speeding up after ~300 tu).
+- The protons' axes stay within ~5° of z. The inward push on the protons falls from ~+135 to ~+70; the
+  neutrons get opposite z pushes late on (n1 −279, n2 +246), the force tipping the pair.
+- So the weak-neutron sandwich is the best He4 so far (still together at 480 tu, every body pressed in at
+  the start), but it is not stable: the turning pair tips and loosens it. One seed, one strength (0.16).
+
+Scaling note (user, 2026-12-21): heavy atoms are stacks of alphas bound to other stacks that swing in a
+carousel. A chain whose end neutrons push hard on whatever their beams hit would set neutron against
+neutron at every stack joint, so even a held n–p–p–n may not stack. A sandwich has protons on its outer
+faces, hole outward, which is the face Mathis stacks.
+
+Files: reference/tc75 (q75_*, q75e_a..c.sh, q75f.sh, q75g.sh, q75h.sh), scripts/isabelle/queue75.
 
 ## 12. Out of scope for this step
 
