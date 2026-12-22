@@ -6379,7 +6379,123 @@ carousel. A chain whose end neutrons push hard on whatever their beams hit would
 neutron at every stack joint, so even a held n–p–p–n may not stack. A sandwich has protons on its outer
 faces, hole outward, which is the face Mathis stacks.
 
-Files: reference/tc75 (q75_*, q75e_a..c.sh, q75f.sh, q75g.sh, q75h.sh), scripts/isabelle/queue75.
+**Mathis on the spinning alpha (read 2026-12-21).** oxygen.pdf: the two alpha protons spin the same way
+(as in our layout); opposite spins would pull charge in "and blast the two neutrons out". The neutrons are
+posts that keep the protons from turning, and alphas spin when stacked (so a turning neutron pair may be
+the alpha spinning, not a fault). stack.html: two posts are enough only because the proton disks spin and
+cannot warp; the neutrons sit across the main charge line, feel little of it, and resist turning by their
+own angular momentum. wig.pdf: in He3 the single neutron is held between the protons by charge pressure
+from both sides.
+
+**Queued (q75i.sh, ESTELLE, started 19:56, seed 49344, layout of q75_alpha_h unless stated):**
+j frozen, opening 0.5 (aiming at the ~0.34 intake); k frozen, opening 1/3 with the neutron pair tipped
+10° about y (is the tip restoring?); l frozen, opening 1/3 with the neutron axes swapped (does the
+orbital torque about z reverse?); m free, opening 0.5, washer, 480 tu.
+
+**Results of q75i (2026-12-22).** Frozen, + = toward the centre; "z couple" = the z forces on n1 (at +x)
+and n2 (at −x), which tip the pair about y.
+
+| run | neutron / proton intake | protons | neutrons | z couple n1 / n2 | orbital torque about z |
+|---|---|---|---|---|---|
+| q75_alpha_h, opening 1/3 | 0.16 | +128 / +133 | +555 / +534 | −63 / +85 | −235 |
+| q75_alpha_k, 1/3, pair tipped 10° | 0.16 | +130 / +129 | +526 / +512 | −68 / +91 | −169 |
+| q75_alpha_l, 1/3, neutron axes swapped | 0.16 | +118 / +110 | +642 / +659 | −111 / +166 | −220 |
+| **q75_alpha_j, opening 0.5** | **0.37** | **+11 / +22** | **+617 / +632** | **+1 / +13** | −228 |
+
+- **Opening 0.5 gives an intake of 0.37 of a proton**, close to Mathis's ~0.34. Every body is still pressed
+  inward, though the protons only just (+11 / +22).
+- **The tipping couple belongs to the 1/3 setting.** At 1/3 it is there with no tip (h) and the same with
+  a 10° tip (k), so it is neither restoring nor growing with the tip: a steady drive. Swapping the neutron
+  axes (l) does not reverse it. At 0.5 it is almost gone.
+- **The orbital torque that turns the pair is the same in every run (−170..−235)** and does not reverse
+  when the neutron axes are swapped, so the neutrons' own spins do not drive it. Next check: flip the
+  protons (q75_alpha_n).
+
+**Free, opening 0.5 (q75_alpha_m, seed 49344, 480 tu), against q75_alpha_i (1/3):**
+
+| t (tu) | p–p, 0.5 / 1/3 | pair turned, 0.5 / 1/3 | pair tilt (z of n1 / n2), 0.5 | largest p–n gap, 0.5 / 1/3 |
+|---|---|---|---|---|
+| 120 | 4.01 / 4.02 | 6° / 5° | −0.00 / −0.00 | 2.25 / 2.26 |
+| 240 | 4.02 / 4.06 | 26° / 24° | −0.00 / +0.00 | 2.27 / 2.28 |
+| 360 | 4.03 / 4.17 | 58° / 54° | +0.00 / +0.01 | 2.31 / 2.42 |
+| 471 | 4.10 / 4.48 | 95° / 90° | −0.03 / +0.03 | 2.35 / 2.73 |
+
+- At Mathis's strength the pair turns at the same rate, but it hardly tips (±0.03 against ±0.16/0.20) and
+  the protons part far more slowly (+0.10 against +0.48 in 470 tu). The best He4 so far.
+- It is still loosening, faster late on (p–p +0.01 by 240, +0.10 by 470), and the pair has slid ~0.05 in y,
+  so one side's p–n contacts open (2.31 / 2.35).
+
+**Queued (q75j.sh, started 2026-12-22 03:03):** n frozen at 0.5 with both protons flipped to −z (does the
+orbital torque reverse?); o free at 0.5, seed 1, 480 tu; p free at 0.5, seed 49344, 1200 tu.
+
+**Results of q75j (2026-12-22, opening 0.5 = intake 0.37).**
+- **Protons flipped to −z (q75_alpha_n, frozen):** orbital torque about z +36 (with +z protons −228),
+  bodies' own −42, total −6. So the turning drive comes from the protons, but flipping them does not
+  reverse it; it almost cancels. Flipping also changes which pole faces the centre, so this is not a
+  mirror. Protons +43 / +10, neutrons +603 / +617, z couple +58 / −51.
+- **Seed 1, free (q75_alpha_o), 480 tu:** the same pattern, a little looser: pair turned ~135°,
+  tip ±0.06, p–p 4.20 (seed 49344: 4.10), the lower proton slid ~0.27 in x by 400 tu.
+- **Long run, seed 49344 (q75_alpha_p):** identical to q75_alpha_m up to 470 tu. Then the pair tips and
+  the sandwich comes apart:
+
+| t (tu) | p–p | pair turned | tip (z of n1 / n2) |
+|---|---|---|---|
+| 440 | 4.07 | 84° | −0.01 / +0.01 |
+| 501 | 4.17 | 107° | −0.04 / +0.05 |
+| 561 | 4.35 | 133° | −0.14 / +0.14 |
+| 641 | 4.79 | 174° | −0.36 / +0.36 |
+| 801 | 6.15 | 243° | −1.04 / +1.03 |
+| 1112 | stopped | | |
+
+  The tip grows by about e every ~50–85 tu once it starts, and the protons ride apart on the leaning posts.
+  So at Mathis's strength the sandwich lasts ~450–500 tu, longer than at 1/3 but not stable.
+- **Queued (q75k.sh, 08:10):** what sets off the tip? q frozen with the pair turned 90° (as at ~450 tu);
+  r frozen with the pair along x and the protons at z ±2.12 (p–p 4.24, as at ~520 tu).
+
+**Results of q75k (2026-12-22, frozen, opening 0.5).**
+
+| run | protons | neutrons | z couple n1 / n2 | orbital torque about z |
+|---|---|---|---|---|
+| q75_alpha_j, pair along x, p–p 4.00 | +11 / +22 | +617 / +632 | +1 / +13 | −228 |
+| q75_alpha_q, pair along y (turned 90°) | +31 / +16 | +602 / +684 | +53 / −54 | −14 |
+| q75_alpha_r, pair along x, p–p 4.24 | **−16 / −12** | +560 / +591 | +4 / +45 | −156 |
+
+- **The protons sit in an almost flat well.** At 4.00 they are only just held (+11..+31); moved apart to
+  4.24 they are pushed out. That is why the free sandwich drifts open, and once the gap is wider the posts
+  have room to lean.
+- **The forces depend on which way the pair points** (z couple ±54 along y, ~0 along x; orbital torque
+  −228 along x, −14 along y). The protons' field is not quite symmetric about their axis, so a turning
+  pair meets a changing push. Frozen, the couple along y tips n1 up, while in the free run n1 went down
+  as the pair passed 90°, so the static couple alone does not explain the lean.
+
+Files: reference/tc75 (q75_*, q75e_a..c.sh, q75f.sh, q75g.sh, q75h.sh, q75i.sh, q75j.sh, q75k.sh), scripts/isabelle/queue75.
+
+### 15.76 tc76: a gear contact (2026-12-22, ESTELLE)
+
+**Why.** Mathis's collisions are edge-to-edge "gear" interactions with the force at the tangent of the
+contact point (neut2, halbach, uran; memory reference_collision_mechanics). Our washer contact (§15.75)
+only pushes along the normal, so a spinning proton face slides over the neutron posts without gripping.
+In the free sandwich at Mathis's neutron strength (§15.75, q75_alpha_p) the posts lean and the protons
+ride apart after ~470 tu.
+
+**Knob (off by default):** `CFM_D_GEAR = mu` in report_deuteron, with `CFM_D_SHAPE=trace`,
+`CFM_D_INERTIA > 0` and `CFM_D_LSPIN > 0`. Whenever the washer contact gives a normal impulse j_n, it also
+gives a tangential impulse against the surface slip, |j_t| = min(mu |j_n|, the impulse that stops the
+slip). The slip is the difference of the two surface velocities at the contact point, each
+v + (w_tumble + a L_s / I) x r, so a body's own spin counts (rate L_s / I = 0.3125 rad/tu with the usual
+LSPIN 8.75e5, INERTIA 2.8e6). j_t changes both bodies' velocities and angular momenta; the axial part is
+then reset by the spin update as before (spins stay driven, so a spinning face can keep dragging).
+Log: `gear F (x,y,z)` per body per unit time and its torque about the cluster's z (`torque z`).
+
+- Mathis's antiparallel neutron pair meshes: side by side with opposite spins their surfaces move the same
+  way where they touch, so the rule gives them no grip unless the pair also turns or tumbles. Parallel
+  spins would grind.
+- With mu 0 nothing changes (the new code runs only for mu > 0). Smoke run (120 steps, mu 0.5) ran clean;
+  gear forces of tens per unit time, mostly between the two neutrons as the pair turns.
+
+**Queued (reference/tc76/q76.sh, started 10:18):** the dsmc gates on the new binary (cfm76.exe), then the
+free sandwich of q75_alpha_p (opening 0.5, washer, seed 49344) with a: mu 0.5, 1200 tu and b: mu 0.2,
+800 tu.
 
 ## 12. Out of scope for this step
 

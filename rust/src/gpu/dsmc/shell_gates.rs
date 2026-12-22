@@ -2865,6 +2865,18 @@ fn report_deuteron() {
         _ => None,
     };
     let mut ctorque = vec![DVec3::ZERO; n];
+    // Doc §15.76 gear contact TEST (off by default): CFM_D_GEAR = mu > 0 adds a
+    // tangential (friction) impulse to each washer contact impulse, Coulomb
+    // capped at mu * |normal impulse| and never more than stops the slip. The
+    // slip includes each body's own spin (axis * L_s / I), so a spinning
+    // proton face drags what it touches along its spin (Mathis's gear
+    // analogy, tangent force at the contact). Needs CFM_D_SHAPE=trace,
+    // CFM_D_INERTIA > 0 and CFM_D_LSPIN > 0. The spins stay driven.
+    let gear: f64 = env("CFM_D_GEAR", "0").parse().unwrap();
+    if gear > 0.0 {
+        println!("gear contact: mu {gear}, spin rate L_s/I {:.4} (needs SHAPE=trace, INERTIA, LSPIN)", if inertia > 0.0 { l_spin / inertia } else { 0.0 });
+    }
+    let mut gforce = vec![DVec3::ZERO; n];
     let mut fsum = vec![DVec3::ZERO; n];
     let mut tsum = vec![DVec3::ZERO; n];
     // Doc §15.36: the axial part of each body's torque (spin-up of its own
@@ -2955,6 +2967,29 @@ fn report_deuteron() {
                                     l_ang[k] += rk.cross(jv);
                                     ctorque[i] += ri.cross(-jv);
                                     ctorque[k] += rk.cross(jv);
+                                }
+                                if gear > 0.0 && rotating && l_spin > 0.0 {
+                                    // Doc §15.76: surface slip after the normal
+                                    // impulse, with the bodies' own spins.
+                                    let wf = |b: usize, l: &[DVec3]| {
+                                        let a = q[b] * DVec3::Z;
+                                        (l[b] - a * l[b].dot(a)) / inertia + a * (l_spin / inertia)
+                                    };
+                                    let vs = (v[k] + wf(k, &l_ang).cross(rk)) - (v[i] + wf(i, &l_ang).cross(ri));
+                                    let vt = vs - nrm * vs.dot(nrm);
+                                    if vt.length() > 1e-12 {
+                                        let th = vt / vt.length();
+                                        let dt_ = 1.0 / m_b[i] + 1.0 / m_b[k] + (ri.cross(th).length_squared() + rk.cross(th).length_squared()) / inertia;
+                                        let jt = th * (gear * jv.length()).min(vt.length() / dt_);
+                                        v[i] += jt / m_b[i];
+                                        v[k] -= jt / m_b[k];
+                                        l_ang[i] += ri.cross(jt);
+                                        l_ang[k] += rk.cross(-jt);
+                                        ctorque[i] += ri.cross(jt);
+                                        ctorque[k] += rk.cross(-jt);
+                                        gforce[i] += jt;
+                                        gforce[k] -= jt;
+                                    }
                                 }
                             }
                             contacts_now += 1;
@@ -3142,6 +3177,20 @@ fn report_deuteron() {
                         line += &format!(" {rr:+.0} {aa:+.0}");
                     }
                     ctorque = vec![DVec3::ZERO; n];
+                    if gear > 0.0 {
+                        // Doc §15.76: gear (tangential) force per body, and its
+                        // torque about the cluster's z through the centre of mass.
+                        let com = (0..n).map(|b| x[b] * m_b[b]).sum::<DVec3>() / m_tot;
+                        line += " | gear F";
+                        let mut tz = 0.0;
+                        for b in 0..n {
+                            let f = gforce[b] / tw;
+                            tz += (x[b] - com).cross(f).z;
+                            line += &format!(" ({:+.0},{:+.0},{:+.0})", f.x, f.y, f.z);
+                        }
+                        line += &format!(" torque z {tz:+.0}");
+                        gforce = vec![DVec3::ZERO; n];
+                    }
                 }
                 twin = vec![DVec3::ZERO; n];
             }

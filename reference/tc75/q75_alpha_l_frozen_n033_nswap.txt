@@ -1,0 +1,205 @@
+
+running 1 test
+=== deuteron: pnnp axial, sep0 3, mass 1e6, damp 0, fixed centre true, lambda 0.3, n_a 8000, h 0.25, dt 0.06, phi 0.667, r_d 6 ===
+intake Ball, neutron intake Some(PolarDeflect { aperture: 0.3333 }), through hole 0, maze speed EjectSurface, pipe 'p' within 90 deg, mouth 0.2222222222, lane 1, swirl 0 deg, channel spin rule 0 eta 0 quantum 0 edge 0, held helix level 0 (radius 0.0000)
+photon mix norm MassPath: mean birth mass 3.750, hit-box factor 17.656, mass scale 0.2667, sigma scale 0.0566
+pipe focus Some(1.0) edge Some(-1.0)
+test gpu::dsmc::shell_gates::report_deuteron has been running for over 60 seconds
+self-force neutron: (-82.3, -3.8, +39.2) per unit time
+self-torque neutron: (+0.1, +7.1, +0.2) per unit time
+self-force neutron along its axis +39.2, across 82.4
+alone neutron: photon spin torque: net along axis -0.30, across 0.36 | in along axis: S- +7.53 S+ +15.11 N- -3.10 N+ -6.29 | out along axis +13.55 | selective in (S+ and N-) +12.01
+alone neutron: collisions near body 0's poles (s<1, within 45 deg; per unit time, s<0.5 in brackets): | N total 100528 a-a 83271 (24378) a-o 15969 (6707) a-x 0 (0) o-o 1288 (850) o-x 0 (0) x-x 0 (0) | S total 96127 a-a 78828 (22818) a-o 15949 (6565) a-x 0 (0) o-o 1350 (882) o-x 0 (0) x-x 0 (0)
+alone neutron: crowded cells: 0 cells over 2048 (mean occupied cell 114)
+    axis column (bodies at |z| <= 0.00), z bin: per cell | outward | beam | level 3 | from a body | toward axis | hits so far
+      z -6.00..-5.50: 121 | 0.52 | 0.00 | 0.39 | 0.00 | -0.018 | 61
+      z -5.50..-5.00: 123 | 0.49 | 0.00 | 0.43 | 0.00 | -0.016 | 120
+      z -5.00..-4.50: 138 | 0.50 | 0.01 | 0.41 | 0.01 | +0.016 | 176
+      z -4.50..-4.00: 122 | 0.49 | 0.01 | 0.41 | 0.01 | -0.001 | 239
+      z -4.00..-3.50: 131 | 0.49 | 0.01 | 0.40 | 0.01 | +0.003 | 265
+      z -3.50..-3.00: 128 | 0.50 | 0.03 | 0.39 | 0.03 | +0.024 | 313
+      z -3.00..-2.50: 116 | 0.51 | 0.05 | 0.39 | 0.05 | +0.013 | 362
+      z -2.50..-2.00: 118 | 0.51 | 0.08 | 0.38 | 0.08 | -0.003 | 347
+      z -2.00..-1.50: 125 | 0.55 | 0.16 | 0.39 | 0.16 | +0.002 | 379
+      z -1.50..-1.00: 127 | 0.60 | 0.41 | 0.39 | 0.41 | -0.052 | 395
+      z -1.00..-0.50: 9 | 0.70 | 0.72 | 0.53 | 0.72 | +0.119 | 562
+      z -0.50..+0.00: 0 | 0.00 | 1.00 | 1.00 | 1.00 | -0.191 | 751
+      z +0.00..+0.50: 0 | 0.00 | 1.00 | 0.00 | 1.00 | -0.226 | 91
+      z +0.50..+1.00: 8 | 0.67 | 0.68 | 0.38 | 0.68 | -0.032 | 348
+      z +1.00..+1.50: 131 | 0.59 | 0.35 | 0.38 | 0.35 | -0.023 | 381
+      z +1.50..+2.00: 119 | 0.52 | 0.15 | 0.42 | 0.15 | +0.004 | 388
+      z +2.00..+2.50: 116 | 0.51 | 0.07 | 0.40 | 0.07 | +0.010 | 370
+      z +2.50..+3.00: 120 | 0.51 | 0.04 | 0.44 | 0.04 | +0.008 | 360
+      z +3.00..+3.50: 122 | 0.51 | 0.02 | 0.42 | 0.02 | +0.018 | 346
+      z +3.50..+4.00: 118 | 0.49 | 0.02 | 0.39 | 0.02 | +0.007 | 265
+      z +4.00..+4.50: 129 | 0.48 | 0.01 | 0.41 | 0.01 | +0.042 | 241
+      z +4.50..+5.00: 118 | 0.49 | 0.01 | 0.39 | 0.01 | +0.008 | 171
+      z +5.00..+5.50: 125 | 0.51 | 0.00 | 0.39 | 0.00 | +0.034 | 124
+      z +5.50..+6.00: 122 | 0.54 | 0.00 | 0.37 | 0.00 | +0.015 | 61
+alone neutron: pipe: photons turned onto the axis per unit time: 22395
+push by source, body 0 neutron (pole facing the centre: north); per unit time: photons | force toward the centre, pair / alone / difference | torque across the axis (size), pair / alone / difference
+  ambient (never captured) N entry:   11191 /       0 |   -7451.7 /      +0.0 /  -7451.7 |     +2.7 /     +0.0 /     +2.7 | crossed part:      0 photons, force +0.0, torque +0.0
+  ambient (never captured) S entry:   11109 /       0 |   +7452.1 /      +0.0 /  +7452.1 |     +2.8 /     +0.0 /     +2.8 | crossed part:      0 photons, force +0.0, torque +0.0
+  own emission             N entry:     708 /       0 |    -578.7 /      +0.0 /   -578.7 |     +1.4 /     +0.0 /     +1.4 | crossed part:      0 photons, force +0.0, torque +0.0
+  own emission             S entry:     702 /       0 |    +598.8 /      +0.0 /   +598.8 |     +0.6 /     +0.0 /     +0.6 | crossed part:      0 photons, force +0.0, torque +0.0
+  recoil of what it sends out      :                   |     +18.6 /      +0.0 /    +18.6 |     +0.4 /     +0.0 /     +0.4
+  total                            :                   |     +39.2 /      +0.0 /    +39.2 |     +7.1 /     +0.0 /     +7.1
+pipe focus Some(1.0) edge Some(-1.0)
+self-force proton : (+2.4, -2.6, +2.4) per unit time
+self-torque proton : (-0.8, -1.0, -8.2) per unit time
+self-force proton  along its axis +2.4, across 3.6
+alone proton : photon spin torque: net along axis +2.16, across 5.12 | in along axis: S- +3.11 S+ +6.42 N- -2.50 N+ -5.13 | out along axis -0.26 | selective in (S+ and N-) +3.92
+alone proton : collisions near body 0's poles (s<1, within 45 deg; per unit time, s<0.5 in brackets): | N total 120111 a-a 76902 (23871) a-o 38319 (14521) a-x 0 (0) o-o 4890 (2211) o-x 0 (0) x-x 0 (0) | S total 119704 a-a 76813 (23837) a-o 38045 (14441) a-x 0 (0) o-o 4846 (2200) o-x 0 (0) x-x 0 (0)
+alone proton : crowded cells: 0 cells over 2048 (mean occupied cell 116)
+    axis column (bodies at |z| <= 0.00), z bin: per cell | outward | beam | level 3 | from a body | toward axis | hits so far
+      z -6.00..-5.50: 123 | 0.51 | 0.00 | 0.35 | 0.01 | -0.030 | 50
+      z -5.50..-5.00: 125 | 0.53 | 0.00 | 0.41 | 0.01 | -0.009 | 128
+      z -5.00..-4.50: 121 | 0.51 | 0.00 | 0.42 | 0.02 | +0.004 | 187
+      z -4.50..-4.00: 124 | 0.50 | 0.00 | 0.42 | 0.04 | -0.016 | 252
+      z -4.00..-3.50: 130 | 0.52 | 0.00 | 0.42 | 0.05 | -0.017 | 317
+      z -3.50..-3.00: 129 | 0.50 | 0.00 | 0.42 | 0.06 | -0.005 | 357
+      z -3.00..-2.50: 129 | 0.50 | 0.00 | 0.42 | 0.06 | -0.014 | 387
+      z -2.50..-2.00: 122 | 0.48 | 0.00 | 0.46 | 0.11 | -0.006 | 428
+      z -2.00..-1.50: 125 | 0.49 | 0.00 | 0.48 | 0.12 | +0.002 | 460
+      z -1.50..-1.00: 131 | 0.50 | 0.00 | 0.49 | 0.18 | -0.035 | 503
+      z -1.00..-0.50: 124 | 0.44 | 0.00 | 0.52 | 0.23 | +0.045 | 511
+      z -0.50..+0.00: 121 | 0.41 | 0.00 | 0.53 | 0.25 | -0.076 | 509
+      z +0.00..+0.50: 121 | 0.39 | 0.00 | 0.52 | 0.24 | -0.027 | 509
+      z +0.50..+1.00: 130 | 0.43 | 0.00 | 0.48 | 0.21 | +0.061 | 484
+      z +1.00..+1.50: 128 | 0.49 | 0.00 | 0.51 | 0.17 | -0.022 | 481
+      z +1.50..+2.00: 118 | 0.47 | 0.00 | 0.44 | 0.14 | -0.018 | 466
+      z +2.00..+2.50: 128 | 0.47 | 0.00 | 0.44 | 0.09 | +0.026 | 440
+      z +2.50..+3.00: 124 | 0.47 | 0.00 | 0.45 | 0.08 | +0.038 | 419
+      z +3.00..+3.50: 131 | 0.50 | 0.00 | 0.42 | 0.07 | +0.039 | 359
+      z +3.50..+4.00: 127 | 0.49 | 0.00 | 0.42 | 0.04 | +0.015 | 296
+      z +4.00..+4.50: 124 | 0.48 | 0.00 | 0.44 | 0.03 | +0.003 | 256
+      z +4.50..+5.00: 126 | 0.51 | 0.00 | 0.41 | 0.02 | +0.013 | 185
+      z +5.00..+5.50: 125 | 0.49 | 0.00 | 0.40 | 0.01 | -0.023 | 122
+      z +5.50..+6.00: 119 | 0.51 | 0.00 | 0.38 | 0.00 | +0.021 | 49
+alone proton : pipe: photons turned onto the axis per unit time: 686
+push by source, body 0 proton (pole facing the centre: north); per unit time: photons | force toward the centre, pair / alone / difference | torque across the axis (size), pair / alone / difference
+  ambient (never captured) N entry:    2868 /       0 |    -647.4 /      +0.0 /   -647.4 |     +0.8 /     +0.0 /     +0.8 | crossed part:      0 photons, force +0.0, torque +0.0
+  ambient (never captured) S entry:    2864 /       0 |    +649.7 /      +0.0 /   +649.7 |     +3.1 /     +0.0 /     +3.1 | crossed part:      0 photons, force +0.0, torque +0.0
+  own emission             N entry:    1370 /       0 |    -270.7 /      +0.0 /   -270.7 |     +2.1 /     +0.0 /     +2.1 | crossed part:      0 photons, force +0.0, torque +0.0
+  own emission             S entry:    1369 /       0 |    +269.2 /      +0.0 /   +269.2 |     +2.2 /     +0.0 /     +2.2 | crossed part:      0 photons, force +0.0, torque +0.0
+  recoil of what it sends out      :                   |      +1.6 /      +0.0 /     +1.6 |     +0.0 /     +0.0 /     +0.0
+  total                            :                   |      +2.4 /      +0.0 /     +2.4 |     +1.2 /     +0.0 /     +1.2
+rotation: inertia 0e0, L_spin 0e0, damp 0, neutron align 0 over 10 tu, source stream, mode turn
+layout custom: orients [PoleOn, PoleOn, PoleOn, PoleOn], start [(0.0, 0.0, -2.0), (1.0, 0.0, 0.0), (-1.0, 0.0, 0.0), (0.0, 0.0, 2.0)]
+pipe focus Some(1.0) edge Some(-1.0)
+t   10.02: gaps 2.2361 2.2361 4.0000 2.0000 2.2361 2.2361 | interaction (x,z): p (+9,+131) n (-667,-122) n (+677,+211) p (-17,-119) | max lateral y 0.000 | pos (+0.00,+0.00,-2.00) (+1.00,+0.00,+0.00) (-1.00,+0.00,+0.00) (+0.00,+0.00,+2.00) | contact steps 0 | captures/time 7492 1206 1184 7506
+t   20.04: gaps 2.2361 2.2361 4.0000 2.0000 2.2361 2.2361 | interaction (x,z): p (+28,+125) n (-637,-58) n (+723,+123) p (+17,-80) | max lateral y 0.000 | pos (+0.00,+0.00,-2.00) (+1.00,+0.00,+0.00) (-1.00,+0.00,+0.00) (+0.00,+0.00,+2.00) | contact steps 0 | captures/time 7505 1191 1175 7491
+t   30.06: gaps 2.2361 2.2361 4.0000 2.0000 2.2361 2.2361 | interaction (x,z): p (-15,+98) n (-692,-95) n (+674,+129) p (+11,-104) | max lateral y 0.000 | pos (+0.00,+0.00,-2.00) (+1.00,+0.00,+0.00) (-1.00,+0.00,+0.00) (+0.00,+0.00,+2.00) | contact steps 0 | captures/time 7530 1215 1196 7531
+t   40.08: gaps 2.2361 2.2361 4.0000 2.0000 2.2361 2.2361 | interaction (x,z): p (+13,+86) n (-669,-77) n (+663,+168) p (-6,-111) | max lateral y 0.000 | pos (+0.00,+0.00,-2.00) (+1.00,+0.00,+0.00) (-1.00,+0.00,+0.00) (+0.00,+0.00,+2.00) | contact steps 0 | captures/time 7547 1193 1181 7506
+t   50.10: gaps 2.2361 2.2361 4.0000 2.0000 2.2361 2.2361 | interaction (x,z): p (-39,+131) n (-551,-107) n (+656,+218) p (-21,-125) | max lateral y 0.000 | pos (+0.00,+0.00,-2.00) (+1.00,+0.00,+0.00) (-1.00,+0.00,+0.00) (+0.00,+0.00,+2.00) | contact steps 0 | captures/time 7562 1195 1187 7537
+t   60.12: gaps 2.2361 2.2361 4.0000 2.0000 2.2361 2.2361 | interaction (x,z): p (-21,+107) n (-677,-161) n (+727,+134) p (-24,-126) | max lateral y 0.000 | pos (+0.00,+0.00,-2.00) (+1.00,+0.00,+0.00) (-1.00,+0.00,+0.00) (+0.00,+0.00,+2.00) | contact steps 0 | captures/time 7561 1198 1197 7587
+t   70.14: gaps 2.2361 2.2361 4.0000 2.0000 2.2361 2.2361 | interaction (x,z): p (+14,+112) n (-695,-105) n (+638,+210) p (+7,-98) | max lateral y 0.000 | pos (+0.00,+0.00,-2.00) (+1.00,+0.00,+0.00) (-1.00,+0.00,+0.00) (+0.00,+0.00,+2.00) | contact steps 0 | captures/time 7529 1188 1201 7474
+t   80.16: gaps 2.2361 2.2361 4.0000 2.0000 2.2361 2.2361 | interaction (x,z): p (+46,+116) n (-658,-149) n (+584,+144) p (-8,-97) | max lateral y 0.000 | pos (+0.00,+0.00,-2.00) (+1.00,+0.00,+0.00) (-1.00,+0.00,+0.00) (+0.00,+0.00,+2.00) | contact steps 0 | captures/time 7556 1193 1193 7503
+t   90.18: gaps 2.2361 2.2361 4.0000 2.0000 2.2361 2.2361 | interaction (x,z): p (+35,+166) n (-571,-133) n (+677,+187) p (-1,-115) | max lateral y 0.000 | pos (+0.00,+0.00,-2.00) (+1.00,+0.00,+0.00) (-1.00,+0.00,+0.00) (+0.00,+0.00,+2.00) | contact steps 0 | captures/time 7560 1198 1202 7570
+distance 0-1 (proton-neutron): range 2.236 .. 2.236; last quarter mean 2.236
+distance 0-2 (proton-neutron): range 2.236 .. 2.236; last quarter mean 2.236
+distance 0-3 (proton-proton): range 4.000 .. 4.000; last quarter mean 4.000
+distance 1-2 (neutron-neutron): range 2.000 .. 2.000; last quarter mean 2.000
+distance 1-3 (neutron-proton): range 2.236 .. 2.236; last quarter mean 2.236
+distance 2-3 (neutron-proton): range 2.236 .. 2.236; last quarter mean 2.236
+drift of the stack centre +0.000
+spin torque about each body's own axis (+ = spins it up along its axis): p0 +20, n1 -0, n2 -0, p3 +11
+cluster torque about z: orbital -220, bodies' own +32, total -188
+body 0 proton  photon spin torque: net along axis +28.56, across 22.13 | in along axis: S- +5.42 S+ +10.99 N- +4.03 N+ +8.06 | out along axis -0.06 | selective in (S+ and N-) +15.02
+body 1 neutron photon spin torque: net along axis +4.22, across 7.25 | in along axis: S- +8.81 S+ +17.89 N- +0.06 N+ +0.08 | out along axis +22.61 | selective in (S+ and N-) +17.95
+body 2 neutron photon spin torque: net along axis +6.85, across 10.08 | in along axis: S- +9.99 S+ +19.98 N- +1.55 N+ +3.09 | out along axis +27.76 | selective in (S+ and N-) +21.53
+body 3 proton  photon spin torque: net along axis -25.66, across 26.95 | in along axis: S- -3.54 S+ -7.13 N- -4.98 N+ -9.94 | out along axis +0.08 | selective in (S+ and N-) -12.10
+push by source, body 0 proton (pole facing the centre: north); per unit time: photons | force toward the centre, pair / alone / difference | torque across the axis (size), pair / alone / difference
+  ambient (never captured) N entry:    2447 /    2868 |    -456.4 /    -647.4 /   +191.0 |     +5.3 /     +0.8 /     +5.2 | crossed part:      0 photons, force +0.0, torque +0.0
+  ambient (never captured) S entry:    2845 /    2864 |    +732.7 /    +649.7 /    +83.0 |     +5.7 /     +3.1 /     +7.6 | crossed part:      0 photons, force +0.0, torque +0.0
+  own emission             N entry:    1140 /    1370 |    -220.1 /    -270.7 /    +50.7 |     +2.9 /     +2.1 /     +1.3 | crossed part:    896 photons, force -214.2, torque +1.5
+  own emission             S entry:    1128 /    1369 |    +235.2 /    +269.2 /    -34.0 |     +0.7 /     +2.2 /     +1.5 | crossed part:    808 photons, force +190.7, torque +0.7
+  from n1                  N entry:     148 /       0 |     -53.8 /      +0.0 /    -53.8 |    +11.3 /     +0.0 /    +11.3 | crossed part:    134 photons, force -48.7, torque +9.7
+  from n1                  S entry:      61 /       0 |      +6.0 /      +0.0 /     +6.0 |     +1.0 /     +0.0 /     +1.0 | crossed part:     60 photons, force +6.0, torque +1.0
+  from n2                  N entry:     157 /       0 |     -56.0 /      +0.0 /    -56.0 |    +10.8 /     +0.0 /    +10.8 | crossed part:    143 photons, force -49.9, torque +8.6
+  from n2                  S entry:      66 /       0 |      +7.2 /      +0.0 /     +7.2 |     +1.1 /     +0.0 /     +1.1 | crossed part:     64 photons, force +7.3, torque +1.1
+  from p3                  N entry:     117 /       0 |     -41.3 /      +0.0 /    -41.3 |     +1.3 /     +0.0 /     +1.3 | crossed part:    117 photons, force -41.2, torque +1.3
+  from p3                  S entry:      71 /       0 |      +8.1 /      +0.0 /     +8.1 |     +0.5 /     +0.0 /     +0.5 | crossed part:     71 photons, force +8.1, torque +0.5
+  recoil of what it sends out      :                   |     -41.6 /      +1.6 /    -43.2 |     +0.0 /     +0.0 /     +0.0
+  total                            :                   |    +120.0 /      +2.4 /   +117.6 |    +12.0 /     +1.2 /    +11.1
+push by source, body 1 neutron (pole facing the centre: neither); per unit time: photons | force toward the centre, pair / alone / difference | torque across the axis (size), pair / alone / difference
+  ambient (never captured) N entry:    8581 /   11191 |    +525.0 /     -79.4 /   +604.4 |    +18.0 /     +2.7 /    +15.7 | crossed part:      0 photons, force +0.0, torque +0.0
+  ambient (never captured) S entry:    8460 /   11109 |    +487.0 /      -5.2 /   +492.2 |    +16.9 /     +2.8 /    +19.6 | crossed part:      0 photons, force +0.0, torque +0.0
+  from p0                  N entry:    1783 /       0 |    -120.5 /      +0.0 /   -120.5 |     +5.0 /     +0.0 /     +5.0 | crossed part:   1628 photons, force -113.6, torque +4.8
+  from p0                  S entry:     680 /       0 |     -43.6 /      +0.0 /    -43.6 |     +0.4 /     +0.0 /     +0.4 | crossed part:    667 photons, force -42.7, torque +0.3
+  own emission             N entry:     467 /     708 |     +21.3 /      -4.9 /    +26.1 |     +3.8 /     +1.4 /     +2.7 | crossed part:    414 photons, force +20.5, torque +3.1
+  own emission             S entry:     465 /     702 |     +18.9 /      +7.1 /    +11.7 |     +4.1 /     +0.6 /     +4.8 | crossed part:    411 photons, force +18.0, torque +3.3
+  from n2                  N entry:     133 /       0 |     -62.7 /      +0.0 /    -62.7 |     +0.8 /     +0.0 /     +0.8 | crossed part:    132 photons, force -62.2, torque +0.8
+  from n2                  S entry:     129 /       0 |     -58.2 /      +0.0 /    -58.2 |     +0.7 /     +0.0 /     +0.7 | crossed part:    128 photons, force -57.5, torque +0.7
+  from p3                  N entry:     664 /       0 |     -55.3 /      +0.0 /    -55.3 |     +0.4 /     +0.0 /     +0.4 | crossed part:    652 photons, force -54.5, torque +0.4
+  from p3                  S entry:    1697 /       0 |    -152.6 /      +0.0 /   -152.6 |     +4.7 /     +0.0 /     +4.7 | crossed part:   1554 photons, force -145.1, torque +4.5
+  recoil of what it sends out      :                   |      +0.0 /      -0.0 /     +0.0 |     +0.4 /     +0.4 /     +0.4
+  total                            :                   |    +559.2 /     -82.3 /   +641.6 |     +1.8 /     +7.1 /     +5.7
+push by source, body 2 neutron (pole facing the centre: neither); per unit time: photons | force toward the centre, pair / alone / difference | torque across the axis (size), pair / alone / difference
+  ambient (never captured) N entry:    8587 /   11191 |    +522.6 /     -79.4 /   +602.0 |    +14.6 /     +2.7 /    +12.1 | crossed part:      0 photons, force +0.0, torque +0.0
+  ambient (never captured) S entry:    8478 /   11109 |    +526.2 /      -5.2 /   +531.4 |    +19.6 /     +2.8 /    +22.4 | crossed part:      0 photons, force +0.0, torque +0.0
+  from p0                  N entry:     680 /       0 |     -53.8 /      +0.0 /    -53.8 |     +0.3 /     +0.0 /     +0.3 | crossed part:    668 photons, force -53.0, torque +0.3
+  from p0                  S entry:    1718 /       0 |    -151.4 /      +0.0 /   -151.4 |     +4.6 /     +0.0 /     +4.6 | crossed part:   1567 photons, force -143.0, torque +4.3
+  from n1                  N entry:     138 /       0 |     -65.9 /      +0.0 /    -65.9 |     +0.6 /     +0.0 /     +0.6 | crossed part:    136 photons, force -65.1, torque +0.6
+  from n1                  S entry:     129 /       0 |     -61.3 /      +0.0 /    -61.3 |     +0.4 /     +0.0 /     +0.4 | crossed part:    127 photons, force -60.5, torque +0.4
+  own emission             N entry:     472 /     708 |     +17.3 /      -4.9 /    +22.1 |     +2.8 /     +1.4 /     +1.8 | crossed part:    421 photons, force +16.3, torque +2.1
+  own emission             S entry:     456 /     702 |     +21.3 /      +7.1 /    +14.2 |     +3.7 /     +0.6 /     +4.4 | crossed part:    405 photons, force +20.3, torque +2.9
+  from p3                  N entry:    1774 /       0 |    -130.2 /      +0.0 /   -130.2 |     +4.0 /     +0.0 /     +4.0 | crossed part:   1627 photons, force -122.2, torque +3.6
+  from p3                  S entry:     675 /       0 |     -48.3 /      +0.0 /    -48.3 |     +1.3 /     +0.0 /     +1.3 | crossed part:    664 photons, force -47.7, torque +1.3
+  recoil of what it sends out      :                   |      +0.0 /      +0.0 /     +0.0 |     +0.6 /     +0.4 /     +1.1
+  total                            :                   |    +576.5 /     -82.3 /   +658.8 |     +8.0 /     +7.1 /    +15.1
+push by source, body 3 proton (pole facing the centre: south); per unit time: photons | force toward the centre, pair / alone / difference | torque across the axis (size), pair / alone / difference
+  ambient (never captured) N entry:    2821 /    2868 |    +714.5 /    +647.4 /    +67.1 |     +8.3 /     +0.8 /     +7.8 | crossed part:      0 photons, force +0.0, torque +0.0
+  ambient (never captured) S entry:    2478 /    2864 |    -451.6 /    -649.7 /   +198.1 |     +0.5 /     +3.1 /     +2.6 | crossed part:      0 photons, force +0.0, torque +0.0
+  from p0                  N entry:      70 /       0 |      +8.2 /      +0.0 /     +8.2 |     +0.4 /     +0.0 /     +0.4 | crossed part:     70 photons, force +8.2, torque +0.4
+  from p0                  S entry:     121 /       0 |     -41.3 /      +0.0 /    -41.3 |     +0.4 /     +0.0 /     +0.4 | crossed part:    120 photons, force -41.2, torque +0.4
+  from n1                  N entry:      89 /       0 |      -3.4 /      +0.0 /     -3.4 |     +8.6 /     +0.0 /     +8.6 | crossed part:     84 photons, force -2.3, torque +7.7
+  from n1                  S entry:     122 /       0 |     -42.9 /      +0.0 /    -42.9 |     +4.4 /     +0.0 /     +4.4 | crossed part:    117 photons, force -41.5, torque +4.0
+  from n2                  N entry:      81 /       0 |      -1.2 /      +0.0 /     -1.2 |     +6.7 /     +0.0 /     +6.7 | crossed part:     77 photons, force -0.3, torque +6.1
+  from n2                  S entry:     117 /       0 |     -40.5 /      +0.0 /    -40.5 |     +4.4 /     +0.0 /     +4.4 | crossed part:    111 photons, force -39.2, torque +4.1
+  own emission             N entry:    1123 /    1370 |    +225.7 /    +270.7 /    -45.0 |     +0.3 /     +2.1 /     +2.0 | crossed part:    829 photons, force +179.8, torque +0.7
+  own emission             S entry:    1151 /    1369 |    -220.2 /    -269.2 /    +49.0 |     +1.4 /     +2.2 /     +2.1 | crossed part:    887 photons, force -216.9, torque +2.1
+  recoil of what it sends out      :                   |     -39.9 /      -1.6 /    -38.3 |     +0.0 /     +0.0 /     +0.0
+  total                            :                   |    +107.4 /      -2.4 /   +109.8 |     +8.2 /     +1.2 /     +7.3
+collisions per unit time by emitter: all 21240452, ambient-ambient 17795344, ambient-p0 1399651, p0-p0 110003, ambient-n1 149647, n1-n1 2228, ambient-n2 149412, n2-n2 2193, ambient-p3 1396847, p3-p3 110170, CROSS p0-n1 15210, CROSS p0-n2 15564, CROSS p0-p3 61393, CROSS n1-n2 1253, CROSS n1-p3 15966, CROSS n2-p3 15573
+pair: collisions near body 0's poles (s<1, within 45 deg; per unit time, s<0.5 in brackets): | N total 40882 a-a 18390 (8164) a-o 11310 (6027) a-x 6627 (3249) o-o 1785 (1106) o-x 2080 (1216) x-x 689 (409) | S total 100913 a-a 69297 (20633) a-o 24658 (9411) a-x 3878 (1467) o-o 2302 (1084) o-x 723 (338) x-x 56 (26)
+pipe: photons turned onto the axis per unit time: p0 641, n1 21863, n2 21916, p3 646
+beam fate (neutron trapped releases 2388/tu): first pp collision, share of releases | inside own envelope: ambient 0.000 own 0.000 other 0.000 | inside another body: ambient 0.025 own 0.006 other 0.023 | outside envelopes: ambient 0.423 own 0.263 other 0.260
+beam fate: first collisions inside another body by distance from its axis (0.05 bins): 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.054
+beam fate: captured by another body, clean 0.000 after a collision 0.340 | recaptured by the emitter, clean 0.000 after a collision 0.186
+beam near exit (s<1 outside envelope, within 45 deg of axis): collisions per release: total 19.012 | ambient 10.576 fresh beam 0.266 own other 2.076 other body 6.093
+beam near exit by 0.1 bin (ambient/fresh/own/other): 0.629/0.063/0.246/0.291 0.990/0.091/0.381/0.469 1.098/0.062/0.329/0.538 1.149/0.020/0.266/0.593 1.191/0.016/0.256/0.635 1.181/0.006/0.179/0.697 1.137/0.004/0.143/0.699 1.113/0.003/0.119/0.721 1.067/0.001/0.086/0.737 1.021/0.001/0.072/0.712
+screen body 0 proton  at (+0.00,+0.00,-2.00) axis (+0.00,+0.00,+1.00): force (+8,+2,+118) |118| inward +118 | toward neighbours n1:+109 n2:+102 | tilt torque 11 (+1,-11,+0), axis pushed toward (-11,-1,+0)
+screen body 1 neutron at (+1.00,+0.00,+0.00) axis (+0.00,+0.00,-1.00): force (-642,-86,-111) |657| inward +642 | toward neighbours p0:+386 n2:+642 p3:+188 | tilt torque 6 (+1,-6,+0), axis pushed toward (+6,+1,+0)
+screen body 2 neutron at (-1.00,+0.00,+0.00) axis (+0.00,+0.00,+1.00): force (+659,+134,+166) |692| inward +659 | toward neighbours p0:+147 n1:+659 p3:+443 | tilt torque 15 (+1,-15,+0), axis pushed toward (-15,-1,+0)
+screen body 3 proton  at (+0.00,+0.00,+2.00) axis (+0.00,+0.00,+1.00): force (-5,+12,-110) |111| inward +110 | toward neighbours n1:+96 n2:+100 | tilt torque 7 (+1,-7,+0), axis pushed toward (-7,-1,+0)
+crowded cells, pair run end: 0 cells over 2048 (mean occupied cell 114)
+    axis column (bodies at |z| <= 2.00), z bin: per cell | outward | beam | level 3 | from a body | toward axis | hits so far
+      z -6.00..-5.50: 128 | 0.53 | 0.00 | 0.37 | 0.01 | +0.007 | 47
+      z -5.50..-5.00: 124 | 0.52 | 0.00 | 0.44 | 0.03 | +0.009 | 115
+      z -5.00..-4.50: 126 | 0.51 | 0.01 | 0.40 | 0.06 | -0.019 | 150
+      z -4.50..-4.00: 126 | 0.49 | 0.01 | 0.42 | 0.08 | +0.008 | 214
+      z -4.00..-3.50: 118 | 0.49 | 0.01 | 0.40 | 0.15 | +0.004 | 256
+      z -3.50..-3.00: 121 | 0.47 | 0.02 | 0.40 | 0.17 | +0.015 | 277
+      z -3.00..-2.50: 123 | 0.39 | 0.02 | 0.41 | 0.23 | +0.036 | 314
+      z -2.50..-2.00: 111 | 0.37 | 0.03 | 0.43 | 0.30 | -0.007 | 325
+      z -2.00..-1.50: 102 | 0.57 | 0.04 | 0.43 | 0.36 | -0.023 | 362
+      z -1.50..-1.00: 118 | 0.51 | 0.07 | 0.38 | 0.33 | +0.041 | 348
+      z -1.00..-0.50: 107 | 0.51 | 0.07 | 0.34 | 0.31 | -0.034 | 340
+      z -0.50..+0.00: 26 | 0.49 | 0.05 | 0.31 | 0.25 | +0.014 | 307
+      z +0.00..+0.50: 28 | 0.54 | 0.06 | 0.34 | 0.25 | -0.057 | 378
+      z +0.50..+1.00: 105 | 0.47 | 0.05 | 0.36 | 0.29 | -0.012 | 348
+      z +1.00..+1.50: 109 | 0.53 | 0.07 | 0.42 | 0.34 | +0.034 | 382
+      z +1.50..+2.00: 109 | 0.55 | 0.04 | 0.42 | 0.31 | -0.044 | 354
+      z +2.00..+2.50: 111 | 0.38 | 0.04 | 0.42 | 0.26 | -0.052 | 330
+      z +2.50..+3.00: 121 | 0.40 | 0.02 | 0.42 | 0.23 | +0.083 | 319
+      z +3.00..+3.50: 128 | 0.45 | 0.02 | 0.40 | 0.19 | -0.014 | 278
+      z +3.50..+4.00: 123 | 0.47 | 0.01 | 0.44 | 0.11 | +0.012 | 250
+      z +4.00..+4.50: 126 | 0.47 | 0.00 | 0.41 | 0.08 | -0.026 | 198
+      z +4.50..+5.00: 120 | 0.50 | 0.01 | 0.39 | 0.05 | +0.037 | 151
+      z +5.00..+5.50: 128 | 0.47 | 0.00 | 0.39 | 0.04 | +0.006 | 107
+      z +5.50..+6.00: 121 | 0.52 | 0.00 | 0.36 | 0.01 | +0.071 | 54
+test gpu::dsmc::shell_gates::report_deuteron ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 310 filtered out; finished in 3755.12s
+
