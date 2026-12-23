@@ -2876,6 +2876,14 @@ fn report_deuteron() {
     if gear > 0.0 {
         println!("gear contact: mu {gear}, spin rate L_s/I {:.4} (needs SHAPE=trace, INERTIA, LSPIN)", if inertia > 0.0 { l_spin / inertia } else { 0.0 });
     }
+    // Doc §15.76: CFM_D_GEAR_PAIRS = all (default) | nn. With nn only
+    // neutron-neutron contacts grip; a proton contact stays frictionless
+    // (tests whether the proton-face grip drives the sideways drift).
+    let gear_pairs = env("CFM_D_GEAR_PAIRS", "all");
+    let is_n: Vec<bool> = classes.iter().map(|c| *c == "neutron").collect();
+    if gear > 0.0 {
+        println!("gear pairs: {gear_pairs}");
+    }
     let mut gforce = vec![DVec3::ZERO; n];
     let mut fsum = vec![DVec3::ZERO; n];
     let mut tsum = vec![DVec3::ZERO; n];
@@ -2968,7 +2976,7 @@ fn report_deuteron() {
                                     ctorque[i] += ri.cross(-jv);
                                     ctorque[k] += rk.cross(jv);
                                 }
-                                if gear > 0.0 && rotating && l_spin > 0.0 {
+                                if gear > 0.0 && rotating && l_spin > 0.0 && (gear_pairs != "nn" || (is_n[i] && is_n[k])) {
                                     // Doc §15.76: surface slip after the normal
                                     // impulse, with the bodies' own spins.
                                     let wf = |b: usize, l: &[DVec3]| {

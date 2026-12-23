@@ -6527,12 +6527,34 @@ neutrons; proton z = the two protons' z.
 - **mu 0.5 still drifts.** Over 1190 tu the protons move off the axis sideways (p1 x −0.27, p2 +0.20), the
   four p-n gaps become unequal (2.30–2.49), and p-p rises 4.14 → 4.32 in the last 150 tu. The run ended
   before it either settled or came apart. The pair was then at only ~45°, so this late opening is not the
-  past-90° tipping of the run without the gear. A likely cause, not yet tested: the proton grips grow late
+  past-90° tipping of the run without the gear. A likely cause, tested and refuted below: the proton grips grow late
   in the mu 0.5 run. Before 500 tu they are below ~75; at 581, 882, 1072 and 1082 tu they are 300–480.
   They point the way the protons drift: proton 1 is pushed toward −x−y and drifts to −x, and proton 2 is
   pushed toward +x and drifts to +x. So the spinning proton faces may be dragging themselves sideways off
   the neutron posts.
 - One seed and one run for each mu. mu has no Mathis value yet; 0.5 and 0.2 are test values.
+
+**Proton-grip test (reference/tc76/q76c.sh, ESTELLE 15:03–18:11, gates 24/24 again).** New knob
+`CFM_D_GEAR_PAIRS = all (default) | nn`: with nn only neutron-neutron contacts grip, and a proton contact
+stays frictionless. q76_c = q76_a with mu 0.5 and GEAR_PAIRS=nn. The header confirms `gear pairs: nn`.
+No proton grip occurs in any of the 119 intervals.
+
+| t (tu) | pair angle a / c | proton z a / c | p-p a / c | protons' sideways offset a / c |
+|---|---|---|---|---|
+| 300 | −3° / −6° | ∓2.03 / −2.03, +2.04 | 4.05 / 4.07 | ≤0.05 / ≤0.06 |
+| 600 | −15° / −19° | ∓2.03 / −2.10, +2.05 | 4.07 / 4.16 | ≤0.13 / ≤0.17 |
+| 900 | −32° / −30° | ∓2.06 / −2.24, +2.10 | 4.12 / 4.35 | ≤0.16 / ≤0.14 |
+| 1190 | −51° / −45° | −2.14, +2.15 / −2.81, +2.52 | 4.32 / 5.34 | ≤0.27 / ≤0.13 |
+
+- **The guess above is wrong.** Without the proton grip the sandwich opens sooner, not later. p-p is
+  4.16 at 600 tu, 4.54 at 1000 and 5.34 at 1190, against 4.07, 4.15 and 4.32 with full grip. So the proton
+  faces gripping the neutrons help hold the protons in. They are not what pushes them off.
+- The neutron-neutron gear does the same job as before. It brakes the pair's turn about as much (torque z
+  +240..+336, pair angle −45° at 1190), and its share of intervals is unchanged (92 of 119).
+- The sideways drift is there without the proton grip too (up to 0.17 by 600 tu). What opens run c is
+  along the axis. Proton 1 (bottom) leaves first (p1-n 2.85/3.42 at 1190). The neutron pair rides up
+  (its centre at z +0.15) and tips (n1 −0.20, n2 +0.49).
+- What drives the late loosening in run a is still open. One seed.
 
 ## 12. Out of scope for this step
 
