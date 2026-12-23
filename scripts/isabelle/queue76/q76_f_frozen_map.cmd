@@ -1,0 +1,40 @@
+@echo off
+rem minutes=90
+rem doc 15.76: bubble map of the frozen He4 sandwich (as q75_alpha_j: opening 0.5, PIPE=p, 200 tu), photon snapshot every 20 steps
+set CFM_PAUSE_FILE=C:\cfm\pause\cfm_pause
+set CFM_C_SEED=49344
+set CFM_D_INTAKE=ball
+set CFM_D_COPIES=64
+set CFM_D_POLAR=through
+set CFM_D_BEAM=0.222
+set CFM_C_DT=0.06
+set CFM_F_RD=6
+set CFM_D_FIXT=150
+set CFM_D_CALWARMT=150
+set CFM_D_CALT=100
+set CFM_D_LOG=167
+set CFM_C_LAMBDA=0.3
+set CFM_C_H=0.25
+set CFM_P_MIX=1,1,1,1
+set CFM_P_INNER=random
+set CFM_P_SIZE=1
+set CFM_P_MASS=1
+set CFM_P_PREFILL=1
+set CFM_P_NORM=masspath
+set CFM_P_CELLS=1
+set CFM_D_PIPE=p
+set CFM_D_PIPE_DEG=90
+set CFM_D_PIPE_LANE=1
+set CFM_D_PIPE_FOCUS=1
+set CFM_D_PIPE_FOCUS_EDGE=-1
+set CFM_F_PAIR=pnnp
+set CFM_D_LAYOUT=custom
+set CFM_D_POS=0,0,-2;1,0,0;-1,0,0;0,0,2
+set CFM_D_AXES=0,0,1;0,0,1;0,0,-1;0,0,1
+set CFM_D_INTAKE_N=deflect0.5
+set CFM_D_FREEZE=1
+set CFM_D_STEPS=3333
+set CFM_D_MAP=C:\cfm\out\q76_f_map.json
+set CFM_D_MAP_EVERY=20
+C:\cfm\cfm76b.exe --exact gpu::dsmc::shell_gates::report_deuteron --ignored --nocapture > C:\cfm\out\q76_f_frozen_map.txt 2>&1
+exit /b %ERRORLEVEL%

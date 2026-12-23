@@ -6513,7 +6513,8 @@ neutrons; proton z = the two protons' z.
 | | 1050 | −40° | ∓0.05 | ∓2.06 | 4.14 | 2.01 |
 | | 1190 | −51° | ∓0.04 | ∓2.14 | 4.32 | 2.02 |
 
-- **The gear slows the pair's turn, and the sandwich holds longer.** With mu 0.5 the neutron pair turns
+- **The gear slows the pair's turn, and at this seed the sandwich holds longer (not at seed 1, see the
+  correction below).** With mu 0.5 the neutron pair turns
   about 50° in 1190 tu, against about 90° in 450 tu without the gear. The neutrons stay flat
   (tip ≤ 0.05), and p-p stays at 4.0–4.15 until ~1050 tu. Without the gear p-p is 9.2 at 1100. mu 0.2 is
   in between: it is coming apart by 600–790 tu, about 150–200 tu later than with no gear.
@@ -6546,7 +6547,8 @@ No proton grip occurs in any of the 119 intervals.
 | 900 | −32° / −30° | ∓2.06 / −2.24, +2.10 | 4.12 / 4.35 | ≤0.16 / ≤0.14 |
 | 1190 | −51° / −45° | −2.14, +2.15 / −2.81, +2.52 | 4.32 / 5.34 | ≤0.27 / ≤0.13 |
 
-- **The guess above is wrong.** Without the proton grip the sandwich opens sooner, not later. p-p is
+- **The guess above is not supported (one seed; see the correction below).** Without the proton grip this
+  run opens sooner, not later. p-p is
   4.16 at 600 tu, 4.54 at 1000 and 5.34 at 1190, against 4.07, 4.15 and 4.32 with full grip. So the proton
   faces gripping the neutrons help hold the protons in. They are not what pushes them off.
 - The neutron-neutron gear does the same job as before. It brakes the pair's turn about as much (torque z
@@ -6555,6 +6557,68 @@ No proton grip occurs in any of the 119 intervals.
   along the axis. Proton 1 (bottom) leaves first (p1-n 2.85/3.42 at 1190). The neutron pair rides up
   (its centre at z +0.15) and tips (n1 −0.20, n2 +0.49).
 - What drives the late loosening in run a is still open. One seed.
+
+**User idea (2026-12-23): the alpha's recycling bubble and a through-charge helix.** An alpha should
+hold a charge-pause bubble stronger than a single proton's and feed charge back through both protons'
+axes. Northbound charge would pass through neutron 1 while circling the disk, and southbound charge would
+be drawn to neutron 2 on the other side: a helix. Mathis: each He4 neutron channels one direction (deut.pdf).
+Charge must move on through the alpha, or it is trapped and the neutrons are blown out (oxygen.pdf).
+Charge entering near the centre of the hole passes through; charge entering off centre or at an angle goes
+to the equatorial whirlpool (salt.pdf). The model now aims piped charge straight down the axis, and the
+neutrons sit 1 unit off it.
+
+- **Do the neutrons split the directions now? No.** From the frozen sandwich q75_alpha_j (opening 0.5),
+  the per-source captures are about even. Neutron 1 takes 2239 from the lower proton and 2250 from the
+  upper; neutron 2 takes 2287 and 2224. The entries through the lower vs the upper half are also even
+  (n1 11551 / 11670, n2 11685 / 11566 per unit time). So both neutrons take both directions equally, which
+  is not the one-direction-each picture. Entry half is a stand-in for travel direction; ambient photons
+  arrive from all sides.
+- **Bubble map:** run on ISABELLE, results below.
+
+**ISABELLE queue (scripts/isabelle/queue76, 2026-12-23 00:05-02:53, binary cfm76b.exe).** Outputs in
+reference/tc76. Time at which p-p passes 4.2, for every free sandwich at opening 0.5:
+
+| run | seed 49344 | seed 1 |
+|---|---|---|
+| no gear | 521 (q75_alpha_p) | ~471, run ended at 4.198 (q75_alpha_o) |
+| mu 0.2 | 611 (q76_b) | - |
+| mu 0.5, n-n grip only | 721 (q76_c) | - |
+| mu 0.5 | 1112 (q76_a) | **271 (q76_e)** |
+
+- **Correction: the gear is not shown to hold the sandwich.** At seed 1 mu 0.5 opens sooner than no gear
+  (p-p 4.87 vs 4.15 at 450 tu). It tips from ~100-150 tu (n1 z +0.05 at 200, +0.42 at 450) and is stopped
+  at 803 tu. The same setup gives 1112 and 271 tu at two seeds, so the order of the single-seed runs a, b, c
+  is inside the scatter. That includes the proton-grip test: "the proton grip helps" is not shown either.
+- **What does repeat:** the gear brakes the pair's turn at both seeds (seed 1 at 450 tu: -16 deg with the
+  gear, -122 deg without). Braking the turn does not by itself stop the tip.
+- **Correction: the edge of the proton well at 4.1-4.2 is not shown.** The frozen sandwich at p-p 4.00 gave
+  inward +11/+22 (q75_alpha_j, 100 tu); this repeat gives -18/+51 (q76_f, 200 tu). The -16/-12 at p-p 4.24
+  (q75_alpha_r) lies in that spread. The protons are held by about nothing at either distance.
+- **No slip (q76_d, mu 1000): blown apart at once.** p-p 5.93 at 10 tu, stopped at 26 tu. The spins are
+  driven (reset every step, never slowed by the contact), so an uncapped grip acts as a motor. With the
+  protons parallel and the neutrons antiparallel, the touching faces cannot all mesh. So this run says
+  nothing about Mathis's meshing gears; that needs spins that can give way.
+
+**Bubble map (q76_f, frozen, 166 snapshots).** Net radial speed in 1/1000 c by latitude band, + = out:
+
+| R | 0-15 | 15-30 | 30-50 | 50-70 | 70-90 (poles) |
+|---|---|---|---|---|---|
+| 2.5-3.0 | -9 | -7 | +17 | +36 | -127 |
+| 3.0-3.5 | -5 | -1 | +16 | +4 | -64 |
+| 3.5-4.0 | -2 | +1 | +10 | -2 | -34 |
+| 4.0-4.5 | -1 | +2 | +5 | -3 | -19 |
+| 4.5-5.0 | 0 | +1 | +3 | -2 | -11 |
+
+- **There is a recycling flow, but it is each proton's own.** Charge goes in at the outer poles and comes
+  out beside the protons (r 1-2, |z| 1.5-2.5, v_r +0.075). Each proton also draws from the inside: for r < 1
+  the flow runs away from the middle toward both protons (v_z -0.10 below, +0.11 above). So there are two
+  proton cells back to back, not one bubble around the alpha.
+- **No net through-charge.** v_z is 0 at the mid plane, and only 1-3% of the photons near one proton were
+  last sent out by the other. Swirl is at most 0.6% of c anywhere in these bins: no helix. (The map averages
+  round the axis, so swirls round the two neutrons separately would not show.)
+- **The box does not visibly cut it.** The polar inflow falls about as R^-4.6 and is ~1% at the map's edge.
+  The boundary sits at 6, so an effect of it is not excluded. No sharp turn-back radius shows.
+- Not compared with a lone proton at the same settings.
 
 ## 12. Out of scope for this step
 
