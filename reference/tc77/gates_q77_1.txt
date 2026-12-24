@@ -1,0 +1,19 @@
+
+running 13 tests
+test gpu::dsmc::guard::tests::extra_rules_parse ... ok
+test gpu::dsmc::guard::tests::process_match_is_exact_and_caseless ... ok
+test gpu::dsmc::guard::tests::time_left_before_the_window ... ok
+test gpu::dsmc::shell_gates::photon_mix_birth ... ok
+test gpu::dsmc::rough_gates::rs_stacking_box_conservation ... ok
+test gpu::dsmc::shell_gates::ball_static_conserves_energy ... ok
+test gpu::dsmc::shell_gates::shell_bg0_transparent ... ok
+test gpu::dsmc::shell_gates::two_body_feed_bookkeeping ... ok
+test gpu::dsmc::rough_gates::rs2_gpu_equipartition ... ok
+test gpu::dsmc::shell_gates::through_hole_passes_polar_entries ... ok
+test gpu::dsmc::shell_gates::moving_body_follows ... ok
+test gpu::dsmc::shell_gates::shell_bg2_bg3_fan ... ok
+test gpu::dsmc::shell_gates::intake_tank_bookkeeping has been running for over 60 seconds
+test gpu::dsmc::shell_gates::intake_tank_bookkeeping ... ok
+
+test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 299 filtered out; finished in 62.04s
+

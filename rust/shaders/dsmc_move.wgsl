@@ -144,6 +144,14 @@ const FLAG_BEAM_COLL: u32 = 1u << 23u;
 // Doc §15.52 pipe flags (also in dsmc_collide.wgsl).
 const FLAG_PIPED: u32 = 1u << 24u;
 const FLAG_LANE: u32 = 1u << 25u;
+// Doc §15.77 relay channel: bits 28-29 = leg (0 none, 1 to the neutron's near
+// pole, 2 through it to its far pole, 3 to the next proton's near pole), bits
+// 30-31 = the body the leg is heading for.
+const RELAY_SHIFT: u32 = 28u;
+const RELAY_MASK: u32 = 15u << 28u;
+// [body*2 + (heading: 0 lab +z, 1 lab -z)] for each of: proton hand-offs,
+// neutron passes, arrivals at the next proton. Must match gpu_types::TALLY_RELAY.
+const TALLY_RELAY: u32 = 3108u;
 // [0..4) beam releases per body; [4..13) first collision region x partner
 // (dsmc_collide); [13..23) rho of first collisions inside another body;
 // [23..27) beam captured: other body clean / other collided / own clean /
@@ -226,7 +234,7 @@ fn body_of(x: vec3<f32>) -> u32 {
     return 4u;
 }
 
-const BALLKEY_STRIDE: u32 = 51u;
+const BALLKEY_STRIDE: u32 = 52u;
 fn bk(b: u32, s: u32, j: u32) -> vec4<f32> { return ballkeys[b * BALLKEY_STRIDE + s * 4u + j]; }
 // Doc §15.45 trace copies (gpu_types::BALLKEY_COPY_*): copy 0 is the real
 // ball; copies 1.. are the same body at fixed time offsets along its trace.
@@ -553,7 +561,7 @@ fn maze_contact(p: ptr<function, GpuPhoton>, b: u32, xh: vec3<f32>, ch: vec3<f32
 // centre) or re-emits it at once through maze_contact (returns the emission
 // point). `held` reports which.
 fn capture(p: ptr<function, GpuPhoton>, b: u32, xh: vec3<f32>, ch: vec3<f32>, rb: f32, om: vec3<f32>, vcen: vec3<f32>, t_step: f32, key: u32, held: ptr<function, bool>, th0: f32) -> vec3<f32> {
-    (*p).c[0] = (*p).c[0] & ~(FLAG_PIPED | FLAG_LANE);
+    (*p).c[0] = (*p).c[0] & ~(FLAG_PIPED | FLAG_LANE | RELAY_MASK);
     let tag = ((*p).c[0] >> FLAG_EMIT_SHIFT) & 7u;
     atomicAdd(&tallies[TALLY_FEED + b * 5u + tag], 1);
     let hold_steps = u32(ballkeys[b * BALLKEY_STRIDE + 47u].y);
@@ -728,6 +736,22 @@ fn tally_src_out(b: u32, mom: vec3<f32>, tq: vec3<f32>) {
         atomicAdd(&tallies[TALLY_SRC_OUT + b * 6u + a], i32(mom[a] * TALLY_SCALE));
         atomicAdd(&tallies[TALLY_SRC_OUT + b * 6u + 3u + a], i32(tq[a] * TALLY_SCALE));
     }
+}
+
+// Doc §15.77: turns a relayed photon at x onto nd; body b takes the change.
+fn relay_turn(p: ptr<function, GpuPhoton>, b: u32, x: vec3<f32>, nd: vec3<f32>) {
+    let dpp = ((*p).b.xyz - nd) * (*p).d.w * photon_mass((*p).c[0], (*p).c[3]);
+    let tqp = cross(x - bodies[b].center.xyz, dpp);
+    tally_src_in(b, src_cat(b, x, p), dpp, tqp);
+    for (var a = 0u; a < 3u; a = a + 1u) {
+        atomicAdd(&tallies[TALLY_SH_DP + b * 3u + a], i32(dpp[a] * TALLY_SCALE));
+        atomicAdd(&tallies[TALLY_SH_TORQUE + b * 3u + a], i32(tqp[a] * TALLY_SCALE));
+    }
+    (*p).b = vec4<f32>(nd, axial_helicity(p, (*p).d.xyz, nd));
+}
+
+fn relay_count(leg: u32, b: u32, dz: f32) {
+    atomicAdd(&tallies[TALLY_RELAY + leg * 8u + b * 2u + select(0u, 1u, dz < 0.0)], 1);
 }
 
 @compute @workgroup_size(256)
@@ -1271,12 +1295,47 @@ fn main(@builtin(workgroup_id) wid: vec3<u32>, @builtin(local_invocation_id) lid
                 packed = now_inside | (hist_bin(lat_in) << 3u) | (abin << 9u);
             }
             ph.c[2] = packed;
-            ph.c[0] = ph.c[0] & ~(FLAG_PP_PASSAGE | FLAG_HIT_CLEAN | FLAG_HIT_AFTER_PP | FLAG_PIPED | FLAG_LANE);
+            let was_piped = (ph.c[0] & FLAG_LANE) != 0u;
+            let relayed = (ph.c[0] & RELAY_MASK) != 0u;
+            ph.c[0] = ph.c[0] & ~(FLAG_PP_PASSAGE | FLAG_HIT_CLEAN | FLAG_HIT_AFTER_PP);
+            if (!relayed) { ph.c[0] = ph.c[0] & ~(FLAG_PIPED | FLAG_LANE); }
+            // Doc §15.77 relay channel: a laned photon that leaves a proton by
+            // the pole it was heading for is handed to a neutron. Mode 1: only
+            // a neutron whose spin axis points along the travel (each neutron
+            // channels one direction). Mode 2 (control): either neutron.
+            if (!relayed && was_piped && prev_inside != 0u) {
+                let g = prev_inside - 1u;
+                let rk = ballkeys[g * BALLKEY_STRIDE + 51u];
+                let gax = bodies[g].axis.xyz;
+                let gs = sign(dot(ph.b.xyz, gax));
+                if (rk.x > 0.5 && bodies[g].lane.z < 0.5 && dot(pos - bodies[g].center.xyz, gax) * gs > 0.8 * bodies[g].center.w) {
+                    var best = 4u;
+                    var score = 1e30;
+                    let coin = (hash_u32(bitcast<u32>(ph.a.w) ^ hash_u32(params.step ^ 0x5E1Au)) & 1u) == 1u;
+                    for (var j = 0u; j < params.n_bodies; j = j + 1u) {
+                        if (bodies[j].lane.z < 0.5 || bodies[j].lane.z > 1.5) { continue; }
+                        let al = dot(bodies[j].axis.xyz, gax * gs);
+                        if (abs(al) < 0.5 || (rk.x < 1.5 && al < 0.0)) { continue; }
+                        let w = bodies[j].center.xyz - bodies[j].axis.xyz * sign(al) * bodies[j].center.w;
+                        let dw = distance(w, pos);
+                        if (dw > rk.y * bodies[g].center.w) { continue; }
+                        let sc = select(dw, select(0.0, 1.0, (al > 0.0) == coin), rk.x > 1.5);
+                        if (sc < score) { score = sc; best = j; }
+                    }
+                    if (best < 4u) {
+                        let al = dot(bodies[best].axis.xyz, gax * gs);
+                        let w = bodies[best].center.xyz - bodies[best].axis.xyz * sign(al) * bodies[best].center.w;
+                        relay_count(0u, g, ph.b.z);
+                        relay_turn(&ph, select(g, best, rk.z > 0.5), pos, normalize(w - pos));
+                        ph.c[0] = ph.c[0] | FLAG_PIPED | FLAG_LANE | ((1u | (best << 2u)) << RELAY_SHIFT);
+                    }
+                }
+            }
             // Doc §15.51 pipe test: a photon entering the polar mouth heading
             // inward within the pipe angle of the axis is turned onto the axis
             // (down the trace's clear hole). The body takes the sideways
             // momentum of the turn, attributed to the photon's source.
-            if (params.body_model == 2u && now_inside != 0u && prev_inside == 0u) {
+            if (!relayed && params.body_model == 2u && now_inside != 0u && prev_inside == 0u) {
                 let b = now_inside - 1u;
                 let pk = ballkeys[b * BALLKEY_STRIDE + 49u];
                 if (pk.x > 0.5) {
@@ -1325,7 +1384,7 @@ fn main(@builtin(workgroup_id) wid: vec3<u32>, @builtin(local_invocation_id) lid
             // envelope is taken in (envelope mode: with probability p
             // anywhere; polar mode: within `aperture` of the axis) and
             // funnelled to the core.
-            if (params.body_model == 2u && (params.maze_mode & 255u) != 0u && now_inside != 0u && prev_inside == 0u) {
+            if (!relayed && params.body_model == 2u && (params.maze_mode & 255u) != 0u && now_inside != 0u && prev_inside == 0u) {
                 let b = now_inside - 1u;
                 let ik = ballkeys[b * BALLKEY_STRIDE + 47u];
                 var take = false;
@@ -1459,6 +1518,55 @@ fn main(@builtin(workgroup_id) wid: vec3<u32>, @builtin(local_invocation_id) lid
                     }
                     ph.c[2] = ph.c[2] + (1u << 13u);
                 }
+            }
+        }
+    }
+
+    // Doc §15.77 relay legs: at each pole the photon turns onto the next leg.
+    if (!dead && (ph.c[0] & RELAY_MASK) != 0u && (ph.c[0] & FLAG_HELD) == 0u) {
+        let leg = (ph.c[0] >> RELAY_SHIFT) & 3u;
+        let j = (ph.c[0] >> (RELAY_SHIFT + 2u)) & 3u;
+        let cj = bodies[j].center.xyz;
+        let ajr = bodies[j].axis.xyz * bodies[j].center.w;
+        let half_step = 0.5 * params.dt * ph.d.w;
+        if (leg == 1u) {
+            // The near pole is the one this leg points closer to.
+            let sg = select(-1.0, 1.0, distance(cj - ajr, pos) <= distance(cj + ajr, pos));
+            if (dot(cj - ajr * sg - pos, ph.b.xyz) <= half_step) {
+                relay_turn(&ph, j, pos, normalize(cj + ajr * sg - pos));
+                ph.c[0] = (ph.c[0] & ~RELAY_MASK) | ((2u | (j << 2u)) << RELAY_SHIFT);
+            }
+        } else if (leg == 2u) {
+            let sg = sign(dot(ph.b.xyz, ajr));
+            if (dot(cj + ajr * sg - pos, ph.b.xyz) <= half_step) {
+                relay_count(1u, j, ph.b.z);
+                let rk = ballkeys[j * BALLKEY_STRIDE + 51u];
+                var best = 4u;
+                var bw = vec3<f32>(0.0);
+                var bd = rk.y * bodies[j].center.w;
+                for (var k = 0u; k < params.n_bodies; k = k + 1u) {
+                    if (bodies[k].lane.z > 0.5 || dot(bodies[k].center.xyz - pos, ajr) * sg <= 0.0) { continue; }
+                    let ak = bodies[k].axis.xyz * bodies[k].center.w;
+                    let w = bodies[k].center.xyz - ak * sign(dot(ak, ajr) * sg);
+                    let dw = distance(w, pos);
+                    if (dw < bd) { bd = dw; best = k; bw = w; }
+                }
+                ph.c[0] = ph.c[0] & ~RELAY_MASK;
+                if (best < 4u) {
+                    relay_turn(&ph, select(j, best, rk.z > 0.5), pos, normalize(bw - pos));
+                    ph.c[0] = ph.c[0] | ((3u | (best << 2u)) << RELAY_SHIFT);
+                } else {
+                    ph.c[0] = ph.c[0] & ~(FLAG_PIPED | FLAG_LANE);
+                }
+            }
+        } else {
+            let sg = select(-1.0, 1.0, distance(cj - ajr, pos) <= distance(cj + ajr, pos));
+            if (dot(cj - ajr * sg - pos, ph.b.xyz) <= half_step) {
+                // In at the near pole and straight down the hole; from here it
+                // is an ordinary laned photon of this proton.
+                relay_turn(&ph, j, pos, normalize(cj + ajr * sg - pos));
+                relay_count(2u, j, ph.b.z);
+                ph.c[0] = ph.c[0] & ~RELAY_MASK;
             }
         }
     }

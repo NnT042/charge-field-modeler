@@ -160,6 +160,8 @@ pub struct Totals {
     /// Doc §15.53: channel spin rule events per body, len
     /// gpu_types::TALLY_CHAN_LEN ([pass, bounce, co-moving, energy*SCALE] x 4).
     pub chan: Vec<i64>,
+    /// Doc §15.77: relay channel events, len gpu_types::TALLY_RELAY_LEN.
+    pub relay: Vec<i64>,
     /// Doc §15.13: cell-steps run in parallel collision rounds.
     pub par_cells: i64,
 }
@@ -291,6 +293,7 @@ impl Totals {
             }
         }
         add_vec(&mut self.line, &other.line);
+        add_vec(&mut self.relay, &other.relay);
         for b in 0..4 {
             self.hold[b][0] += other.hold[b][0];
             self.hold[b][1] += other.hold[b][1];
@@ -526,6 +529,7 @@ impl Totals {
             add_vec(&mut self.beam, &grab(super::gpu_types::TALLY_BEAM, super::gpu_types::TALLY_BEAM_LEN));
             add_vec(&mut self.far, &grab(super::gpu_types::TALLY_FAR, super::gpu_types::TALLY_FAR_LEN));
             add_vec(&mut self.chan, &grab(super::gpu_types::TALLY_CHAN, super::gpu_types::TALLY_CHAN_LEN));
+            add_vec(&mut self.relay, &grab(super::gpu_types::TALLY_RELAY, super::gpu_types::TALLY_RELAY_LEN));
         }
         self.par_cells += raw[super::gpu_types::TALLY_PAR_CELLS] as i64;
     }
@@ -1098,6 +1102,7 @@ impl DsmcEngine {
             let focus = if pipe { r.pipe_focus } else { None };
             let edge = if focus.is_some() { r.pipe_focus_edge } else { None };
             data[b * BALLKEY_STRIDE + 50] = [if pipe { r.pipe_helix_r as f32 } else { 0.0 }, if edge.is_some() { 2.0 } else if focus.is_some() { 1.0 } else { 0.0 }, focus.unwrap_or(0.0) as f32, edge.unwrap_or(0.0) as f32];
+            data[b * BALLKEY_STRIDE + 51] = [if r.pipe_lane { r.relay as f32 } else { 0.0 }, r.relay_reach as f32, if r.relay_receiver { 1.0 } else { 0.0 }, 0.0];
             for (i, (axis, rate)) in lv.iter().enumerate() {
                 data[b * BALLKEY_STRIDE + 37 + i] = [axis.x as f32, axis.y as f32, axis.z as f32, *rate as f32];
             }

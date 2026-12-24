@@ -556,7 +556,12 @@ pub const TALLY_LIVE_LEVEL: usize = 3096;
 pub const TALLY_LIVE_BIRTH: usize = 3100;
 pub const TALLY_SIZE_OVERFLOW: usize = 3104;
 
-pub const TALLY_LEN: usize = 3108;
+/// Doc §15.77 relay channel events: [proton hand-offs, neutron passes,
+/// arrivals at the next proton] x body (4) x [lab +z, lab -z].
+pub const TALLY_RELAY: usize = 3108;
+pub const TALLY_RELAY_LEN: usize = 24;
+
+pub const TALLY_LEN: usize = 3132;
 
 /// Doc §15/§15.8 ball keyframe buffer, per body: 9 keyframes x 4 vec4
 /// [(centre, radius), (omega, 0), (centre velocity, 0), frame quaternion],
@@ -570,7 +575,8 @@ pub const TALLY_LEN: usize = 3108;
 /// Doc §15.24: [48] = (through-charge hole radius, 0, 0, 0).
 /// Doc §15.51-52: [49] = (pipe 0/1/2 lane, pipe cos, mouth, signed swirl).
 /// Doc §15.54: [50] = (held helix radius in body radii, 0 = off, 0, 0, 0).
-pub const BALLKEY_STRIDE: usize = 51;
+/// Doc §15.77: [51] = (relay mode 0/1/2, reach in radii, recoil to receiver 0/1, 0).
+pub const BALLKEY_STRIDE: usize = 52;
 /// Doc §15.45 trace copies: after the 4 per-body blocks, one vec4 holding the
 /// copy count per body (1 = the real ball only), then for each body
 /// BALL_COPY_MAX - 1 copies of 9 keyframes x 4 vec4 (same layout as the real

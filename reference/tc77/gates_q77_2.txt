@@ -1,0 +1,19 @@
+
+running 12 tests
+test gpu::dsmc::guard::tests::isabelle_rules_are_built_in ... ok
+test gpu::dsmc::guard::tests::school_hours_window ... ok
+test gpu::dsmc::shell_gates::dense_cells_parallel_collision_rate ... ok
+test gpu::dsmc::shell_gates::shell_gpu_matches_cpu_contact ... ok
+test gpu::dsmc::shell_gates::ball_gpu_matches_cpu ... ok
+test gpu::dsmc::rough_gates::rs_gpu_matches_cpu_reference ... ok
+test gpu::dsmc::shell_gates::permeable_body_does_not_distort_gas_collision_rate ... ok
+test gpu::dsmc::shell_gates::shell_bg1_static_body_conserves_photon_energy ... ok
+test gpu::dsmc::shell_gates::turned_body_emits_in_its_own_frame ... ok
+test gpu::dsmc::rough_gates::rs1_gpu_box_conservation ... ok
+test gpu::dsmc::shell_gates::maze_eject_c_bounds_speed has been running for over 60 seconds
+test gpu::dsmc::shell_gates::relay_splits_directions has been running for over 60 seconds
+test gpu::dsmc::shell_gates::relay_splits_directions ... ok
+test gpu::dsmc::shell_gates::maze_eject_c_bounds_speed ... ok
+
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 68.44s
+

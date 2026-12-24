@@ -6620,6 +6620,120 @@ reference/tc76. Time at which p-p passes 4.2, for every free sandwich at opening
   The boundary sits at 6, so an effect of it is not excluded. No sharp turn-back radius shows.
 - Not compared with a lone proton at the same settings.
 
+### 15.77 tc77: relay channel, one direction per neutron (2026-12-23)
+
+The user's helix idea (§15.76): northbound charge passes through neutron 1, southbound through neutron 2.
+The bubble map (q76_f) showed no net through-charge between the protons, so the channel has to be put in.
+
+**Knob (off by default):** `CFM_D_RELAY = split | any | off` (`RoughParams::relay`), with `CFM_D_PIPE=p` and
+`CFM_D_PIPE_LANE=1`. A piped photon that leaves a proton by its far pole turns to a neutron's near pole,
+runs down that neutron's hole, turns to the next proton's near pole and runs out through that proton.
+- `split`: only a neutron whose spin axis points along the travel takes it. `any` (control): either neutron.
+- `CFM_D_RELAY_REACH` (1.6 radii): longest hand-off, pole to pole.
+- `CFM_D_RELAY_RECOIL = giver | receiver`: which body takes the turn when a photon is handed on. giver
+  follows the pipe and funnel convention (the body whose channel the photon is in takes the change).
+- Counts per unit time, up/down: hand-offs, neutron passes, arrivals. New gate `relay_splits_directions`.
+
+**What is imposed.** The hand-off is a rule, not something the photons do by themselves, and relayed
+photons collide with nothing on the way (protected lane). The path turns at the poles and goes up one side
+and down the other. It does not twist round the axis yet, so it is a loop, not a full helix.
+
+**Expected forces, written before the runs.** With giver recoil and photon momentum p, each relayed photon
+gives each proton +p inward and each neutron it passes 2p outward; the sideways parts of the two streams
+cancel. So the channel acts like a stretched string: it pulls the protons in and pushes the neutrons out.
+With receiver recoil the turns cancel in pairs and the net force is about zero. **So an inward pull on the
+protons here follows from the recoil rule and is not evidence for the idea.** What the runs can test is
+whether the pull is big enough next to the other forces, whether the neutrons stay, and whether the free
+sandwich lives longer at several seeds. The one-direction rule itself is tested by split against any.
+
+**Runs** (binary cfm77.exe; He4 sandwich, opening 0.5, no gear; frozen 200 tu, free 1200 tu):
+
+| run | machine | setup |
+|---|---|---|
+| 1a | ISABELLE | frozen, split, seed 49344, bubble map |
+| 3b / e | ISABELLE / ESTELLE | frozen, seed 1: split / off |
+| 4f | ISABELLE | frozen, split, p-p 4.24 |
+| 5d | ISABELLE | frozen, split, receiver recoil |
+| c | ESTELLE | frozen, any |
+| g | ESTELLE | free, split, seed 49344 (off: q75_alpha_p) |
+| 2h / i | ISABELLE / ESTELLE | free, seed 1: split / off |
+| 7k / 6j | ISABELLE | free, seed 2: split / off |
+
+Gates 25/25 (reference/tc77/gates_q77_1.txt, _2.txt). With the relay off, a short frozen run (cfm76b vs
+cfm77) prints the same output line for line.
+
+Short frozen trial (6 tu, plumbing check only, the channel is still filling): 222 hand-offs per unit time at
+each proton, neutron 1 passes only upward photons and neutron 2 only downward. Proton force, inward: relay
+off -19/-86, giver +348/+278, receiver -22/-68, as expected above. Neutrons, inward: +521/+534 off,
++453/+427 giver, +827/+798 receiver. The receiver case was expected to match off and does not (+300). A
+likely reason: relayed photons no longer strike the neutrons from the protons' side, a push of about 300
+outward in q75_alpha_j. The tilt torque of ~115 on every body (giver) comes from hand-offs
+running ahead of arrivals in this window; the 200 tu runs show what is left of it.
+
+**Results (2026-12-23).** Tables from `reference/tc77/compare_free.py` and `whole.py`.
+
+Frozen, 200 tu, force inward (p0 / p3, n1 / n2):
+
+| run | protons | neutrons | tilt torque |
+|---|---|---|---|
+| off, seed 1 (e) | +11 / +8 | +581 / +607 | 1..12 |
+| split, seed 49344 (1a) | +316 / +392 | +474 / +452 | 8..15 |
+| split, seed 1 (3b) | +336 / +349 | +409 / +403 | 10..27 |
+| any, seed 49344 (c) | +351 / +363 | +410 / +407 | 4..20 |
+| split, p-p 4.24 (4f) | +226 / +312 | +374 / +386 | 10..15 |
+| split, receiver recoil (5d) | -65 / +10 | +871 / +851 | **169..194** |
+
+- The channel carries ~205 photons per unit time each way (all neutron captures together: ~7600), with ~100% arrival.
+- The pull on the protons (~+340) is the recoil rule: giver minus receiver is ~+380 per proton.
+- **One direction per neutron makes no difference to the frozen forces:** split and any agree within the
+  scatter (~±50). `any` was not run free.
+- Receiver recoil gives no pull and a steady tilt torque of ~180 on every body.
+- Bubble map (1a against q76_f): almost unchanged. Swirl stays under 0.6%, the mix of photon origins moves by
+  0.03 at most. Relaying ~5% of the captures does not make an alpha-wide bubble.
+
+Free, no gear. "Whole" ends at the first of p-p > 4.2, n-n > 2.2, any p-n > 2.6 (touching: 4, 2, 2.24):
+
+| seed | off | split | how split ends |
+|---|---|---|---|
+| 49344 | 521 | 541 | neutron pair slides off the proton line, then p-p opens (4.2 at 631) |
+| 1 | 471 | 431 | one neutron leaves sideways, the other stays between the protons to ~880 (p-p 4.0-4.1) |
+| 2 | 200 | 431 | neutron pair slides off together (centre 1.43 off at 551), p-p 4.02 |
+
+- **The channel is not shown to make the sandwich last longer.** One seed gains a lot, one little, one loses.
+  A second set of limits (4.1, 2.1, 2.45) gives the same: 471/431, 421/381, 150/381.
+- **What repeats at all three seeds:** the protons stay at p-p 4.00-4.04 to 550 tu, while with the channel off
+  they had opened to 4.31 / 4.51 / 7.84. The neutron pair slides off the proton line, faster at two seeds of three (pair centre
+  off by 0.27 / 0.29 / 0.53 at 351 tu, off: 0.13 / 0.28 / 0.36; seed 1 is a tie there). The pull presses the protons on the
+  neutrons; nothing brings the neutrons back to the middle.
+- Seed 2 split, full length (1192 tu): with the pair out of the way the protons fall toward each other, p-p
+  3.99 at 651, 2.27 at 952, 2.82 at 1192, the pair 3.6 off to the side. Not a sandwich any more.
+- The pair still turns about the axis (-114 / -173 / +67 deg at 551; off: -129 / -177 / +119).
+- Correction on method: p-p > 4.2 alone, used in §15.76, would have called seeds 1 and 2 unbroken.
+
+**Next question:** the missing piece is a sideways force that recentres the neutron pair, the same gap as
+in the free n-p-n (§15.69-15.73). Frozen test: shift the pair 0.3 off the proton line, channel off / split,
+and read the sideways force.
+Queued on ISABELLE (seed 49344, 200 tu): q77_8l / 8m shift along the pair (x), off / split; 8n / 8o shift
+across it (y), off / split. A sideways force on the pair pointing back to the line (-x, -y) = recentring.
+
+**Sideways test (frozen, 200 tu, seed 49344 only so far).** Neutron pair shifted 0.3 off the proton line (the
+run splits it: protons -0.15, pair +0.15). Force = sum on the pair minus sum on the protons, in the shift direction;
+negative = back to the line. The same number in the centred runs is the scatter.
+
+| shift | off | split | centred (off; split) |
+|---|---|---|---|
+| along the pair (x) | -128 (8l) | -77 (8m) | +95, +18; -6, +19 |
+| across the pair (y) | -211 (8n) | **+161** (8o) | +65, -33; -8, -58 |
+
+- Channel off: a weak pull back to the line in both directions. The free runs still slide off, so it is not
+  enough to hold the pair.
+- **Channel on, across the pair: the force reverses and pushes the pair off the line**, almost all of it on the
+  protons (y sum -284, off -78). Likely cause: a photon handed sideways from one body to the next pushes the
+  two apart, so the hand-off itself works against recentring. This fits the slide in the free runs.
+- Shift along the pair tilts both protons (torque 108..150, near poles away from the pair) with or without the
+  channel; across the pair the channel does the same (90 / 73, off 36 / 36).
+- One seed, scatter up to ~±95. Repeat at seed 1 queued on ISABELLE (q77_9p-9s).
+
 ## 12. Out of scope for this step
 
 Moving or rotating bodies (atom-mode coupling), the Godot live view, >44M photons,

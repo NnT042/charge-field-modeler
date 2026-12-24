@@ -1511,6 +1511,37 @@ fn through_hole_passes_polar_entries() {
     assert!(share[1] > 0.03 && share[1] < 0.10, "hole 1/3 pass share {} (expected ~0.057)", share[1]);
 }
 
+/// Doc §15.77 gate: the relay channel in the He4 sandwich. Off: no events.
+/// Split: neutron 1 (axis +z) passes only upward photons and neutron 2 (axis
+/// -z) only downward ones, and nearly every hand-off reaches the far proton.
+#[test]
+fn relay_splits_directions() {
+    let ctx = GpuContext::new().expect("GPU");
+    for mode in [0u32, 1] {
+        let c = [DVec3::new(0.0, 0.0, -2.0), DVec3::X, -DVec3::X, DVec3::new(0.0, 0.0, 2.0)];
+        let mut config = two_body_config(&c, &["proton", "neutron", "neutron", "proton"], 1000.0, 1.0, 4_000_000, 0x15_77, 0.05);
+        config.boundary = Boundary::SphereEscape { r_d: 5.0 };
+        config.h = 0.25;
+        config.bodies[2].orient = GpuOrient::PoleDown;
+        config.rough = RoughParams { pipe_classes: 1, pipe_cos: 0.0, pipe_lane: true, pipe_focus: Some(1.0), relay: mode, ..config.rough };
+        let mut engine = DsmcEngine::new(&ctx, config);
+        let mut t = Totals::default();
+        for _ in 0..600 {
+            t.add(&engine.step_flux(&ctx));
+        }
+        println!("relay mode {mode}: {:?}", t.relay);
+        let r = |leg: usize, b: usize, d: usize| t.relay[leg * 8 + b * 2 + d];
+        if mode == 0 {
+            assert!(t.relay.iter().all(|&v| v == 0), "relay off must do nothing");
+            continue;
+        }
+        assert!(r(1, 1, 0) > 50 && r(1, 2, 1) > 50, "both neutrons must pass photons");
+        assert_eq!((r(1, 1, 1), r(1, 2, 0)), (0, 0), "each neutron passes one direction only");
+        let (given, got) = (r(0, 0, 0) + r(0, 3, 1), r(2, 3, 0) + r(2, 0, 1));
+        assert!(got as f64 > 0.7 * given as f64, "arrivals {got} of {given} hand-offs");
+    }
+}
+
 /// Doc §15.17 gate: `set_body_centers` moves a body without moving the
 /// domain. After a 1.0 shift the ball keyframes sit at the new centre, the
 /// body keeps capturing at its old rate (uniform ambient), and the live
@@ -2496,6 +2527,15 @@ fn report_deuteron() {
         config.rough.pipe_focus = match env("CFM_D_PIPE_FOCUS", "").as_str() { "" => None, v => Some(v.parse().unwrap()) };
         config.rough.pipe_focus_edge = match env("CFM_D_PIPE_FOCUS_EDGE", "").as_str() { "" => None, v => Some(v.parse().unwrap()) };
         println!("pipe focus {:?} edge {:?}", config.rough.pipe_focus, config.rough.pipe_focus_edge);
+        // Doc §15.77 relay channel (needs PIPE=p, PIPE_LANE=1): CFM_D_RELAY =
+        // split (each neutron one direction) | any (control) | off;
+        // CFM_D_RELAY_RECOIL = giver | receiver takes the hand-off turns.
+        config.rough.relay = match env("CFM_D_RELAY", "off").as_str() { "off" => 0, "split" => 1, "any" => 2, v => panic!("CFM_D_RELAY {v}") };
+        config.rough.relay_receiver = match env("CFM_D_RELAY_RECOIL", "giver").as_str() { "giver" => false, "receiver" => true, v => panic!("CFM_D_RELAY_RECOIL {v}") };
+        config.rough.relay_reach = env("CFM_D_RELAY_REACH", "1.6").parse().unwrap();
+        if config.rough.relay > 0 {
+            println!("relay channel: mode {}, reach {}, recoil to receiver {}", config.rough.relay, config.rough.relay_reach, config.rough.relay_receiver);
+        }
         config.h = h;
         config.photon_fraction = phi;
         config.boundary = Boundary::SphereEscape { r_d };
@@ -3274,6 +3314,13 @@ fn report_deuteron() {
             println!("{line}");
         }
         println!("pair: {}", far_line(&src_tot.far, time));
+        // Doc §15.77: relay channel counts per unit time, lab +z / -z.
+        if src_tot.relay.iter().any(|&v| v > 0) {
+            for (leg, name) in ["proton hand-offs", "neutron passes", "arrivals at the next proton"].iter().enumerate() {
+                let v: Vec<String> = (0..n).map(|b| format!("{}{b} {:.0}/{:.0}", &classes[b][..1], src_tot.relay[leg * 8 + b * 2] as f64 / time, src_tot.relay[leg * 8 + b * 2 + 1] as f64 / time)).collect();
+                println!("relay {name} (up/down): {}", v.join(", "));
+            }
+        }
         // Doc §15.51: photons turned onto the axis by the pipe test.
         if src_tot.hole_pass.iter().take(n).any(|&v| v > 0) {
             let pp: Vec<String> = (0..n).map(|b| format!("{}{b} {:.0}", &classes[b][..1], src_tot.hole_pass[b] as f64 / time)).collect();
