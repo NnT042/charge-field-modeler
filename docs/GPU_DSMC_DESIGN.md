@@ -6777,6 +6777,44 @@ leaves the turn. Queued on ISABELLE (cfm77b.exe, free 1200 tu): q77_b1 / b2 / b3
 seeds 49344 / 1 / 2; b4 gear alone, seed 2. Gear alone is whole to 1112 (76a) / 271 (76e). A gain = longer
 than every other setting at all three seeds.
 
+**Half channel + gear, results (2026-12-24).** "Whole" until (tu), `whole.py`:
+
+| setting | seed 49344 | seed 1 | seed 2 |
+|---|---|---|---|
+| off | 521 | 471 | 200 |
+| full channel | 541 | 431 | 431 |
+| half channel | 541 | 431 | 421 |
+| gear 0.5 | 1112 | 271 | 190 (b4) |
+| half channel + gear 0.5 (b1 / b2 / b3) | 501 | 551 | 271 |
+
+Not a gain: longest at seed 1 only. The gear stops the spin-out as before (8-12 deg per 100 tu). **These times are
+confounded by the calibration error of §15.78; do not rank the settings by them.**
+
+### 15.78 tc78: the self-force calibration was too short (2026-12-24)
+
+**Found.** In the runs that open early (6j, b3, b4, 76e) the protons open by the amount the neutron pair rocks:
+one neutron rises, the other sinks, and they pry the protons apart (6j at 250 tu: height difference +0.39,
+p-p opening +0.41), even while the photon force presses the protons in (b3: -171). `reference/tc77/rocking.py`.
+
+**Source.** Each run first measures each lone body's self-force and subtracts it for the whole run (user decision (b),
+2026-10-01). With CALT = 100 tu the neutron's value along its axis scatters: +52.7, +88.9, +106.2, +141.8, +143.9
+over five seed / PC pairs. n1 and n2 point opposite ways, so an error becomes a steady rocking force. Over 17 free
+runs the rocking force in the first 200 tu falls as the measured value rises: r -0.92, slope -1.45 (a pure artefact
+gives -1; only five independent calibrations). All five seed 2 runs share +52.7 and rock at +74..+115
+whatever the setting.
+
+**What this touches.**
+- Lifetimes of free runs with CALT 100-150, §15.75-15.77 and probably earlier free runs: part of the seed-to-seed
+  spread is this error. Differences in lifetime between seeds or between the two PCs mean little.
+- Not touched: on / off pairs with the same seed on the same PC share one calibration (checked for 8l-8o, 9r / 9s), so
+  the channel's +372 / +381 sideways push stands. The spin-out match (§15.77) does not use the axial value.
+- Open: the neutron's sideways self-force is +36..+82 in y at all five, so it is not noise. If it belongs to the grid and not
+  to the body, subtracting it turned with n2 adds a false torque to the pair's turn. (§15.64 saw a ~48 lab residual.)
+
+**Queued on ISABELLE (scripts/isabelle/queue78):** lone neutron and proton, 500 tu in five blocks, seeds 1 / 2 / 3,
+axis up and axis down (down tells grid from body). Then one fixed set of values for every run through the existing
+`CFM_D_FSELF`, and the free comparisons again.
+
 ## 12. Out of scope for this step
 
 Moving or rotating bodies (atom-mode coupling), the Godot live view, >44M photons,
