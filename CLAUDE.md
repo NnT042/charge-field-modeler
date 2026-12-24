@@ -51,6 +51,9 @@ full site and is available instantly.
   Do not use Claude Code tokens for mechanical tasks the local model can handle.
 - **Constants must match Mathis.** Any numerical constant tied to charge field theory
   needs a source — use `search_mathis` to verify before committing.
+- **Commits are Claude's call; pushes are the user's.** Commit whenever the work is worth
+  recording, without asking. After significant progress, offer to push to GitHub, and push
+  only once the user says yes.
 
 ---
 
