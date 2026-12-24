@@ -6716,23 +6716,26 @@ and read the sideways force.
 Queued on ISABELLE (seed 49344, 200 tu): q77_8l / 8m shift along the pair (x), off / split; 8n / 8o shift
 across it (y), off / split. A sideways force on the pair pointing back to the line (-x, -y) = recentring.
 
-**Sideways test (frozen, 200 tu, seed 49344 only so far).** Neutron pair shifted 0.3 off the proton line (the
+**Sideways test (frozen, 200 tu, seeds 49344 / 1).** Neutron pair shifted 0.3 off the proton line (the
 run splits it: protons -0.15, pair +0.15). Force = sum on the pair minus sum on the protons, in the shift direction;
-negative = back to the line. The same number in the centred runs is the scatter.
+negative = back to the line. The same number in the centred runs is the scatter. `reference/tc77/sideways.py`.
 
-| shift | off | split | centred (off; split) |
-|---|---|---|---|
-| along the pair (x) | -128 (8l) | -77 (8m) | +95, +18; -6, +19 |
-| across the pair (y) | -211 (8n) | **+161** (8o) | +65, -33; -8, -58 |
+| shift | off | split | split minus off | centred off (76f / 77e) | centred split (1a / 3b) |
+|---|---|---|---|---|---|
+| along the pair (x), 8l 8m 9p 9q | -128 / -122 | -77 / -83 | +51 / +39 | +18 / +95 | -6 / +19 |
+| across the pair (y), 8n 8o 9r 9s | -211 / -310 | +161 / +71 | **+372 / +381** | -33 / +65 | -8 / -58 |
 
-- Channel off: a weak pull back to the line in both directions. The free runs still slide off, so it is not
-  enough to hold the pair.
-- **Channel on, across the pair: the force reverses and pushes the pair off the line**, almost all of it on the
-  protons (y sum -284, off -78). Likely cause: a photon handed sideways from one body to the next pushes the
-  two apart, so the hand-off itself works against recentring. This fits the slide in the free runs.
+- **Channel off: a pull back to the line in both directions at both seeds** (~-125 along, ~-260 across, at 0.3).
+- **The channel adds ~+375 outward across the pair, at both seeds**, cancelling that pull. The net is
+  outward at both (+161, +71), but +71 alone is within the scatter. Along the pair the change is small.
+- Likely cause: a photon handed sideways from one body to the next pushes the two apart, so the hand-off
+  works against recentring. It fits the slide in the free runs; not tested separately.
 - Shift along the pair tilts both protons (torque 108..150, near poles away from the pair) with or without the
-  channel; across the pair the channel does the same (90 / 73, off 36 / 36).
-- One seed, scatter up to ~±95. Repeat at seed 1 queued on ISABELLE (q77_9p-9s).
+  channel. Across the pair the channel does the same (73..97; off 22..56).
+- **So the channel trades one failure for another:** off, the pair is recentred but nothing holds the protons
+  in; on, the protons are pressed in (~+340) but the recentring is lost. If both parts scale with
+  the photons relayed, a channel at about half strength keeps an inward pull (~+170) and some recentring
+  (~-70 across, ~-100 along).
 
 ## 12. Out of scope for this step
 
