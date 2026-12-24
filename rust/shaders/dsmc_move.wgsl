@@ -1308,7 +1308,9 @@ fn main(@builtin(workgroup_id) wid: vec3<u32>, @builtin(local_invocation_id) lid
                 let rk = ballkeys[g * BALLKEY_STRIDE + 51u];
                 let gax = bodies[g].axis.xyz;
                 let gs = sign(dot(ph.b.xyz, gax));
-                if (rk.x > 0.5 && bodies[g].lane.z < 0.5 && dot(pos - bodies[g].center.xyz, gax) * gs > 0.8 * bodies[g].center.w) {
+                // rk.w = share of these photons that is handed on (1 = all).
+                let keep = rk.w >= 1.0 || f32(hash_u32(bitcast<u32>(ph.a.w) ^ hash_u32(params.step ^ 0x5F2Au)) >> 8u) / 16777216.0 < rk.w;
+                if (keep && rk.x > 0.5 && bodies[g].lane.z < 0.5 && dot(pos - bodies[g].center.xyz, gax) * gs > 0.8 * bodies[g].center.w) {
                     var best = 4u;
                     var score = 1e30;
                     let coin = (hash_u32(bitcast<u32>(ph.a.w) ^ hash_u32(params.step ^ 0x5E1Au)) & 1u) == 1u;

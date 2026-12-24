@@ -575,7 +575,7 @@ pub const TALLY_LEN: usize = 3132;
 /// Doc §15.24: [48] = (through-charge hole radius, 0, 0, 0).
 /// Doc §15.51-52: [49] = (pipe 0/1/2 lane, pipe cos, mouth, signed swirl).
 /// Doc §15.54: [50] = (held helix radius in body radii, 0 = off, 0, 0, 0).
-/// Doc §15.77: [51] = (relay mode 0/1/2, reach in radii, recoil to receiver 0/1, 0).
+/// Doc §15.77: [51] = (relay mode 0/1/2, reach in radii, recoil to receiver 0/1, share handed on).
 pub const BALLKEY_STRIDE: usize = 52;
 /// Doc §15.45 trace copies: after the 4 per-body blocks, one vec4 holding the
 /// copy count per body (1 = the real ball only), then for each body

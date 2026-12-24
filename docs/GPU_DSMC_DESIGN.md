@@ -6737,6 +6737,13 @@ negative = back to the line. The same number in the centred runs is the scatter.
   the photons relayed, a channel at about half strength keeps an inward pull (~+170) and some recentring
   (~-70 across, ~-100 along).
 
+**Half strength.** `CFM_D_RELAY_FRAC` (default 1) = share of the photons that could be handed on that are.
+The gate `relay_splits_directions` checks 0.5 gives about half the hand-offs (828 of 1736) and that 1 gives the same
+counts as before. 25/25 gates (gates_q77b_1.txt, _2.txt; binary cfm77b.exe). Queued on ISABELLE 2026-12-24, all split at
+0.5: q77_a1 / a2 frozen, pair shifted 0.3 across, seeds 49344 / 1; a3 / a4 / a5 free 1200 tu, seeds
+49344 / 1 / 2. Expected before the runs: protons ~+170 inward, pair ~-70 across. Counts as a gain only if
+"whole" (whole.py) beats both off (521 / 471 / 200) and full strength (541 / 431 / 431) at all three seeds.
+
 ## 12. Out of scope for this step
 
 Moving or rotating bodies (atom-mode coupling), the Godot live view, >44M photons,

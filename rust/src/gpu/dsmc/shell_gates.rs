@@ -1514,22 +1514,24 @@ fn through_hole_passes_polar_entries() {
 /// Doc §15.77 gate: the relay channel in the He4 sandwich. Off: no events.
 /// Split: neutron 1 (axis +z) passes only upward photons and neutron 2 (axis
 /// -z) only downward ones, and nearly every hand-off reaches the far proton.
+/// Share 0.5: about half the hand-offs.
 #[test]
 fn relay_splits_directions() {
     let ctx = GpuContext::new().expect("GPU");
-    for mode in [0u32, 1] {
+    let mut full = 0;
+    for (mode, frac) in [(0u32, 1.0), (1, 1.0), (1, 0.5)] {
         let c = [DVec3::new(0.0, 0.0, -2.0), DVec3::X, -DVec3::X, DVec3::new(0.0, 0.0, 2.0)];
         let mut config = two_body_config(&c, &["proton", "neutron", "neutron", "proton"], 1000.0, 1.0, 4_000_000, 0x15_77, 0.05);
         config.boundary = Boundary::SphereEscape { r_d: 5.0 };
         config.h = 0.25;
         config.bodies[2].orient = GpuOrient::PoleDown;
-        config.rough = RoughParams { pipe_classes: 1, pipe_cos: 0.0, pipe_lane: true, pipe_focus: Some(1.0), relay: mode, ..config.rough };
+        config.rough = RoughParams { pipe_classes: 1, pipe_cos: 0.0, pipe_lane: true, pipe_focus: Some(1.0), relay: mode, relay_frac: frac, ..config.rough };
         let mut engine = DsmcEngine::new(&ctx, config);
         let mut t = Totals::default();
         for _ in 0..600 {
             t.add(&engine.step_flux(&ctx));
         }
-        println!("relay mode {mode}: {:?}", t.relay);
+        println!("relay mode {mode} share {frac}: {:?}", t.relay);
         let r = |leg: usize, b: usize, d: usize| t.relay[leg * 8 + b * 2 + d];
         if mode == 0 {
             assert!(t.relay.iter().all(|&v| v == 0), "relay off must do nothing");
@@ -1539,6 +1541,12 @@ fn relay_splits_directions() {
         assert_eq!((r(1, 1, 1), r(1, 2, 0)), (0, 0), "each neutron passes one direction only");
         let (given, got) = (r(0, 0, 0) + r(0, 3, 1), r(2, 3, 0) + r(2, 0, 1));
         assert!(got as f64 > 0.7 * given as f64, "arrivals {got} of {given} hand-offs");
+        if frac == 1.0 {
+            full = given;
+        } else {
+            let share = given as f64 / full as f64;
+            assert!((share - frac).abs() < 0.08, "share {share} handed on, asked {frac}");
+        }
     }
 }
 
@@ -2529,12 +2537,14 @@ fn report_deuteron() {
         println!("pipe focus {:?} edge {:?}", config.rough.pipe_focus, config.rough.pipe_focus_edge);
         // Doc §15.77 relay channel (needs PIPE=p, PIPE_LANE=1): CFM_D_RELAY =
         // split (each neutron one direction) | any (control) | off;
-        // CFM_D_RELAY_RECOIL = giver | receiver takes the hand-off turns.
+        // CFM_D_RELAY_RECOIL = giver | receiver takes the hand-off turns;
+        // CFM_D_RELAY_FRAC = share of the photons handed on (1 = all).
         config.rough.relay = match env("CFM_D_RELAY", "off").as_str() { "off" => 0, "split" => 1, "any" => 2, v => panic!("CFM_D_RELAY {v}") };
         config.rough.relay_receiver = match env("CFM_D_RELAY_RECOIL", "giver").as_str() { "giver" => false, "receiver" => true, v => panic!("CFM_D_RELAY_RECOIL {v}") };
         config.rough.relay_reach = env("CFM_D_RELAY_REACH", "1.6").parse().unwrap();
+        config.rough.relay_frac = env("CFM_D_RELAY_FRAC", "1").parse().unwrap();
         if config.rough.relay > 0 {
-            println!("relay channel: mode {}, reach {}, recoil to receiver {}", config.rough.relay, config.rough.relay_reach, config.rough.relay_receiver);
+            println!("relay channel: mode {}, reach {}, recoil to receiver {}, share {}", config.rough.relay, config.rough.relay_reach, config.rough.relay_receiver, config.rough.relay_frac);
         }
         config.h = h;
         config.photon_fraction = phi;

@@ -1102,7 +1102,7 @@ impl DsmcEngine {
             let focus = if pipe { r.pipe_focus } else { None };
             let edge = if focus.is_some() { r.pipe_focus_edge } else { None };
             data[b * BALLKEY_STRIDE + 50] = [if pipe { r.pipe_helix_r as f32 } else { 0.0 }, if edge.is_some() { 2.0 } else if focus.is_some() { 1.0 } else { 0.0 }, focus.unwrap_or(0.0) as f32, edge.unwrap_or(0.0) as f32];
-            data[b * BALLKEY_STRIDE + 51] = [if r.pipe_lane { r.relay as f32 } else { 0.0 }, r.relay_reach as f32, if r.relay_receiver { 1.0 } else { 0.0 }, 0.0];
+            data[b * BALLKEY_STRIDE + 51] = [if r.pipe_lane { r.relay as f32 } else { 0.0 }, r.relay_reach as f32, if r.relay_receiver { 1.0 } else { 0.0 }, r.relay_frac as f32];
             for (i, (axis, rate)) in lv.iter().enumerate() {
                 data[b * BALLKEY_STRIDE + 37 + i] = [axis.x as f32, axis.y as f32, axis.z as f32, *rate as f32];
             }

@@ -1,0 +1,49 @@
+
+running 13 tests
+test gpu::dsmc::guard::tests::extra_rules_parse ... ok
+test gpu::dsmc::guard::tests::time_left_before_the_window ... ok
+test gpu::dsmc::guard::tests::process_match_is_exact_and_caseless ... ok
+default: 22618 ambient, level shares [1.000, 0.000, 0.000, 0.000], photon share 0.664, random inner <w.d> 0.0000
+match: 22618 ambient, level shares [0.246, 0.249, 0.255, 0.250], photon share 0.664, random inner <w.d> 0.0000
+minus: 22618 ambient, level shares [0.000, 0.000, 0.000, 1.000], photon share 0.664, random inner <w.d> 0.0000
+plus: 22618 ambient, level shares [0.000, 0.495, 0.505, 0.000], photon share 0.664, random inner <w.d> 0.0000
+random: 22618 ambient, level shares [0.000, 0.000, 1.000, 0.000], photon share 0.664, random inner <w.d> 0.0105
+test gpu::dsmc::shell_gates::photon_mix_birth ... ok
+RS stacking box [edge+twist, Free]: dE/E=-4.45e-7 |dP|/N=4.15e-10 stack 451541 unstack 4 capped 207135 levels [15578, 31857, 38015, 114550] bad-inner 0 overflow 0
+ball [static]: hits 10924 dE/E -4.39e-9 momentum balance 2.1e-4 overlaps 11
+   push-outs 11, photons inside the ball at the end: 0
+RS2 gpu rough: 33.1 collisions/photon, E_rot/E_lin 0.400 -> 0.9996 (expect 1), <v^4>/<v^2>^2 = 1.6688 (Maxwell 5/3 = 1.6667), overflow 0
+RS stacking box [edge, PinnedC]: dE/E=-8.49e-8 |dP|/N=5.02e-3 stack 148962 unstack 7 capped 346 levels [80386, 93215, 23457, 2942] bad-inner 0 overflow 0
+test gpu::dsmc::rough_gates::rs_stacking_box_conservation ... ok
+ball [CONTROL moving]: hits 22056 dE/E +5.92e-1 momentum balance 4.0e-5 overlaps 20
+   push-outs 20, photons inside the ball at the end: 0
+test gpu::dsmc::shell_gates::ball_static_conserves_energy ... ok
+BG0: tau=0 entries 36053 clean 27715 contacts 0 exits 0 |dp| 0.000; tau=5 contacts 136430 exits 29526
+test gpu::dsmc::shell_gates::shell_bg0_transparent ... ok
+BG2/3 fan [twist] sign +1 pf 0.67: exits 78896 bands p/m/e 0.084/0.344/0.573 hel +0.0562 torque_z/exit -0.62901
+hole 0.000: passes 0, envelope captures 115458, pass share 0.0000
+body 0: contacts 730 feed [728, 2, 0, 0, 0]
+body 1: contacts 703 feed [699, 1, 3, 0, 0]
+mid-plane crossings: toward body 1 1532, toward body 0 1487
+test gpu::dsmc::shell_gates::two_body_feed_bookkeeping ... ok
+RS2 gpu smooth (control): E_rot/E_lin 0.400 -> 0.4000 (must not move)
+test gpu::dsmc::rough_gates::rs2_gpu_equipartition ... ok
+[swept, tank 0.5, no cap] env captures 49430 ball contacts 89 clean passages 0 | tank in 49519 out 46166 host held 3353 flagged 3353 max held 4137 | emission |lat|<30 1.000
+BG2/3 fan [twist] sign -1 pf 0.33: exits 78870 bands p/m/e 0.083/0.344/0.573 hel -0.0554 torque_z/exit +0.62360
+DSMC WARNING: 1 collision candidate(s) had |v1-v2| > g_max this step -- rate biased; raise RoughParams::g_max
+hole 0.333: passes 7236, envelope captures 108148, pass share 0.0627
+test gpu::dsmc::shell_gates::through_hole_passes_polar_entries ... ok
+test gpu::dsmc::shell_gates::intake_tank_bookkeeping has been running for over 60 seconds
+test gpu::dsmc::shell_gates::moving_body_follows has been running for over 60 seconds
+test gpu::dsmc::shell_gates::shell_bg2_bg3_fan has been running for over 60 seconds
+captures/step 276.1 -> 279.5, live 494612 -> 496751, ball centre DVec3(1.259724736213684, 0.6113294363021851, -0.07849913090467453)
+test gpu::dsmc::shell_gates::moving_body_follows ... ok
+BG2/3 fan [edge+twist] sign +1 pf 0.67: exits 79597 bands p/m/e 0.085/0.341/0.575 hel -0.0143 torque_z/exit -0.72384
+[swept, tank 0.5, cap 40] env captures 4618 ball contacts 1356 clean passages 37247 | tank in 4736 out 4395 host held 341 flagged 341 max held 451 | emission |lat|<30 1.000
+BG2/3 fan [edge+twist] sign -1 pf 0.33: exits 79557 bands p/m/e 0.086/0.340/0.575 hel +0.0152 torque_z/exit +0.71903
+test gpu::dsmc::shell_gates::shell_bg2_bg3_fan ... ok
+[isotropic, tank 0.5] env captures 49539 ball contacts 129 clean passages 0 | tank in 49668 out 46343 host held 3325 flagged 3325 max held 4215 | emission |lat|<30 0.501
+test gpu::dsmc::shell_gates::intake_tank_bookkeeping ... ok
+
+test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 299 filtered out; finished in 76.18s
+
