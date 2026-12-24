@@ -6744,6 +6744,39 @@ counts as before. 25/25 gates (gates_q77b_1.txt, _2.txt; binary cfm77b.exe). Que
 49344 / 1 / 2. Expected before the runs: protons ~+170 inward, pair ~-70 across. Counts as a gain only if
 "whole" (whole.py) beats both off (521 / 471 / 200) and full strength (541 / 431 / 431) at all three seeds.
 
+**Half strength, results (2026-12-24).**
+
+| "whole" until (tu) | seed 49344 | seed 1 | seed 2 |
+|---|---|---|---|
+| off | 521 | 471 | 200 |
+| full | 541 | 431 | 431 |
+| half (a3 / a4 / a5) | 541 | 431 | 421 |
+
+- Forces went as expected: protons +183 / +243 and +207 / +207 inward, pair -39 / -84 across (a1 / a2;
+  -84 is within the scatter, but both lie between off and full).
+- **Not a gain by the test set beforehand:** no longer than full strength, and shorter than off at seed 1.
+- The slide off the line is smaller at seeds 49344 and 1 (pair centre 0.13 / 0.22 at 351 tu, full 0.27 / 0.29).
+  Now the two neutrons leave each other instead, while the protons stay at 4.0-4.3.
+
+**Why the neutrons leave each other: the pair spins out** (`reference/tc77/spinout.py`). Turn rate round the axis
+when n-n passes 2.05, and the inward force m w^2 r needed at that rate:
+
+| run | rate (deg per 100 tu) | needed |
+|---|---|---|
+| off 49344 / 1 / 2 | 49 / 50 / 24 | 510 / 530 / 122 |
+| full 49344 / 1 / 2 | 40 / 49 / 3 | 346 / 506 / 2 |
+| half 49344 / 1 / 2 | 47 / 47 / 50 | 466 / 479 / 539 |
+
+- Six of nine runs let go at 47-50 deg per 100 tu, needing 466-539. The frozen inward force on a neutron is
+  400-660 (off highest, full lowest). The other three were already broken another way (p-p open or the pair
+  slid off). The photon force is read from frozen runs, so the match is good to ~20%, not exact.
+- The gear runs (§15.76) do not spin out: rate 3-21, or n-n never past 2.05. They fail by p-p opening.
+
+**Next: both together.** The gear brakes the turn but leaves the protons loose; the channel holds the protons but
+leaves the turn. Queued on ISABELLE (cfm77b.exe, free 1200 tu): q77_b1 / b2 / b3 half channel + `CFM_D_GEAR=0.5`,
+seeds 49344 / 1 / 2; b4 gear alone, seed 2. Gear alone is whole to 1112 (76a) / 271 (76e). A gain = longer
+than every other setting at all three seeds.
+
 ## 12. Out of scope for this step
 
 Moving or rotating bodies (atom-mode coupling), the Godot live view, >44M photons,
