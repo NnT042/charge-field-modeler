@@ -6815,6 +6815,31 @@ whatever the setting.
 axis up and axis down (down tells grid from body). Then one fixed set of values for every run through the existing
 `CFM_D_FSELF`, and the free comparisons again.
 
+**Long calibration, result (2026-12-24, reference/tc78).** 500 tu per run, along the body's own axis:
+
+| | s1 up | s1 down | s2 up | s2 down | s3 up | s3 down | mean |
+|---|---|---|---|---|---|---|---|
+| neutron | +74 | +50 | +89 | +64 | +73 | +92 | **+74 +/- 6** |
+| proton | +1 | +7 | +67 | -2 | +21 | -15 | **+13 +/- 12** |
+
+- The neutron's push follows its axis when the body is turned over, so it belongs to the body, not to the grid.
+- Sideways: no mean in the lab frame or the body frame (all within 2 se), and the sign changes with the seed. The steady +y
+  seen in the first five calibrations was chance. The grid worry above is closed. Mean torques are 1-4 units, treated as zero.
+- Runs differ by more than their own blocks explain (proton sd 29 between runs, about 5 expected from the blocks): each run has a
+  lopsided field state that lasts the whole run (as in §15.63). A single run cannot calibrate itself, however long it is.
+
+**Correction: the rocking is not all artefact.** Adding the subtracted value back to the frozen sandwich runs
+(`reference/tc78/raw_axial.py`, 19 runs, not all independent) gives the raw push on each neutron along its own axis: **+115 +/- 5**.
+A lone neutron has +74. About +40 per neutron is therefore a real seesaw force inside the sandwich. In the free runs the rocking
+vanishes at a subtracted value of about 110, not 74, which agrees. So the seed 2 runs (+53) were the nearest to the measured value and the
+seed 49344 runs (+106, +144), which lasted longest, had the seesaw partly or fully cancelled by a reading that was too high.
+Caveat: the three high 100 tu readings (+106, +142, +144) lie well above the long-run mean; long repeats at those seeds are
+running on ESTELLE (`reference/tc78/q78e.sh`). With them included the lone value could be nearer 90.
+
+**Queued on ISABELLE (scripts/isabelle/queue79), seeds 49344 / 1 / 2, proton +13, no sideways part, no torque:**
+a: no gear, neutron +74 (measured); b: no gear, neutron +117 (cancels the seesaw on average: a test of the cause, not a
+physical setting); c: gear 0.5, neutron +74. If b clearly outlasts a, the seesaw is what opens the sandwich.
+
 ## 12. Out of scope for this step
 
 Moving or rotating bodies (atom-mode coupling), the Godot live view, >44M photons,
