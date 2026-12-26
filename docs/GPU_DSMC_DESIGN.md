@@ -7134,6 +7134,26 @@ part of the openings in §15.84-85 is not to be trusted.
 **New runs: radius 8, n_a 3400 (same cost), aged feed, lambda 1.5.** Free runs need mass, inertia and spin x 0.425 (2.975e6, 1.19e6, 3.719e5) to move the same per tu.
 Running on ESTELLE (tc84/q84m.sh): free at 0.45, 0.40, 0.5. ISABELLE stays at radius 6.
 
+### 15.87 Saucer distance test: 30 degree saucers loosen the hold (2026-12-26)
+
+The user's idea (§15.81): a neutron moving outward meets the two saucers and is pushed back. Frozen sandwich, flat field, radius 6, opening 0.5, seed 1, protons at
+z +/- 2, neutrons at r. Push on each neutron, + = inward (error over four 50 tu blocks):
+
+| neutrons at r | output as it is now | saucers at 30 deg |
+|---|---|---|
+| 1 | 463 +/- 3 (opening 0.45) | 410 +/- 8 |
+| 2 | 451 +/- 5 | 114 +/- 7 |
+| 3 | 119 +/- 4 | **-63 +/- 6 (outward)** |
+
+A wall would show as a push that rises with distance. With the saucers it falls faster and has turned outward by r 3. Why: the saucers run through the place the neutrons move into,
+and hit them from the inside. The part of the idea that holds is the thin space between the protons: with the present, flatter output the push stays level
+from r 1 to 2, a good strong hold. The knob stays off. Not settled: Mathis does give 30 deg (geomag.pdf), and here the angle is imposed in a narrow band.
+
+With the present output and the neutrons at r 2, the protons are pushed **inward** by 89 each (79 at r 3); at r 1 it was +15 to -26.
+
+Queued on ISABELLE (queue85, radius 6, frozen): protons at z 2.5 for openings 0.40, 0.45 and 0.465, with lone bodies at z 2.5 to subtract the ball edge; opening 0.465
+(intake about 0.34) at z 2; second seeds of 0.45 and 0.40. This shows whether the push on the protons turns inward or outward as they part.
+
 ## 12. Out of scope for this step
 
 Moving or rotating bodies (atom-mode coupling), the Godot live view, >44M photons,
