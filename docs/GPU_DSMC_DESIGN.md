@@ -6840,6 +6840,37 @@ running on ESTELLE (`reference/tc78/q78e.sh`). With them included the lone value
 a: no gear, neutron +74 (measured); b: no gear, neutron +117 (cancels the seesaw on average: a test of the cause, not a
 physical setting); c: gear 0.5, neutron +74. If b clearly outlasts a, the seesaw is what opens the sandwich.
 
+### 15.79 tc79: free sandwich with fixed self-forces (2026-12-25)
+
+**ESTELLE long calibrations (reference/tc78/q78_e1-3).** Neutron along its axis +108 (seed 49344 up), +88 (49344 down), +101
+(seed 1 up; ISABELLE gave +74 for the same seed). All nine long runs: **+82 +/- 6** (was +74 from six). Against the raw +115
+in the sandwich that leaves a seesaw force of about +30.
+
+**Nine free runs, fixed self-forces (reference/tc79), whole until (tu):**
+
+| setting | seed 49344 | seed 1 | seed 2 |
+|---|---|---|---|
+| a: no gear, neutron +74 | 511 | 481 | 230 |
+| b: no gear, neutron +117 (seesaw cancelled on average) | 511 | 471 | 311 |
+| c: gear 0.5, neutron +74 | 240 | 261 | 251 |
+
+- **Cancelling the seesaw does not save the sandwich.** b is the same as a at two seeds and lasts 80 tu longer at seed 2.
+- **The gear makes it worse** once the self-force is right: 240-261 at all three seeds. The pair no longer turns (<= 6 deg),
+  the seesaw acts one way all the time, and the posts pry the protons apart (dz = p-p opening at every time). The 1112 tu
+  of tc76 came from a self-force reading of +106 that hid the seesaw.
+- So there are two failures: spin-out when the pair turns freely (seeds 49344 and 1: 48-54 deg per 100 tu, as in §15.77),
+  seesaw when it does not turn (gear) or turns slowly (seed 2: 20-22 deg per 100 tu).
+
+**The turning drive follows the seed.** Mean torque on the pair about z (from its turn over 300 tu, I = 1.4e7, runs without gear):
+seed 49344 -160..-255, seed 1 -280..-350, seed 2 **+170..+300**. The sign and rough size are the same across all settings
+without gear and both PCs; frozen runs at 49344 and 1 agree (-136..-332 and -272..-388). A drive from the protons' spin would
+have one sign at every seed. The field is replaced through the domain wall in an estimated few tens of tu, so a random start
+should not last. Checked and cleared: the per-cell free volume (uniform for these bodies), the draw keys (photon and step
+both enter), the incoming stream (reference numpy copy of the hash, 8 windows of 4e6 ids at four seeds: no significant drift or swirl).
+
+**Next (code written, not yet checked or run):** `CFM_D_RESEED="t:seed"` switches the random numbers mid-run and leaves the
+field in place. Force changes: the random numbers cause it. Force stays: the field holds it.
+
 ## 12. Out of scope for this step
 
 Moving or rotating bodies (atom-mode coupling), the Godot live view, >44M photons,
