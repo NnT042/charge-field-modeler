@@ -31,10 +31,10 @@ set CFM_D_LAYOUT=custom
 set CFM_D_AXES=0,0,1;0,0,1;0,0,-1;0,0,1
 set CFM_D_INTAKE_N=deflect0.5
 set CFM_D_POS=0,0,-2;1,0,0;-1,0,0;0,0,2
-set CFM_C_SEED=4
+set CFM_C_SEED=10
 set CFM_D_RELAY=off
 set CFM_D_FSELF=neutron:0,0,82,0,0,0;proton:0,0,13,0,0,0
 set CFM_D_FREEZE=1
 set CFM_D_STEPS=3333
-C:\cfm\cfm79.exe --exact gpu::dsmc::shell_gates::report_deuteron --ignored --nocapture > C:\cfm\out\q80_5_spread_s4.txt 2>&1
+C:\cfm\cfm79.exe --exact gpu::dsmc::shell_gates::report_deuteron --ignored --nocapture > C:\cfm\out\q80_9_spread_s10.txt 2>&1
 exit /b %ERRORLEVEL%
