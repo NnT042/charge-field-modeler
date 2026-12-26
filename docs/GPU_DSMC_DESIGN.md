@@ -7090,6 +7090,32 @@ has been meeting itself for a long time before it reaches us. An assumption: eve
 Queued on the flat field: lone bodies at z 2 (should now be about 0); frozen 0.45 and 0.40; neutrons at r 1, 2, 3 with and without saucers (ISABELLE,
 queue84); free runs at 0.45, 0.40, 0.5 (ESTELLE, tc84/q84h.sh).
 
+### 15.85 The sandwich on the flat field: weaker neutrons hold it twice as long (2026-12-26)
+
+Aged feed, lambda 1.5, self-forces 0, seed 1, one run each (queue84, tc84/q84h.sh, cfm88).
+
+**Free runs**, distance between the protons (4.00 at the start; neutrons 2.00 apart):
+
+| time | 0.50 (old field, q83_g1) | 0.45 | 0.40 |
+|---|---|---|---|
+| 150 | 4.25 | 4.06 | 4.02 |
+| 351 | 5.91 | 4.47 | 4.05 |
+| 451 | 7.62 | 5.01 | 4.07 |
+| 651 | - | 7.22 | 4.14 |
+| 852 | - | - | 4.46 |
+| 952 | - | - | 4.98 |
+
+At 0.40 it keeps its shape for about 750 tu, the longest a free sandwich has held, then opens the same way: slowly at first, then faster and faster. Neither spins
+up (13-18 deg at 0.45, 3 deg at 0.40). While opening, the neutron pair tips (dip 17-32 deg). Seed 2 at 0.5 on the old field (q83_6) also kept its neutrons together.
+The 0.45 and 0.5 columns differ in the field as well as in the opening.
+
+**Frozen**, mean of four 50 tu blocks: protons +15 outward each at 0.45, -27 (inward) at 0.40; neutrons 463 and 473 inward; intake 0.32 and 0.25.
+
+**The empty-field push is only halved, not gone.** Lone bodies at z 2 (q84_1): proton +27 outward (34, 21, 25), neutron 23 inward (33, 22, 15); +50 and 38 on the old field.
+The density is flat now, so something else pushes. Suspect: the edge of the ball. A body's own output is scattered back to it from the field around it; on the
+side nearer the edge (4 away, against 8) more of it escapes. Test running on ESTELLE: the same bodies in a ball of radius 8 with the same number of photons
+(n_a 3400, tc84/q84l.sh). If that is the cause, the opening at late times is partly the edge as well, since the push grows as a proton nears it.
+
 ## 12. Out of scope for this step
 
 Moving or rotating bodies (atom-mode coupling), the Godot live view, >44M photons,
