@@ -7166,7 +7166,7 @@ Queued on ISABELLE (queue85, radius 6, frozen): protons at z 2.5 for openings 0.
 | 952 | - | 10.42 | 4.98 | 7.31 |
 
 So the opening is real, not made by the edge of the ball. At 0.45 it is slower in the bigger ball; at 0.40 it starts sooner (one seed each, so the order of those two is not settled). "0.40 holds for
-750 tu" (§15.85) becomes about 500. The neutron pair tips while the protons leave (dip 40-52 deg at the end). The 0.5 run was still going when this was written.
+750 tu" (§15.85) becomes about 500. The neutron pair tips while the protons leave (dip 40-52 deg at the end). At 0.5 (q84_m3) it opens fastest: 4.19 at 150, 5.38 at 351, 6.65 at 451, 10.50 at 651, with the neutrons still together (2.04) and little turning.
 
 **Frozen, radius 6** (queue85; averages by tc85/push.py). Push on each proton, + = outward, over four 50 tu blocks:
 
