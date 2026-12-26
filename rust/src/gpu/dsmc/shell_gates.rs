@@ -2954,7 +2954,16 @@ fn report_deuteron() {
     let map_out = env("CFM_D_MAP", "");
     let map_every: u32 = env("CFM_D_MAP_EVERY", "20").parse().unwrap();
     let mut bmap = if map_out.is_empty() { None } else { Some(BubbleMap::new(r_d)) };
+    // CFM_D_RESEED="t:seed;t:seed" (doc §15.79 test knob, off by default): at
+    // main-loop time t the random numbers switch to another run seed while the
+    // field and the bodies stay as they are. Tells a bias of the random numbers
+    // (the force changes) from a memory of the field (it stays).
+    let reseed: Vec<(u32, u64)> = env("CFM_D_RESEED", "").split(';').filter(|q| !q.is_empty()).map(|q| { let (t, s) = q.split_once(':').unwrap(); ((t.parse::<f64>().unwrap() / dt).round() as u32, s.parse().unwrap()) }).collect();
     for s in 1..=steps {
+        for &(_, sd) in reseed.iter().filter(|r| r.0 == s - 1) {
+            engine.config.seed = sd;
+            println!("reseed at t {:.2}: seed {sd}", (s - 1) as f64 * dt);
+        }
         let t = engine.step_flux(&ctx);
         steps_done = s;
         if let Some(m) = bmap.as_mut() {
@@ -3260,6 +3269,12 @@ fn report_deuteron() {
                     let lat = (d.normalize().dot(q[k] * DVec3::Z)).clamp(-1.0, 1.0).asin().to_degrees();
                     line += &format!(" | e{b} on {}{k}: r {:.2} lat {lat:+.0}", &classes[k][..1], d.length());
                 }
+            }
+            if freeze {
+                // Doc §15.79: turning drive about z through the centre, this interval.
+                let cen = x.iter().sum::<DVec3>() / n as f64;
+                let tz: Vec<String> = (0..n).map(|b| format!("{:+.0}", ((x[b] - cen).cross(win[b] / tw)).z)).collect();
+                line += &format!(" | orbital torque z {}", tz.join(" "));
             }
             line += &format!(" | contact steps {n_contacts}");
             line += " | captures/time";

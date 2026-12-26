@@ -6868,8 +6868,10 @@ have one sign at every seed. The field is replaced through the domain wall in an
 should not last. Checked and cleared: the per-cell free volume (uniform for these bodies), the draw keys (photon and step
 both enter), the incoming stream (reference numpy copy of the hash, 8 windows of 4e6 ids at four seeds: no significant drift or swirl).
 
-**Next (code written, not yet checked or run):** `CFM_D_RESEED="t:seed"` switches the random numbers mid-run and leaves the
+**Seed swap (cfm79.exe: knob off = identical to cfm77b, 25/25 gates, ISABELLE):** `CFM_D_RESEED="t:seed"` switches the random numbers mid-run and leaves the
 field in place. Force changes: the random numbers cause it. Force stays: the field holds it.
+Queued 2026-12-25 on ISABELLE (scripts/isabelle/queue80), frozen sandwich, 600 tu: seed 1 -> 2 at 200 tu, seed 2 -> 1 at 200 tu,
+seed 1 throughout as control; then seeds 3 to 6, 200 tu each, for the spread. Frozen runs now log `orbital torque z` per body.
 
 ## 12. Out of scope for this step
 
