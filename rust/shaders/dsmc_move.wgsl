@@ -461,6 +461,21 @@ fn maze_contact(p: ptr<function, GpuPhoton>, b: u32, xh: vec3<f32>, ch: vec3<f32
             mirror_ax = axw;
         }
     }
+    // Doc §15.81 test knob: bits 29..30 = saucer. An escaped photon keeps its
+    // azimuth and hemisphere, but its latitude (0..30 deg from the maze) is
+    // squeezed to a band of +/- 5 deg about 30 (1), 0 (2, flat disc control) or
+    // 15 deg (3). geomag.pdf: "the heaviest photon charge will be emitted at
+    // 30 N. Not at the equator". Imposed, not emergent. The spin turns with it.
+    let saucer = (params.maze_mode >> 29u) & 3u;
+    let out_maze = out_w;
+    if (escaped && saucer != 0u) {
+        let axw = bodies[b].axis.xyz;
+        let zo = clamp(dot(out_w, axw), -1.0, 1.0);
+        let mid = select(select(radians(15.0), 0.0, saucer == 2u), radians(30.0), saucer == 1u);
+        let lat = mid + (min(abs(asin(zo)), radians(30.0)) / radians(30.0) - 0.5) * radians(10.0);
+        let hs = select(-1.0, 1.0, zo >= 0.0);
+        out_w = normalize(out_w - zo * axw) * cos(lat) + axw * (hs * sin(lat));
+    }
     // Doc §15.32: bit 12 = through release. A trapped photon leaves by the
     // pole it was heading toward on entry (the neutron as a pipe: in one
     // side, out the other, in its own direction of travel).
@@ -534,6 +549,9 @@ fn maze_contact(p: ptr<function, GpuPhoton>, b: u32, xh: vec3<f32>, ch: vec3<f32
     }
     var w_out = maze_world(oq, th, s);
     w_out = w_out - 2.0 * dot(w_out, mirror_ax) * mirror_ax;
+    if (escaped && saucer != 0u) {
+        w_out = arc_rot(out_maze, out_w, w_out);
+    }
     let sp = length(v_out);
     let dn = v_out / max(sp, 1e-12);
     (*p).b = vec4<f32>(dn, axial_helicity(p, w_out, dn));

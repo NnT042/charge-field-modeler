@@ -6909,6 +6909,37 @@ Queued 2026-12-26 (scripts/isabelle/queue81, reference/tc81/q81e.sh):
 - frozen, seed 2 throughout, 1200 tu: does it reach the common value without a swap;
 - free, held 900 tu before release, seeds 49344, 1, 2: do the seeds agree once the start has faded.
 
+### 15.81 Saucers: the user's picture of the hold, and the proton's exit angle (2026-12-26)
+
+**User idea (2026-12-26).** A proton's output is not one flat disc but two saucers bottom to bottom, peaking at +/- 30 deg. Two
+stacked protons then give four saucers, and the south saucer of the top one meets the north saucer of the bottom one. The space inside is
+thin, the meeting zone is denser, so a neutron moving outward would run into extra collisions and be held in.
+
+**Checked against existing runs** (scripts reference/tc80/saucer_map.py, radial_from_motion.py):
+
+- **Thin inside: yes.** Photon density at the mid plane (map q76_f, 1 = free field): 0.20 at r < 0.5, 0.26 at 0.5-1, 0.43 at 1-1.5, 0.70 at 1.5-2,
+  0.94 at 2-2.5. This includes the space the neutrons themselves take up.
+- **That is what holds them.** By source (q80_3), inward on neutron 1: field photons **+1063**, its own +125, the other neutron -243, the protons'
+  own output **-381**; total +564. The protons' output pushes out; the thicker field outside pushes in harder.
+- **No dense wall where the discs meet.** Density 0.94-0.98 at r 2-3.5.
+- **The push falls with distance** in the free runs, from the motion itself (seeds 49344 and 1): about 360-420 at r 1.14-1.24,
+  260-345 at 1.5-1.7, 180-290 at 2.0-2.5, 50-110 at 3-3.8. Always inward, no rise. The protons were opening at the same time (p-p 4.3 -> 6.5), so
+  this is not a clean test of the idea.
+- **The saucers are missing from the model.** Release latitude of proton 0 (new output line): a single hump, highest at the equator, nothing beyond
+  20 deg; the field near each proton peaks at the equator too.
+
+**Mathis has the angle.** geomag.pdf: the heaviest photon charge is emitted at 30 N, "Not at the equator", the heaviest anticharge at 30 S.
+Also magmom.pdf (+30 / -30, averaging at the equator).
+
+**Knob (off by default):** `CFM_D_SAUCER = 30 | 15 | 0`: an escaped photon keeps its azimuth and hemisphere, its latitude is squeezed to a narrow
+band about that angle, and its spin turns with it. 0 is a flat-disc control. Measured release: 30 -> 25 to ~32 deg on both sides, 0 -> within 5 deg.
+It is **imposed**: PHYSICS_REFERENCE wants the 30 deg to come out of the spin geometry, so if it helps, the maze exit is what needs fixing.
+Knob off gives the same log as cfm79.
+
+**Queued 2026-12-26** (cfm81.exe): gates; frozen sandwich with 30 deg at neutron r 1 (map), 1.5, 2, 3 and flat at r 1 (map) on ISABELLE; the same
+distances with the output as it is now on ESTELLE (tc81/q81f.sh). A wall shows as a push that rises with distance. Then a long self-force
+calibration at 30 deg, needed before any free run with it.
+
 ## 12. Out of scope for this step
 
 Moving or rotating bodies (atom-mode coupling), the Godot live view, >44M photons,

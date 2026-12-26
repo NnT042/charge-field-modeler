@@ -2506,6 +2506,9 @@ fn report_deuteron() {
         // in the hemisphere they were travelling toward; maze = the §15.9
         // latitude-symmetric exit.
         config.rough.maze_keep_heading = env("CFM_D_MAZELAT", "heading") != "maze";
+        // CFM_D_SAUCER=30|15|0 (doc §15.81 test knob, off by default): escapes
+        // leave in a band of +/- 5 deg about that latitude, both hemispheres.
+        config.rough.maze_saucer = match env("CFM_D_SAUCER", "off").as_str() { "off" => 0, "30" => 1, "0" => 2, "15" => 3, o => panic!("CFM_D_SAUCER {o}") };
         // CFM_D_POLAR=normal (doc §15.30): trapped releases leave along the
         // surface normal over the polar opening.
         // CFM_D_COPIES (doc §15.45): trace copies per body (1 = real ball only).
@@ -2959,6 +2962,8 @@ fn report_deuteron() {
     // field and the bodies stay as they are. Tells a bias of the random numbers
     // (the force changes) from a memory of the field (it stays).
     let reseed: Vec<(u32, u64)> = env("CFM_D_RESEED", "").split(';').filter(|q| !q.is_empty()).map(|q| { let (t, s) = q.split_once(':').unwrap(); ((t.parse::<f64>().unwrap() / dt).round() as u32, s.parse().unwrap()) }).collect();
+    // Doc §15.81: release latitude of body 0's maze exits (1 degree bins).
+    let mut rel_lat = vec![0i64; 180];
     for s in 1..=steps {
         for &(_, sd) in reseed.iter().filter(|r| r.0 == s - 1) {
             engine.config.seed = sd;
@@ -2966,6 +2971,9 @@ fn report_deuteron() {
         }
         let t = engine.step_flux(&ctx);
         steps_done = s;
+        for (x, y) in rel_lat.iter_mut().zip(&t.maze_lat) {
+            *x += y;
+        }
         if let Some(m) = bmap.as_mut() {
             if s % map_every == 0 {
                 m.add(&engine.read_photons(&ctx));
@@ -3308,6 +3316,11 @@ fn report_deuteron() {
     // toward each touching neighbour; mean tilting torque.
     let time = steps_done.max(1) as f64 * dt;
     let cen = x.iter().sum::<DVec3>() / n as f64;
+    {
+        let tot = rel_lat.iter().sum::<i64>().max(1) as f64;
+        let bands: Vec<String> = (0..36).filter(|k| rel_lat[k * 5..k * 5 + 5].iter().sum::<i64>() > 0).map(|k| format!("{:+}:{:.3}", k as i32 * 5 - 90, rel_lat[k * 5..k * 5 + 5].iter().sum::<i64>() as f64 / tot)).collect();
+        println!("body 0 release latitude, 5 degree bands from: {}", bands.join(" "));
+    }
     if freeze {
         // Doc §15.36: does the field turn the whole cluster about the
         // nuclear axis (z)? Orbital part sum (x - cen) x F, plus the bodies'
