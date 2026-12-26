@@ -6892,6 +6892,10 @@ seed 1 throughout as control; then seeds 3 to 6, 200 tu each, for the spread. Fr
 - **Symmetry says the protons drive it.** Turning the whole arrangement by half a turn about y puts the neutron pair back on itself, so
   a pair alone can feel no net torque about z. Only the two protons' shared direction breaks that.
 
+**All eleven seeds (first 200 tu, frozen, mean of four intervals):** 1 -343, 2 +235, 3 -414, 4 -373, 5 -345, 6 -256, 7 -115, 8 -269, 9 -6, 10 -339,
+49344 -217. **Mean -222 +/- 56**, so not zero (about 4 standard errors). The seed-to-seed spread hardly shrinks in 200 tu (207 -> 186), so the
+fading of the start is slow, and that everything ends near -320 rests on the three 600 tu runs so far. q81_1 (seed 2, 1200 tu) and the turned-over protons test it.
+
 ### 15.80 The free sandwich spins itself apart (2026-12-26)
 
 Turn rate of the pair in the tc79 runs without gear (deg per 100 tu): it grows evenly, about -6, -12, -18 ... at 50, 100, 150 tu, to
