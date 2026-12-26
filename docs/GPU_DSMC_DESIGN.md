@@ -6873,6 +6873,42 @@ field in place. Force changes: the random numbers cause it. Force stays: the fie
 Queued 2026-12-25 on ISABELLE (scripts/isabelle/queue80), frozen sandwich, 600 tu: seed 1 -> 2 at 200 tu, seed 2 -> 1 at 200 tu,
 seed 1 throughout as control; then seeds 3 to 6, 200 tu each, for the spread. Frozen runs now log `orbital torque z` per body.
 
+**Seed-swap result (2026-12-26, reference/tc80).** Torque on the pair about z (sum of both neutrons), per 50 tu, frozen:
+
+| run | t 50 .. 200 | t 250 .. 600 |
+|---|---|---|
+| seed 1 throughout | -337 -329 -352 -354 | -351 -273 -324 -274 -333 -331 -338 -371 |
+| seed 1, then 2 | same | -327 -315 -330 -340 -328 -354 -310 -323 |
+| seed 2, then 1 | +238 +194 +272 +236 | +227 +170 +149 +33 +118 +38 -6 -4 |
+| seed 49344, then 2 | -184 -236 -228 -219 | -224 -251 -295 -286 -314 -322 -288 -271 |
+| seed 3 | -461 -435 -385 -373 | |
+| seed 4 | -390 -387 -355 -361 | |
+
+- **The random numbers do not set the force.** Seed 2's numbers leave seed 1's field at -330 and push nothing positive.
+- **The runs drift toward one value, about -320, whatever they start from** (49344 from -184, seed 3 from -461; seed 2 is
+  still on its way at 600 tu). Reading: a real torque plus a leftover from the start that takes hundreds of tu to go.
+  The suspected artefact of the section above is the leftover, not the torque. What stores it for so long is not known, and
+  seed 2 has no run without a swap yet, so its fall could also come from the swap.
+- **Symmetry says the protons drive it.** Turning the whole arrangement by half a turn about y puts the neutron pair back on itself, so
+  a pair alone can feel no net torque about z. Only the two protons' shared direction breaks that.
+
+### 15.80 The free sandwich spins itself apart (2026-12-26)
+
+Turn rate of the pair in the tc79 runs without gear (deg per 100 tu): it grows evenly, about -6, -12, -18 ... at 50, 100, 150 tu, to
+48-54 at seeds 49344 and 1, with no sign of levelling off, and the neutrons part there (n-n 2.02 -> 2.17). The inward push on each neutron
+is 520-620, which can hold m = 7e6 at r = 1 up to sqrt(F / (m r)) = **49-54 deg per 100 tu**. A torque of 320 on I = 1.4e7 gets there in
+about 380-410 tu. So the break-up at 480-511 tu is the drive winning a race with nothing slowing the spin.
+
+Mathis, oxygen.pdf: the two protons of an alpha have to spin the same way (opposite spins would pull charge in and blast the neutrons
+out), the neutrons are posts that keep the protons from turning, and the alpha as a whole spins. So the drive cannot be removed by
+opposing the protons, and a spinning alpha is expected; what is missing is a limit on the spin, or a stronger hold.
+
+Queued 2026-12-26 (scripts/isabelle/queue81, reference/tc81/q81e.sh):
+- frozen, both protons turned over, seeds 1, 2, 3: by the same symmetry a real torque must reverse, to about +320;
+- frozen, field mix 1/2 (seeds 1, 3) and 1/3 (seed 1): does the drive come from the 2:1 handedness of the field;
+- frozen, seed 2 throughout, 1200 tu: does it reach the common value without a swap;
+- free, held 900 tu before release, seeds 49344, 1, 2: do the seeds agree once the start has faded.
+
 ## 12. Out of scope for this step
 
 Moving or rotating bodies (atom-mode coupling), the Godot live view, >44M photons,
