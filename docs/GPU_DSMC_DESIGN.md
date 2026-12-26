@@ -7116,6 +7116,24 @@ The density is flat now, so something else pushes. Suspect: the edge of the ball
 side nearer the edge (4 away, against 8) more of it escapes. Test running on ESTELLE: the same bodies in a ball of radius 8 with the same number of photons
 (n_a 3400, tc84/q84l.sh). If that is the cause, the opening at late times is partly the edge as well, since the push grows as a proton nears it.
 
+### 15.86 The leftover push is mostly the edge of the ball (2026-12-26)
+
+Lone bodies at z 2 in a ball of radius 8 with n_a 3400 (q84_l1, 300 tu in three blocks). Forces scale with n_a, so they are multiplied by 8000/3400 to compare:
+
+| ball | proton, outward | neutron, outward |
+|---|---|---|
+| radius 6, fresh feed | +50 | -38 |
+| radius 6, aged feed | +27 (34, 21, 25) | -23 (-33, -22, -15) |
+| radius 8, aged feed | **+13** (24, -1, 16) | **+6** (10, -8, 18) |
+| at the centre, radius 6, fresh | +5 | +5 |
+
+The radius 8 values are within their error (about +/- 7) of the centre values. The neutron's push has gone and the proton's has at least halved; a few units on the proton
+can't be ruled out. A body whose own output escapes more easily on one side is pushed that way. In a radius 6 ball this grows as the protons part, so the late, speeding-up
+part of the openings in §15.84-85 is not to be trusted.
+
+**New runs: radius 8, n_a 3400 (same cost), aged feed, lambda 1.5.** Free runs need mass, inertia and spin x 0.425 (2.975e6, 1.19e6, 3.719e5) to move the same per tu.
+Running on ESTELLE (tc84/q84m.sh): free at 0.45, 0.40, 0.5. ISABELLE stays at radius 6.
+
 ## 12. Out of scope for this step
 
 Moving or rotating bodies (atom-mode coupling), the Godot live view, >44M photons,
