@@ -973,7 +973,10 @@ impl DsmcEngine {
             mix_c2: c.rough.photon_mix.pack().0[2],
             mix_flags: c.rough.photon_mix.pack().1 | if self.prefill_pending { 64 } else { 0 }
                 // Doc §15.82: bit 7 = pinned pairs keep their spin angular momentum.
-                | if c.rough.pin_keep_spin { 128 } else { 0 },
+                | if c.rough.pin_keep_spin { 128 } else { 0 }
+                // Bit 8 = they keep their momentum too; bit 9 = test knob.
+                | if c.rough.pin_keep_momentum { 256 } else { 0 }
+                | if c.rough.stack_random_sense { 512 } else { 0 },
             mix_mass_scale: c.rough.photon_mix.mass_scale() as f32,
             wind_x: self.wind.x as f32,
             wind_y: self.wind.y as f32,

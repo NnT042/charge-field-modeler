@@ -21,7 +21,7 @@ use super::config::{Boundary, DsmcConfig, EmissionMode, ExchangeRule, MeshMode, 
 use super::engine::{DsmcEngine, Totals};
 use super::gpu_types::{GpuPhoton, FLAG_ALIVE, FLAG_SPECIES_PLUS};
 use crate::gpu::context::GpuContext;
-use crate::rough_sphere::{collide_full, contact_normal, level_radius, pin_pair_keep_spin, pin_pair_to, Ball, ContactLaw, StackRule, Stacked};
+use crate::rough_sphere::{collide_full, contact_normal, level_radius, pin_pair_keep_spin, pin_pair_to, pin_velocities, Ball, ContactLaw, StackRule, Stacked};
 
 fn hash_u32(x: u32) -> u32 {
     let mut v = x;
@@ -273,10 +273,14 @@ fn run_pair_match(rough: RoughParams, seed: u64) -> MatchResult {
             let e_rot_in = a.e_rot(l.kappa) + b.e_rot(l.kappa);
             let out = collide_full(&mut a, &mut b, n, l);
             if rough.speed_mode != SpeedMode::Free && slip_n > 0.0 {
+                let va_out = a.v;
                 if rough.pin_keep_spin {
                     pin_pair_keep_spin(&mut a, &mut b, l.kappa, e_rot_in, ba0.w - bb0.w, n.cross(out.j), ba0.v.length(), bb0.v.length());
                 } else {
                     pin_pair_to(&mut a, &mut b, l.kappa, e_rot_in, n.cross(out.j), ba0.v.length(), bb0.v.length());
+                }
+                if rough.pin_keep_momentum {
+                    pin_velocities(&mut a, &mut b, ba0.v, bb0.v, va_out);
                 }
             }
             let (mut sa, mut sb) = (sa0, sb0);
@@ -456,7 +460,7 @@ fn rs1_gpu_box_conservation() {
     }
 
     // PinnedC: every speed stays c, energy is conserved exactly (the pair's
-    // spin energy is restored), and momentum is NOT (the price of pinning).
+    // spin energy is restored), and so is momentum (doc §15.82).
     let pinned = RoughParams::default();
     let (s0, s1, t) = run_box(pinned, 200_000, 3, 150, 0x0B0C_5002);
     let e0 = s0.e_lin + s0.e_rot;
@@ -469,6 +473,11 @@ fn rs1_gpu_box_conservation() {
     assert!(s1.max_speed_err < 1e-5);
     assert_eq!(t.pin_deficit_count, 0);
     assert!(de.abs() < 1e-4, "PinnedC energy drift {de}");
+    assert!(dp < 1e-4, "PinnedC momentum drift {dp}");
+    let (s0, s1, _) = run_box(RoughParams { pin_keep_momentum: false, ..pinned }, 200_000, 3, 150, 0x0B0C_5002);
+    let dp = (s1.p - s0.p).length() / s0.p_scale;
+    println!("RS1 gpu [NEG CONTROL PinnedC, speeds only]: |dP|/sum m|v|={dp:.2e}");
+    assert!(dp > 1e-3, "speeds-only pinning should drift");
 }
 
 #[test]

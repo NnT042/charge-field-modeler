@@ -165,6 +165,15 @@ pub struct RoughParams {
     /// rule before 2026-12-26: both spins scaled by one factor, which
     /// amplifies any net spin and makes an empty field line its spins up.
     pub pin_keep_spin: bool,
+    /// Doc §15.82 (default on): with pinned speeds, the pair also keeps its
+    /// linear momentum. Both speeds and the momentum fixed leaves one
+    /// freedom, the turn of the pair about its total momentum; the contact
+    /// mechanics pick that turn. false = each velocity is only rescaled to
+    /// its speed (momentum not kept; travel directions line up by themselves).
+    pub pin_keep_momentum: bool,
+    /// Doc §15.82 test knob (off by default): a new stacked level takes the
+    /// line of the collision's kick but a random sense along it.
+    pub stack_random_sense: bool,
     /// Upper bound on |v1 - v2| for NTC candidate selection. It is 2 when
     /// speeds are pinned at c; Free mode needs headroom, and any pair above
     /// the bound is tallied loudly (TALLY_ACCEPT_OVERFLOW).
@@ -465,7 +474,7 @@ impl PhotonMix {
 
 impl Default for RoughParams {
     fn default() -> Self {
-        RoughParams { beta: 1.0, beta_twist: -1.0, twist_loss_to_normal: false, kappa: 0.4, speed_mode: SpeedMode::PinnedC, pin_keep_spin: true, g_max: 2.0, spin_edge0: 1.0, glancing_bias: false, stacking: false, stack_max_level: 3, unstack_edge: 0.01, grain_edge: 0.0, grain_mode: GrainMode::EdgeC, maze: MazeMode::Off, maze_random_phase: true, maze_rigid_spin: false, maze_keep_heading: true, maze_saucer: 0, maze_speed: MazeSpeed::Relative, intake: Intake::Ball, intake_neutron: None, hold_time: 0.0, hold_time_neutron: 1.0, hold_cap: 0, through_hole: 0.0, polar_release_normal: false, polar_release_through: false, ball_copies: 1, polar_beam: 1.0 / 3.0, local_pairing: false, pipe_classes: 0, pipe_cos: 0.939_692_620_785_908_4, pipe_mouth: 1.0 / 3.0 - 1.0 / 8.0, pipe_lane: false, pipe_swirl: 0.0, pipe_spin: false, pipe_spin_eta: 0.0, pipe_quantum: false, pipe_edge: 0, pipe_helix_r: 0.0, pipe_focus: None, pipe_focus_edge: None, relay: 0, relay_reach: 1.6, relay_receiver: false, relay_frac: 1.0, body_law: None, photon_mix: PhotonMix { weights: [1.0, 0.0, 0.0, 0.0], inner: InnerAxes::Match, mass_doubling: false, size_xsec: false, size_ceiling: 0, norm: MixNorm::Off } }
+        RoughParams { beta: 1.0, beta_twist: -1.0, twist_loss_to_normal: false, kappa: 0.4, speed_mode: SpeedMode::PinnedC, pin_keep_spin: true, pin_keep_momentum: true, stack_random_sense: false, g_max: 2.0, spin_edge0: 1.0, glancing_bias: false, stacking: false, stack_max_level: 3, unstack_edge: 0.01, grain_edge: 0.0, grain_mode: GrainMode::EdgeC, maze: MazeMode::Off, maze_random_phase: true, maze_rigid_spin: false, maze_keep_heading: true, maze_saucer: 0, maze_speed: MazeSpeed::Relative, intake: Intake::Ball, intake_neutron: None, hold_time: 0.0, hold_time_neutron: 1.0, hold_cap: 0, through_hole: 0.0, polar_release_normal: false, polar_release_through: false, ball_copies: 1, polar_beam: 1.0 / 3.0, local_pairing: false, pipe_classes: 0, pipe_cos: 0.939_692_620_785_908_4, pipe_mouth: 1.0 / 3.0 - 1.0 / 8.0, pipe_lane: false, pipe_swirl: 0.0, pipe_spin: false, pipe_spin_eta: 0.0, pipe_quantum: false, pipe_edge: 0, pipe_helix_r: 0.0, pipe_focus: None, pipe_focus_edge: None, relay: 0, relay_reach: 1.6, relay_receiver: false, relay_frac: 1.0, body_law: None, photon_mix: PhotonMix { weights: [1.0, 0.0, 0.0, 0.0], inner: InnerAxes::Match, mass_doubling: false, size_xsec: false, size_ceiling: 0, norm: MixNorm::Off } }
     }
 }
 

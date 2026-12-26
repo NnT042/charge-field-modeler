@@ -173,6 +173,8 @@ fn rough_collide(pa: ptr<function, GpuPhoton>, pb: ptr<function, GpuPhoton>, key
     }
     let spa_in = select((*pa).d.w, length(va), windy);
     let spb_in = select((*pb).d.w, length(vb), windy);
+    let va_pre = va;
+    let vb_pre = vb;
     var wa = (*pa).d.xyz;
     var wb = (*pb).d.xyz;
     let wa_pre = wa;
@@ -242,12 +244,35 @@ fn rough_collide(pa: ptr<function, GpuPhoton>, pb: ptr<function, GpuPhoton>, key
     // BodyFree (§15.2): each photon back to its own incoming speed instead.
     // Mirrors rough_sphere::pin_pair_to.
     if (params.speed_mode != 0u) {
+        var sa_pin = spa_in;
+        var sb_pin = spb_in;
         if (params.speed_mode == 1u) {
-            va = normalize(va);
-            vb = normalize(vb);
+            sa_pin = 1.0;
+            sb_pin = 1.0;
+        }
+        if ((params.mix_flags & 256u) != 0u) {
+            // Doc §15.82: both speeds AND the pair's momentum kept. What is
+            // left free is a turn about the total momentum; the contact
+            // outcome picks it. Mirrors rough_sphere::pin_velocities.
+            let ptot = ma * va_pre + mb * vb_pre;
+            let pl = length(ptot);
+            if (pl > 1e-3 * (ma + mb)) {
+                let ph = ptot / pl;
+                let par = dot(va_pre, ph);
+                let perp = length(va_pre - par * ph);
+                let out = va - dot(va, ph) * ph;
+                let ol = length(out);
+                if (ol > 1e-5 && perp > 1e-5) {
+                    va = par * ph + out * (perp / ol);
+                } else {
+                    va = va_pre;
+                }
+            }
+            va = normalize(va) * sa_pin;
+            vb = normalize(ptot - ma * va) * sb_pin;
         } else {
-            va = normalize(va) * spa_in;
-            vb = normalize(vb) * spb_in;
+            va = normalize(va) * sa_pin;
+            vb = normalize(vb) * sb_pin;
         }
         let e_rot = 0.5 * ia * dot(wa, wa) + 0.5 * ib * dot(wb, wb);
         // Doc §15.82 (mix_flags bit 7): keep the pair's spin angular momentum
@@ -319,6 +344,11 @@ fn rough_collide(pa: ptr<function, GpuPhoton>, pb: ptr<function, GpuPhoton>, key
         atomicAdd(&tallies[TALLY_EDGE_OVER_C_IDX], 1);
     }
     if (params.stacking != 0u) {
+        if ((params.mix_flags & 512u) != 0u) {
+            // Doc §15.82 test knob: random sense of a new level.
+            if (rand01(params.seed_hi, params.seed_lo, key_base, draw0 + 5u) < 0.5) { kick_a = -kick_a; }
+            if (rand01(params.seed_hi, params.seed_lo, key_base, draw0 + 6u) < 0.5) { kick_b = -kick_b; }
+        }
         wa = restack(pa, wa, kick_a);
         wb = restack(pb, wb, kick_b);
     }

@@ -161,6 +161,25 @@ pub fn pin_pair(a: &mut Ball, b: &mut Ball, kappa: f64, e_rot_before: f64, fallb
     pin_pair_to(a, b, kappa, e_rot_before, fallback_axis, 1.0, 1.0)
 }
 
+/// Doc §15.82: pins both speeds and keeps the pair's momentum. Fixed speeds
+/// and a fixed total momentum leave one freedom, a turn of the pair about the
+/// total momentum; the contact outcome (`va_out`) picks the turn. `va0`,
+/// `vb0` are the velocities before the contact. A pair with next to no total
+/// momentum just takes the outcome's direction.
+pub fn pin_velocities(a: &mut Ball, b: &mut Ball, va0: DVec3, vb0: DVec3, va_out: DVec3) {
+    let p = a.m * va0 + b.m * vb0;
+    let mut v = va_out;
+    if p.length() > 1e-3 * (a.m + b.m) {
+        let ph = p.normalize();
+        let par = va0.dot(ph);
+        let perp = (va0 - par * ph).length();
+        let out = va_out - va_out.dot(ph) * ph;
+        v = if out.length() > 1e-5 && perp > 1e-5 { par * ph + out.normalize() * perp } else { va0 };
+    }
+    a.v = v.normalize() * va0.length();
+    b.v = (p - a.m * a.v).normalize() * vb0.length();
+}
+
 /// Doc §15.82: [`pin_pair_to`] that conserves the pair's spin angular
 /// momentum. The contact itself conserves angular momentum; scaling both
 /// spins afterwards does not, and it amplifies any net spin. Here the shared
@@ -763,16 +782,23 @@ mod tests {
             let mut a = Ball::level(i % 4, dir(&mut s), dir(&mut s) * rng(&mut s));
             let mut b = Ball::level((i / 4) % 4, dir(&mut s), dir(&mut s) * rng(&mut s));
             let n = contact_normal(a.v - b.v, rng(&mut s), std::f64::consts::TAU * rng(&mut s));
+            let (va0, vb0) = (a.v, b.v);
             let k = law.kappa;
             let l0 = a.inertia(k) * a.w + b.inertia(k) * b.w;
             let (e0, rel) = (a.e_rot(k) + b.e_rot(k), a.w - b.w);
             let out = collide_full(&mut a, &mut b, n, &law);
             let (mut ao, mut bo) = (a, b);
+            let va_out = a.v;
             pin_pair_keep_spin(&mut a, &mut b, k, e0, rel, n.cross(out.j), 1.0, 1.0);
             pin_pair_to(&mut ao, &mut bo, k, e0, n.cross(out.j), 1.0, 1.0);
             assert!((a.inertia(k) * a.w + b.inertia(k) * b.w - l0).length() < 1e-9 * (1.0 + l0.length()));
             assert!((a.e_rot(k) + b.e_rot(k) - e0).abs() < 1e-9 * (1.0 + e0));
+            pin_velocities(&mut a, &mut b, va0, vb0, va_out);
             assert!((a.v.length() - 1.0).abs() < 1e-12 && (b.v.length() - 1.0).abs() < 1e-12);
+            // Exact away from the no-momentum corner, within its cut-off there.
+            let p0 = a.m * va0 + b.m * vb0;
+            let tol = if p0.length() > 1e-3 * (a.m + b.m) { 1e-9 } else { 2e-3 };
+            assert!((a.m * a.v + b.m * b.v - p0).length() < tol * (a.m + b.m), "momentum not kept");
             worst_old = worst_old.max((ao.inertia(k) * ao.w + bo.inertia(k) * bo.w - l0).length() / l0.length());
         }
         assert!(worst_old > 0.01, "the one-factor rule should fail this check");

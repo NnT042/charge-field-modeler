@@ -1232,6 +1232,9 @@ fn two_body_config(centers: &[DVec3], classes: &[&str], n_a: f64, lambda: f64, c
             Ok("keep") | Err(_) => true,
             Ok(o) => panic!("CFM_P_PINSPIN {o}"),
         },
+        // CFM_P_PINMOM=keep|off, CFM_P_STACKSENSE=kick|random (doc §15.82).
+        pin_keep_momentum: std::env::var("CFM_P_PINMOM").map_or(true, |v| v != "off"),
+        stack_random_sense: std::env::var("CFM_P_STACKSENSE").is_ok_and(|v| v == "random"),
         ..twist_rough(true, SpeedMode::PinnedC)
     };
     let mut c = ball_config(Boundary::SphereEscape { r_d: 6.0 }, PROTON_STATES[0], rough, 1.0 / (lambda * n_a), n_a, cap, seed);
@@ -4082,9 +4085,10 @@ fn report_photon_mix() {
 /// and the line order of position (xy only), travel and spin: 1 = all along
 /// one line either way, 0 = no preferred line (S of the traceless mean of
 /// u u^T, spin by direction). A field with no preferred direction gives zero
-/// to about 1/sqrt(count) in every column.
+/// to about 1/sqrt(count) in every column; the spin has its own error (from
+/// the rms edge speed), because stacked photons at the top level can run over c.
 fn field_order(ph: &[GpuPhoton], shells: &[(f64, f64)]) -> String {
-    let mut acc = vec![(0.0f64, DVec3::ZERO, DVec3::ZERO, DVec3::ZERO, [0.0f64; 2], [[0.0f64; 6]; 2]); shells.len()];
+    let mut acc = vec![(0.0f64, DVec3::ZERO, DVec3::ZERO, DVec3::ZERO, [0.0f64; 3], [[0.0f64; 6]; 2]); shells.len()];
     for p in ph {
         // Dead photons and photons held in a tank (flag bit 20) don't count.
         if p.c[0] & FLAG_ALIVE == 0 || p.c[0] & (1u32 << 20) != 0 {
@@ -4103,6 +4107,7 @@ fn field_order(ph: &[GpuPhoton], shells: &[(f64, f64)]) -> String {
         e.3 += u.cross(v);
         e.4[0] += v.dot(w);
         e.4[1] += u.x * u.y;
+        e.4[2] += w.length_squared();
         for (q, d) in e.5.iter_mut().zip([v, w.normalize_or_zero()]) {
             for (c, m) in q.iter_mut().zip([d.x * d.x, d.y * d.y, d.z * d.z, d.x * d.y, d.y * d.z, d.z * d.x]) {
                 *c += m;
@@ -4121,8 +4126,8 @@ fn field_order(ph: &[GpuPhoton], shells: &[(f64, f64)]) -> String {
             1e3 * (1.5 * d).sqrt()
         };
         s += &format!(
-            " | r {a:.1}-{b:.1} n {:.0} err {:.2} flow {} spin {} swirl {} hel {:+.2} xy {:+.2} line-travel {:.2} line-spin {:.2}",
-            e.0, 1e3 / (3.0 * e.0.max(1.0)).sqrt(), f(e.1), f(e.2), f(e.3), e.4[0] * k, e.4[1] * k, line(&e.5[0]), line(&e.5[1])
+            " | r {a:.1}-{b:.1} n {:.0} err {:.2} flow {} spin {} (err {:.2}, rms edge {:.2}) swirl {} hel {:+.2} xy {:+.2} line-travel {:.2} line-spin {:.2}",
+            e.0, 1e3 / (3.0 * e.0.max(1.0)).sqrt(), f(e.1), f(e.2), 1e3 * (e.4[2] / 3.0).sqrt() / e.0.max(1.0), (e.4[2] / e.0.max(1.0)).sqrt(), f(e.3), e.4[0] * k, e.4[1] * k, line(&e.5[0]), line(&e.5[1])
         );
     }
     s

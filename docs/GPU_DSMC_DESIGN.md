@@ -6948,7 +6948,7 @@ Knob off gives the same log as cfm79.
 distances with the output as it is now on ESTELLE (tc81/q81f.sh). A wall shows as a push that rises with distance. Then a long self-force
 calibration at 30 deg, needed before any free run with it.
 
-### 15.82 BUG: the photon field lined its own spins up (2026-12-26)
+### 15.82 BUG: the photon field lined its own spins and travel up (2026-12-26)
 
 **How it showed.** The queue81 answers did not fit §15.79-80. Turning torque on the neutron pair about z, per 50 tu:
 
@@ -6981,7 +6981,7 @@ scaling BOTH spins by one factor. That also scales the spin they share, so it ma
 pumping is a recipe for alignment. §13.2 asks for angular momentum to be conserved, and the contact itself does conserve it; only the energy
 return broke it. RS1 checked energy and |v| for PinnedC, not spin angular momentum, so no gate saw it.
 
-**Fix (default on).** The energy goes back into the pair's relative spin only; the shared spin stays as the contact left it
+**Fix, first part (default on).** The energy goes back into the pair's relative spin only; the shared spin stays as the contact left it
 (`rough_sphere::pin_pair_keep_spin`, same in dsmc_collide.wgsl, `RoughParams::pin_keep_spin`). `CFM_P_PINSPIN=scale` brings the old rule back.
 New test `pin_keeps_spin_angular_momentum` (exact to 1e-9, and the old rule must fail it); GPU matches CPU; 25/25 dsmc gates pass.
 
@@ -6990,14 +6990,40 @@ ran and on how fast photons leave its ball, so nothing is thrown out unseen, but
 seesaw (§15.78-80), all free lifetimes, the self-forces (+82, +13), and the lone proton's sideways push of random direction (§15.63), which is
 just what a randomly aligned field would give. The claims "the drive is from the protons" and "all seeds settle near -320" (§15.79-80) are **withdrawn**.
 
-**Still open: travel lines up too, later.** With the fix, the size-mixed field in the sealed box stays even until about 105 tu, then travel
-directions gather along one line (<vx vy> 0.29, collisions per tu down from 1.7M to 0.47M by 150 tu, both seeds). The plain field does not (line order
-under 0.005 to 120 tu). Suspect: pinning speeds of photons of unequal mass does not conserve momentum. In the sealed box no photon is ever
-replaced; whether it matters in the open ball is being run (reference/tc82/open_field.sh, queue82).
+**Second part: travel lined up too, and brought the spins back.** With only the spin fix the open ball (R_D 6, no bodies) looked clean to about 80 tu
+(seeds 1 and 2) and then went bad: at seed 1 the inner net spin was 0.007 at 100 tu, 0.027 at 150, 0.11 at 210-230, and from 170 tu the travel directions
+gathered along one line (line order 0.23 at 210 tu; 0 = even, 1 = one line). In the sealed box the same happened from about 105 tu. Cause: PinnedC put each
+photon back to its own speed without keeping the pair's momentum (§13.5 accepted a 0.9% drift).
 
-The rest of queue81 (saucers, distances) and q81e/q81f used the old rule and were stopped; they are to be redone on the fixed field.
+**Fix (default on, `RoughParams::pin_keep_momentum`, `rough_sphere::pin_velocities`).** With both speeds and the total momentum fixed, two photons have one
+freedom left: a turn about their total momentum. The contact mechanics pick that turn, so speed c, energy and momentum are all exact. RS1 box,
+PinnedC: momentum drift 4e-9 (was 5e-3; the old way is now the control that must fail). GPU matches CPU to 5e-6; 25/25 dsmc gates. `CFM_P_PINMOM=off` = the
+old way.
 
-Queued (scripts/isabelle/queue82, cfm84.exe): open field with both rules, frozen sandwich seeds 1 and 2, protons turned over seed 1, long self-forces.
+Half-scale copy of the open ball (reference/tc82/half.sh: R_D 3, lambda 0.15, 1/8 of the photons; its times doubled here), inner net spin and travel line order:
+
+| rule | spin | line order | to |
+|---|---|---|---|
+| spin fix only | up to 0.084 | up to 0.088 | 300 tu |
+| spin + momentum fix | 0.005 at most (error 0.0013), comes back | noise (0.001-0.004) | 300 tu |
+| both, lambda 0.9 | 0.004 at most (error 0.0014) | noise | 500 tu |
+
+A bias in the stacking axis was suspected for the slow spin growth; the momentum fix alone removed the growth, so the stacking rule is unchanged
+(`CFM_P_STACKSENSE=random` is there as a test knob, not used).
+
+**The mean free path has to be reset.** In an even field nearly every photon climbs to the top level (98% at the centre; about 40% in the aligned field), which is the
+biggest target, so CFM_C_LAMBDA=0.3 really gave a path of **0.065** between hits: below the cell (0.25) and about one step (0.06), so not resolved.
+In the aligned field it was 0.16. Nominal **0.9 gives 0.31**, the value meant all along. Steady path by nominal lambda: 0.3 -> 0.065, 0.9 -> 0.31, 1.2 -> 0.47, 1.5 -> 0.65.
+
+**The empty ball is not quite even.** Photons enter with the birth mix and grow on the way, so ones going in are smaller targets than ones coming back
+out, and density builds up inside: centre 1.27 at lambda 0.3, 1.14 at 0.9, 1.09 at 1.2 (1 = outside). It is steady and has no direction, but it slopes down
+outward, which pushes bodies off the centre outward a little. Feeding the ball with an already aged mix would remove it. Not done; the size of the push is not measured.
+
+New standard setup: lambda 0.9, at least 200 tu to settle (300 used).
+
+The rest of queue81 (saucers, distances), q81e/q81f and queue82 after its first run used unrepaired rules and were stopped; to be redone.
+
+Queued (cfm86.exe, scripts/isabelle/queue83 and reference/tc83/q83e.sh): frozen sandwich, protons as before and turned over, seeds 1, 2, 3, 200 tu; long self-forces.
 
 ## 12. Out of scope for this step
 
