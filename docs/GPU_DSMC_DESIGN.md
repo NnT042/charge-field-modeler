@@ -7025,6 +7025,28 @@ The rest of queue81 (saucers, distances), q81e/q81f and queue82 after its first 
 
 Queued (cfm86.exe, scripts/isabelle/queue83 and reference/tc83/q83e.sh): frozen sandwich, protons as before and turned over, seeds 1, 2, 3, 200 tu; long self-forces.
 
+### 15.83 The He4 sandwich on the repaired field (2026-12-26)
+
+Setup as §15.79 (pnnp, neutron opening 0.5, frozen) with cfm86, lambda 0.9, 300 tu to settle, 200 tu measured. Raw forces (the fixed self-force
+taken out again); +/- is the standard error over 50 tu blocks or seeds.
+
+| run | torque on the neutron pair | each neutron, inward | each proton, outward |
+|---|---|---|---|
+| seeds 1, 2, 3 | +23, +17, +34 (mean **+25 +/- 5**) | 578-601 | 69, 72, 69 |
+| protons turned over, seeds 1, 2, 3 | -12, -3, -12 (mean **-9 +/- 3**) | 568-585 | 67, 70, 70 |
+
+- **The spin-up was the bug.** The torque was about -320 and followed the start; now it is +25, the seeds agree, and it changes sign with the protons.
+  With I = 1.4e7 it turns the pair by about 5 deg per 100 tu after 500 tu, far below the 49-54 the inward push can hold. The size after turning over is not
+  the same (25 against 9), so a small part may not come from the protons.
+- **The neutrons are still held**, 570-600 inward each.
+- **The old neutron self-force (+82) looks like an artefact:** along their own axes the neutrons feel -7..+10, the protons 0..+10. A long lone run is queued (q83_5_self).
+- **The protons are pushed out, about 70 each.** By source (q83_1, body 0 / q83_e1, body 3): the field, shaded by the rest, **+142 / +137** inward; the two
+  neutrons' output **-190 / -203**; the other proton -22 / -23; own output coming back -6 / -8; recoil +16 / +18. So it is the neutrons' output, not mainly
+  the density slope of the empty ball (that part is being measured, q83_g2).
+
+Queued: free runs, seeds 1, 2, 3, self-forces 0, 1000 tu; saucer output 30 deg against flat (§15.81); neutron openings 0.40 and 0.45, to see how the push on the protons
+goes with the neutrons' strength (at 0.5 a neutron now takes in 0.40 of a proton's photons; 0.37 in the old field; Mathis, deut.pdf, about 0.34).
+
 ## 12. Out of scope for this step
 
 Moving or rotating bodies (atom-mode coupling), the Godot live view, >44M photons,
