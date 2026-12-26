@@ -7190,6 +7190,46 @@ rate that I found; the rate here follows from the measured push, about 38 deg pe
 Running: free, radius 8, opening 0.45, neutrons started on a circular path at r 1.5 (seeds 1, 2) and r 2 (tc88/q88n.sh, ESTELLE; compare q84_m1). ISABELLE (queue88): frozen push
 map at 0.45 with neutrons at r 1.5 and 2, protons at z 1.5 to 3. What would count as success: the push on the protons is inward beyond some distance and outward closer in.
 
+### 15.89 With the neutrons further out the protons are pushed back in; the circling dies by drag (2026-12-26)
+
+**Push map** (queue88, frozen, opening 0.45, seed 1, radius 6). Push on each proton, + = outward, over four 50 tu blocks (error 1-5). Raw: a lone proton gets +27 at z 2 and +32 at
+z 2.5 from the ball edge, so the real push is more inward than shown. Neutrons pushed inward by 286-753.
+
+| protons at z | neutrons at r 1 | r 1.5 | r 2 |
+|---|---|---|---|
+| 1.5 | (bodies overlap) | -177 | -137 |
+| 2 | +14, +9 | **-92** | **-84** |
+| 2.5 | +130 | -9 | -34 |
+| 3 | - | - | +7 |
+
+With the neutrons at r 1.5 or 2 the protons are pushed back in out to about z 2.5-3 (further, after subtracting the edge), and harder the closer they are; so there is no balance point near z 2 to
+fall off, and what stops them is contact with the neutrons. With the neutrons touching (r 1) the protons are loose. The hold depends on keeping the neutrons apart.
+
+**Free, neutrons started on a circle at r 1.5** (q88_n1, radius 8, opening 0.45, seed 1; compare q84_m1, same but at rest):
+
+| time | proton distance, circling | at rest |
+|---|---|---|
+| 351 | 4.02 | 4.30 |
+| 451 | 4.06 | 4.59 |
+| 551 | 4.07 | 5.10 |
+| 651 | 4.26 | 5.93 |
+| 952 | 5.39 | 10.42 |
+
+It holds for about 550 tu, against 250 at rest (distance above 4.1 from 581, against 220). But the circle shrinks: by t 260 the neutrons are back at r 1.07. The measured inward push at r 1.5 is 580, not
+the 460 the speed was set for, and the circling loses angular momentum steadily, 13.8 to 5.5 (e-3) over 800 tu: exponential, time constant about 865 tu (tc88/orbit.py). The opening
+starts once they have settled at r 1.
+
+**Do the protons drive the circling?** Hardly: the mean torque per neutron about the axis is +9 to +20 with neutrons at r 1-2 and protons at z 2 (errors 3-12, six runs, all positive). Keeping up the circle
+against the drag needs about m r v / 865 = 135. A tenth of it.
+
+**The drag is set by the body mass, and 7e6 has no source** (a choice for short runs; no derivation in this document). Drag time goes as m; circling period as sqrt(m); so heavier
+bodies turn more times before slowing, and need less drive (the torque needed goes as 1/sqrt(m); equal to the measured drive near m x 100). Mathis: the proton recycles 19 times its own mass per second (fine3.pdf, xpart.pdf), so its
+recycling drag time would be about 1/19 s. The same measure here (mass / captured mass per time, about 2500 for a neutron) gives 2800 tu, 3.8e-19 s with r 40.9 fm and c.
+So light bodies exaggerate the drag by a very large factor, for this and for every earlier free run.
+
+Running: bodies 16 x heavier (motion 4 x slower, drag time 16 x longer), 6000 tu = 1500 tu of the light runs. ISABELLE (queue89, radius 6): circling r 1.5 seeds 1 and 2, and the same
+at rest. ESTELLE (tc88/q88p.sh, radius 8, after q88n): r 2 and r 1.5. If the hold is real, circling should keep the protons near and the one at rest should open.
+
 ## 12. Out of scope for this step
 
 Moving or rotating bodies (atom-mode coupling), the Godot live view, >44M photons,
