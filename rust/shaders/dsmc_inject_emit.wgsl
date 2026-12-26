@@ -207,16 +207,29 @@ fn main(@builtin(workgroup_id) wid: vec3<u32>, @builtin(local_invocation_id) lid
             if (uk >= params.mix_c2) { kb = 3u; }
             kb = min(kb, params.stack_max_level);
         }
-        out.c = vec4<u32>(flags | (kb << FLAG_BIRTH_SHIFT), 0u, 0u, kb);
+        // Doc §15.84 (mix_flags bits 10-17 = outer edge x 100, 0 = off): aged
+        // feed. The photon keeps its birth
+        // level (its mass) but comes in fully stacked with a random outer
+        // axis, as photons are after many meetings, so the field does not
+        // keep growing (and thickening) on its way to the centre.
+        let feed_edge = f32((params.mix_flags >> 10u) & 255u) * 0.01;
+        let aged = feed_edge > 0.0 && params.stacking != 0u;
+        let kl = select(kb, params.stack_max_level, aged);
+        out.c = vec4<u32>(flags | (kb << FLAG_BIRTH_SHIFT), 0u, 0u, kl);
         // Doc §13: helical spin along travel at edge speed spin_edge0
         // (photon2.html), sense = chirality (clockwise from behind = +dir,
         // quark.html right-hand rule). R = 2^kb (1 at k = 0). Speed c.
-        out.d = vec4<f32>(dir * (chi * params.spin_edge0 / exp2(f32(kb))), 1.0);
+        var outer_ax = dir * chi;
+        if (aged) {
+            outer_ax = rand_unit_vec(params.seed_hi, params.seed_lo, id, 47u);
+        }
+        let outer_edge = select(params.spin_edge0, feed_edge, aged);
+        out.d = vec4<f32>(outer_ax * (outer_edge / exp2(f32(kl))), 1.0);
         out.e = vec4<f32>(0.0);
         out.f = vec4<f32>(0.0);
         out.g = vec4<f32>(0.0);
         let inner_mode = (params.mix_flags >> 1u) & 3u;
-        for (var j = 0u; j < kb; j = j + 1u) {
+        for (var j = 0u; j < kl; j = j + 1u) {
             var ax = chi * dir;
             if (inner_mode == 1u) {
                 ax = dir;
@@ -228,7 +241,7 @@ fn main(@builtin(workgroup_id) wid: vec3<u32>, @builtin(local_invocation_id) lid
             let wj = vec4<f32>(ax / exp2(f32(j)), 0.0);
             if (j == 0u) { out.e = wj; } else if (j == 1u) { out.f = wj; } else { out.g = wj; }
         }
-        if (kb > 0u) {
+        if (kl > 0u) {
             // b.w = helicity of the axial (level 0) spin, as axial_helicity().
             out.b.w = dot(out.e.xyz, dir) / max(params.spin_edge0, 1e-6);
         }

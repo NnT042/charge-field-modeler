@@ -1,0 +1,15 @@
+
+running 1 test
+=== photon mix profile: box escape, PhotonMix { weights: [1.0, 1.0, 1.0, 1.0], inner: Random, mass_doubling: true, size_xsec: true, size_ceiling: 3, norm: MassPath }, n_a 8000, lambda 0.75, h 0.125, extent 3, dt 0.03, to t 50 every 25 ===
+prefill: 904778 photons
+columns per shell r0-r1: density/n_a, mean v.r_hat, share at level 3
+t   25.0 live    907401 coll/t     2877925 | 0.0-1.5:   1.01 -0.000 1.000 | 1.5-3.0:   1.00 +0.004 1.000
+order x1000 t   25.0 | r 0.0-1.5 n 113858 err 1.71 flow +1.42 -0.86 -2.61 spin +0.25 +0.69 +0.82 (err 1.46, rms edge 0.85) swirl -1.30 +0.61 -0.12 hel -1.91 xy -0.66 line-travel 2.36 line-spin 2.68 | r 1.5-3.0 n 793543 err 0.65 flow -1.08 -1.32 -0.43 spin +0.10 -0.17 +0.09 (err 0.50, rms edge 0.77) swirl -0.81 -0.17 -0.45 hel +0.99 xy -0.23 line-travel 1.28 line-spin 0.95 | r 3.0-4.5 n 0 err 577.35 flow +0.00 +0.00 +0.00 spin +0.00 +0.00 +0.00 (err 0.00, rms edge 0.00) swirl +0.00 +0.00 +0.00 hel +0.00 xy +0.00 line-travel 0.00 line-spin 0.00 | r 4.5-6.0 n 0 err 577.35 flow +0.00 +0.00 +0.00 spin +0.00 +0.00 +0.00 (err 0.00, rms edge 0.00) swirl +0.00 +0.00 +0.00 hel +0.00 xy +0.00 line-travel 0.00 line-spin 0.00
+test gpu::dsmc::shell_gates::report_photon_mix_profile has been running for over 60 seconds
+t   50.0 live    908492 coll/t     2883270 | 0.0-1.5:   1.01 -0.001 1.000 | 1.5-3.0:   1.00 +0.004 1.000
+order x1000 t   50.0 | r 0.0-1.5 n 114121 err 1.71 flow -0.58 +2.76 +1.65 spin -1.44 -0.82 -1.85 (err 1.47, rms edge 0.86) swirl +0.95 -2.49 +0.81 hel +1.37 xy -0.95 line-travel 2.56 line-spin 2.17 | r 1.5-3.0 n 794371 err 0.65 flow -0.30 -0.08 +0.42 spin -0.12 +0.67 +0.06 (err 0.50, rms edge 0.77) swirl +0.14 -0.23 +0.10 hel +0.78 xy -0.56 line-travel 0.42 line-spin 0.63 | r 3.0-4.5 n 0 err 577.35 flow +0.00 +0.00 +0.00 spin +0.00 +0.00 +0.00 (err 0.00, rms edge 0.00) swirl +0.00 +0.00 +0.00 hel +0.00 xy +0.00 line-travel 0.00 line-spin 0.00 | r 4.5-6.0 n 0 err 577.35 flow +0.00 +0.00 +0.00 spin +0.00 +0.00 +0.00 (err 0.00, rms edge 0.00) swirl +0.00 +0.00 +0.00 hel +0.00 xy +0.00 line-travel 0.00 line-spin 0.00
+wall 73 s
+test gpu::dsmc::shell_gates::report_photon_mix_profile ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 312 filtered out; finished in 78.37s
+

@@ -1235,6 +1235,13 @@ fn two_body_config(centers: &[DVec3], classes: &[&str], n_a: f64, lambda: f64, c
         // CFM_P_PINMOM=keep|off, CFM_P_STACKSENSE=kick|random (doc §15.82).
         pin_keep_momentum: std::env::var("CFM_P_PINMOM").map_or(true, |v| v != "off"),
         stack_random_sense: std::env::var("CFM_P_STACKSENSE").is_ok_and(|v| v == "random"),
+        // CFM_P_FEED=fresh|aged|<outer edge> (doc §15.84); aged = 0.6, which
+        // settles at the spin the fresh field has (rms edge about 0.9).
+        feed_aged: match std::env::var("CFM_P_FEED").as_deref() {
+            Err(_) | Ok("fresh") => 0.0,
+            Ok("aged") => 0.6,
+            Ok(v) => v.parse().expect("CFM_P_FEED"),
+        },
         ..twist_rough(true, SpeedMode::PinnedC)
     };
     let mut c = ball_config(Boundary::SphereEscape { r_d: 6.0 }, PROTON_STATES[0], rough, 1.0 / (lambda * n_a), n_a, cap, seed);

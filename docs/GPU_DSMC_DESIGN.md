@@ -7041,11 +7041,54 @@ taken out again); +/- is the standard error over 50 tu blocks or seeds.
 - **The neutrons are still held**, 570-600 inward each.
 - **The old neutron self-force (+82) looks like an artefact:** along their own axes the neutrons feel -7..+10, the protons 0..+10. A long lone run is queued (q83_5_self).
 - **The protons are pushed out, about 70 each.** By source (q83_1, body 0 / q83_e1, body 3): the field, shaded by the rest, **+142 / +137** inward; the two
-  neutrons' output **-190 / -203**; the other proton -22 / -23; own output coming back -6 / -8; recoil +16 / +18. So it is the neutrons' output, not mainly
-  the density slope of the empty ball (that part is being measured, q83_g2).
+  neutrons' output **-190 / -203**; the other proton -22 / -23; own output coming back -6 / -8; recoil +16 / +18. **Corrected by §15.84:** about 45 of the 70 is the
+  density slope of the empty ball, which hides inside the field's share.
 
 Queued: free runs, seeds 1, 2, 3, self-forces 0, 1000 tu; saucer output 30 deg against flat (§15.81); neutron openings 0.40 and 0.45, to see how the push on the protons
 goes with the neutrons' strength (at 0.5 a neutron now takes in 0.40 of a proton's photons; 0.37 in the old field; Mathis, deut.pdf, about 0.34).
+
+### 15.84 Free sandwiches on the repaired field, and the slope of the empty ball (2026-12-26)
+
+Fresh feed, lambda 0.9 (cfm86) unless stated.
+
+**Free runs, opening 0.5, seeds 1 and 3 (q83_g1, g3).** No spin-up: the neutron pair turned 1-3 deg in 450 tu and stayed at 2.00-2.03 apart (it used to
+part at about 460-520 tu). It fails another way: the protons drift off along the axis, p-p 4.0 -> 4.25 (150 tu) -> 4.8 (250) -> 5.9-6.0 (351) -> 7.6-7.7
+(451), the same in both seeds, pushed outward harder the further they are.
+
+**Self-forces are zero (q83_5_self, 500 tu, at the centre).** Neutron +5 along its axis, proton +5 (blocks -4..+13). The +82 and +13 were the field bug.
+
+**The empty ball pushes.** The same lone bodies 2 radii off the centre along z (q83_g2): proton **+50 outward** (blocks 39, 54, 56), neutron 38 inward. That
+is the density slope of §15.82 (14% denser at the centre). It is about 45 of the 70 that push each proton out.
+
+**Neutron strength (frozen, seed 1, one run each).** Intake = neutron captures / proton captures.
+
+| opening | intake | proton, outward | less the slope (45) | each neutron, inward |
+|---|---|---|---|---|
+| 0.50 | 0.40 | +69 | about +25 | 590 |
+| 0.45 | 0.32 | +21 | about -25 | 552 |
+| 0.40 | 0.25 | -22 | about -65 | 523 |
+
+Mathis's figure (deut.pdf) is about 0.34. The subtraction assumes the pushes add; the flat-field runs below replace it.
+
+**Saucer output (frozen, seed 1, neutrons at r 1).** 30 deg: neutrons 466 inward (589 without), protons +40 out (69 without). Flat: 589 and +78. At contact
+the 30 deg saucers hit the neutrons more (-128 against -65 per proton on the near side), so they are held less, not more. The idea itself is about
+the push further out, which is queued.
+
+**Fix for the slope: `CFM_P_FEED=aged`** (off by default; a number = outer edge speed). Field photons keep their birth level, so their mass, but come in fully
+stacked, with a random outer axis and an outer edge of 0.6. They then have nothing left to grow into on the way to the centre. Half-scale empty ball (cfm88):
+
+| feed | lambda (full scale) | centre density / outside | collisions per tu | rms edge |
+|---|---|---|---|---|
+| fresh | 0.9 | 1.14 | 3.09 M | 0.88 |
+| aged, edge 1 | 1.5 | 1.01 | 2.90 M | 1.45 |
+| aged, edge 0.6 | 1.5 | 1.01 | 2.88 M | 0.86 |
+
+So aged at lambda 1.5 has about the old free path (0.31) and the old spin. Net spin and line order stay within error (150 tu at edge 1, 50 at 0.6). With the feed off the run
+is digit for digit the same as before; 46 dsmc and 14 rough gates pass (cfm87; cfm88 differs only in the aged branch). It stands for a field that
+has been meeting itself for a long time before it reaches us. An assumption: every field photon is then at level 3.
+
+Queued on the flat field: lone bodies at z 2 (should now be about 0); frozen 0.45 and 0.40; neutrons at r 1, 2, 3 with and without saucers (ISABELLE,
+queue84); free runs at 0.45, 0.40, 0.5 (ESTELLE, tc84/q84h.sh).
 
 ## 12. Out of scope for this step
 

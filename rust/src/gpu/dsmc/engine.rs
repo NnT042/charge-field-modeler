@@ -976,7 +976,9 @@ impl DsmcEngine {
                 | if c.rough.pin_keep_spin { 128 } else { 0 }
                 // Bit 8 = they keep their momentum too; bit 9 = test knob.
                 | if c.rough.pin_keep_momentum { 256 } else { 0 }
-                | if c.rough.stack_random_sense { 512 } else { 0 },
+                | if c.rough.stack_random_sense { 512 } else { 0 }
+                // Doc §15.84: bits 10-17 = outer edge of fully stacked field photons x 100.
+                | (((c.rough.feed_aged.clamp(0.0, 2.55) * 100.0).round() as u32) << 10),
             mix_mass_scale: c.rough.photon_mix.mass_scale() as f32,
             wind_x: self.wind.x as f32,
             wind_y: self.wind.y as f32,
