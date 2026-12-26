@@ -7154,6 +7154,42 @@ With the present output and the neutrons at r 2, the protons are pushed **inward
 Queued on ISABELLE (queue85, radius 6, frozen): protons at z 2.5 for openings 0.40, 0.45 and 0.465, with lone bodies at z 2.5 to subtract the ball edge; opening 0.465
 (intake about 0.34) at z 2; second seeds of 0.45 and 0.40. This shows whether the push on the protons turns inward or outward as they part.
 
+### 15.88 The sandwich opens in the bigger ball too: the protons sit on an unstable balance (2026-12-26)
+
+**Free, radius 8 ball** (tc84/q84m.sh, seed 1, one run each), distance between the protons:
+
+| time | 0.45, radius 6 | 0.45, radius 8 | 0.40, radius 6 | 0.40, radius 8 |
+|---|---|---|---|---|
+| 351 | 4.47 | 4.30 | 4.05 | 4.07 |
+| 451 | 5.01 | 4.59 | 4.07 | 4.16 |
+| 651 | 7.22 | 5.93 | 4.14 | 4.62 |
+| 952 | - | 10.42 | 4.98 | 7.31 |
+
+So the opening is real, not made by the edge of the ball. At 0.45 it is slower in the bigger ball; at 0.40 it starts sooner (one seed each, so the order of those two is not settled). "0.40 holds for
+750 tu" (§15.85) becomes about 500. The neutron pair tips while the protons leave (dip 40-52 deg at the end). The 0.5 run was still going when this was written.
+
+**Frozen, radius 6** (queue85; averages by tc85/push.py). Push on each proton, + = outward, over four 50 tu blocks:
+
+| opening (neutron intake) | protons at z 2, seed 1 | seed 2 | at z 2.5, seed 1 | at z 2.5 less a lone proton's push (+32) |
+|---|---|---|---|---|
+| 0.40 (0.25) | -26 | -19 | +88 | +56 |
+| 0.45 (0.32) | +14 | +9 | +130 | +98 |
+| 0.465 (0.34, Mathis deut.pdf) | +24 | - | +142 | +110 |
+
+The z 2 columns are raw (a lone proton at z 2 gets +27 in this ball). At every strength the push turns more outward as the protons part. Near z 2 it is close to zero, so the
+protons sit at a balance point that is unstable: any slip outward grows. Weaker neutrons only move the balance point a little; they can't make it a hold.
+The neutrons are pushed inward by 374-411 at z 2.5.
+
+**What does push the protons inward:** neutrons further out. At r 2 it was -89, at r 3 -79 (§15.87, opening 0.5). But a pair at rest is pressed together to r 1, where the
+protons are loose. A pair that circles the axis stays out by itself: the inward push is about level from r 1 to 2 (463, 451), so a circular path there should be steady
+(it is as long as the push falls more slowly than 1/r^3). Mathis has the alpha spinning as a whole (oxygen.pdf: "once we start spinning the alpha"). He gives no
+rate that I found; the rate here follows from the measured push, about 38 deg per 100 tu at r 1.5 and 33 at r 2.
+
+**New knob `CFM_D_VEL`** ("x,y,z;...", in c, one per body): starting velocities, free motion after that. Off by default (cfm89 without it prints the same as cfm88 over 60 steps).
+
+Running: free, radius 8, opening 0.45, neutrons started on a circular path at r 1.5 (seeds 1, 2) and r 2 (tc88/q88n.sh, ESTELLE; compare q84_m1). ISABELLE (queue88): frozen push
+map at 0.45 with neutrons at r 1.5 and 2, protons at z 1.5 to 3. What would count as success: the push on the protons is inward beyond some distance and outward closer in.
+
 ## 12. Out of scope for this step
 
 Moving or rotating bodies (atom-mode coupling), the Godot live view, >44M photons,

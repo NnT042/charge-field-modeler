@@ -2909,7 +2909,15 @@ fn report_deuteron() {
     let mut l_ang: Vec<DVec3> = (0..n).map(|b| q[b] * DVec3::Z * l_spin).collect();
     println!("rotation: inertia {inertia:e}, L_spin {l_spin:e}, damp {rdamp}, neutron align {nalign} over {nalign_t} tu, source {nalign_src}, mode {nalign_mode}");
     println!("layout {layout}: orients {ors:?}, start {:?}", x.iter().map(|p| (p.x, p.y, p.z)).collect::<Vec<_>>());
-    let mut v = vec![DVec3::ZERO; n];
+    // CFM_D_VEL (doc §15.88, off by default): starting velocities "x,y,z;..."
+    // in c, one per body, e.g. neutrons already circling the alpha axis
+    // (Mathis oxygen.pdf: the alpha spins as a whole). Free motion after that.
+    let v0 = parse_v3s("CFM_D_VEL");
+    assert!(v0.is_empty() || v0.len() == n, "CFM_D_VEL needs one velocity per body");
+    let mut v = if v0.is_empty() { vec![DVec3::ZERO; n] } else { v0 };
+    if v.iter().any(|w| *w != DVec3::ZERO) {
+        println!("start velocities {v:?}");
+    }
     let is_e: Vec<bool> = classes.iter().map(|c| *c == "electron").collect();
     let m_b: Vec<f64> = is_e.iter().map(|&e| if e { m_e } else { mass }).collect();
     let rad: Vec<f64> = is_e.iter().map(|&e| if e { r_e } else { contact / 2.0 }).collect();
