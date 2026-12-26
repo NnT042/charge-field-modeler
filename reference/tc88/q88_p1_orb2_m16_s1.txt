@@ -1,0 +1,14 @@
+
+running 1 test
+=== deuteron: pnnp axial, sep0 3, mass 4.76e7, damp 0, fixed centre true, lambda 1.5, n_a 3400, h 0.25, dt 0.06, phi 0.667, r_d 8 ===
+intake Ball, neutron intake Some(PolarDeflect { aperture: 0.45 }), through hole 0, maze speed EjectSurface, pipe 'p' within 90 deg, mouth 0.2222222222, lane 1, swirl 0 deg, channel spin rule 0 eta 0 quantum 0 edge 0, held helix level 0 (radius 0.0000)
+photon mix norm MassPath: mean birth mass 3.750, hit-box factor 17.656, mass scale 0.2667, sigma scale 0.0566
+self-force neutron: (+0.0, +0.0, +0.0) per unit time (given)
+self-torque neutron: (+0.0, +0.0, +0.0) per unit time (given)
+self-force proton : (+0.0, +0.0, +0.0) per unit time (given)
+self-torque proton : (+0.0, +0.0, +0.0) per unit time (given)
+rotation: inertia 1.904e7, L_spin 5.95e6, damp 0, neutron align 0 over 10 tu, source stream, mode turn
+layout custom: orients [PoleOn, PoleOn, PoleOn, PoleOn], start [(0.0, 0.0, -2.0), (2.0, 0.0, 0.0), (-2.0, 0.0, 0.0), (0.0, 0.0, 2.0)]
+start velocities [DVec3(0.0, 0.0, 0.0), DVec3(0.0, 0.0028, 0.0), DVec3(0.0, -0.0028, 0.0), DVec3(0.0, 0.0, 0.0)]
+pipe focus Some(1.0) edge Some(-1.0)
+test gpu::dsmc::shell_gates::report_deuteron has been running for over 60 seconds

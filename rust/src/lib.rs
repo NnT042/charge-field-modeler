@@ -11,6 +11,7 @@ pub mod gpu;
 mod atom_sim;
 mod field_sim;
 mod focus_particle;
+pub mod gyro;
 pub mod hitbox;
 pub mod maze;
 mod path_trace;

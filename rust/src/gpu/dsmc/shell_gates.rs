@@ -2437,6 +2437,14 @@ fn report_deuteron() {
     let pair = env("CFM_F_PAIR", "pn");
     let geom = env("CFM_F_GEOM", "axial");
     let sep0: f64 = env("CFM_D_SEP0", "3").parse().unwrap();
+    // CFM_D_TURN (doc §15.90): "exact" (default) or "old", the forward-step rule
+    // used until 2026-12-26, whose wobble grew by itself.
+    let turn_rule = if env("CFM_D_TURN", "exact") == "old" {
+        println!("turning rule: old (wobble grows by itself)");
+        crate::gyro::turn_old
+    } else {
+        crate::gyro::turn
+    };
     let mass: f64 = env("CFM_D_MASS", "1e6").parse().unwrap();
     let damp: f64 = env("CFM_D_DAMP", "0").parse().unwrap();
     // Warm-ups and the calibration are in time units (doc §15.17: the
@@ -2752,13 +2760,7 @@ fn report_deuteron() {
                 if inertia > 0.0 {
                     let a = qb * DVec3::Z;
                     lb += tqj - a * tqj.dot(a);
-                    let w = (lb - a * lb.dot(a)) / inertia;
-                    let ang = w.length() * dt;
-                    if ang > 0.0 {
-                        qb = (glam::DQuat::from_axis_angle(w / w.length(), ang) * qb).normalize();
-                    }
-                    let a2 = qb * DVec3::Z;
-                    lb = lb - a2 * lb.dot(a2) + a2 * l_s;
+                    (qb, lb) = turn_rule(qb, lb, inertia, l_s, dt);
                 }
                 engine.set_wind(&ctx, -vb);
                 engine.set_body_poses(&ctx, &[DVec3::ZERO], Some(&[qb]));
@@ -2942,6 +2944,12 @@ fn report_deuteron() {
         }
         _ => None,
     };
+    // CFM_D_BOUNCE = e (doc §15.90): how much of the closing speed a washer contact
+    // gives back: 1 (default) perfectly bouncy, 0 no bounce. Neither is sourced.
+    let bounce: f64 = env("CFM_D_BOUNCE", "1").parse().unwrap();
+    if bounce != 1.0 {
+        println!("contact bounce {bounce}");
+    }
     let mut ctorque = vec![DVec3::ZERO; n];
     // Doc §15.76 gear contact TEST (off by default): CFM_D_GEAR = mu > 0 adds a
     // tangential (friction) impulse to each washer contact impulse, Coulomb
@@ -3065,7 +3073,7 @@ fn report_deuteron() {
                                 if rotating {
                                     denom += (ri.cross(nrm).length_squared() + rk.cross(nrm).length_squared()) / inertia;
                                 }
-                                let jv = nrm * (-2.0 * vn / denom);
+                                let jv = nrm * (-(1.0 + bounce) * vn / denom);
                                 v[i] -= jv / m_b[i];
                                 v[k] += jv / m_b[k];
                                 if rotating {
@@ -3195,17 +3203,11 @@ fn report_deuteron() {
                 // Damping acts on the tumble part of L only.
                 let lperp = l_ang[b] - a * l_ang[b].dot(a);
                 l_ang[b] -= lperp * rdamp * dt;
-                let w = (l_ang[b] - a * l_ang[b].dot(a)) / inertia;
-                let ang = w.length() * dt;
-                if ang > 0.0 {
-                    q[b] = (glam::DQuat::from_axis_angle(w / w.length(), ang) * q[b]).normalize();
-                }
                 // L itself is unchanged by the turn (only torque changes it);
                 // the driven inner spins hold its component along the new
                 // axis at L_s. Keeping L (not rebuilding it from w) is what
                 // couples spin and tilt: a gyroscope precesses.
-                let a2 = q[b] * DVec3::Z;
-                l_ang[b] = l_ang[b] - a2 * l_ang[b].dot(a2) + a2 * l_spin;
+                (q[b], l_ang[b]) = turn_rule(q[b], l_ang[b], inertia, l_spin, dt);
             }
         }
         engine.set_body_poses(&ctx, &x, Some(&q));

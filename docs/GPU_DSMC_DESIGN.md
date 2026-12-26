@@ -7192,6 +7192,8 @@ map at 0.45 with neutrons at r 1.5 and 2, protons at z 1.5 to 3. What would coun
 
 ### 15.89 With the neutrons further out the protons are pushed back in; the circling dies by drag (2026-12-26)
 
+> The free runs here used a faulty turning rule (§15.90); the frozen push map stands.
+
 **Push map** (queue88, frozen, opening 0.45, seed 1, radius 6). Push on each proton, + = outward, over four 50 tu blocks (error 1-5). Raw: a lone proton gets +27 at z 2 and +32 at
 z 2.5 from the ball edge, so the real push is more inward than shown. Neutrons pushed inward by 286-753.
 
@@ -7229,6 +7231,38 @@ So light bodies exaggerate the drag by a very large factor, for this and for eve
 
 Running: bodies 16 x heavier (motion 4 x slower, drag time 16 x longer), 6000 tu = 1500 tu of the light runs. ISABELLE (queue89, radius 6): circling r 1.5 seeds 1 and 2, and the same
 at rest. ESTELLE (tc88/q88p.sh, radius 8, after q88n): r 2 and r 1.5. If the hold is real, circling should keep the protons near and the one at rest should open.
+
+### 15.90 BUG: the turning rule made wobble out of nothing; free runs with body spin need repeating (2026-12-26)
+
+**How it showed.** The first run with 16 x heavier bodies and circling neutrons (q89_1, radius 6) sat still to about 1400 tu, then opened (p-p 4.12 at 2016, 5.0 at 3024) while the field pushed both
+protons inward all the time (20-97). Momentum bookkeeping (tc88/kicks.py: parting speed against the measured push / mass): field total -373, everything else +480 (1e-5 c). The rest
+could only come through the contacts.
+
+**Test without the field** (`contact_shape::tests::report_circling_contact_toy`: the harness's contact and turning rules, constant pushes). The contacts conserve energy
+(made energy 0.00), but the tumble energy of the bodies grew with no contact and no torque: 38 -> 8164 -> 2.0e6 in 960 tu steps.
+
+**Cause.** The axis was stepped forward about w_perp and L was held fixed. Such a step moves the axis along the tangent of its circle round L, so the circle gets bigger each time: by
+1 + (L_s dt / I)^2 / 2 per step, a time constant of 2 I^2 / (L_s^2 dt) = **341 tu** for the wobble (171 for its energy) at L_s / I 0.3125, dt 0.06. All the He4 and chain runs used that ratio, also with
+scaled masses. The bodies then rattle on each other and the contacts turn tumble into parting speed. The field's drag hides part of it for light bodies, not for heavy ones.
+
+**Fix** (`rust/src/gyro.rs`, default): the axis moves on its exact circle round L, at |L| / I. Tests: a free wobble keeps its size over 1200 tu to 0.1%; the old rule grows as the formula says; a steady torque makes the
+axis circle at torque / spin. `CFM_D_TURN=old` repeats old runs. In the field-free test the total energy now holds over 6000 tu, and with small uneven starts (1e-5 to 1e-4 c) the
+circling sandwich stays together; with 3e-4 it opened, but there the constant pushes have no sideways hold.
+
+**What it touches.** Every free run with INERTIA and LSPIN since 2026-10-01 (commit 7f48679), and the free lone proton of §15.62. Frozen runs (forces, torques, push maps) are not affected. In
+particular:
+- How long free sandwiches and chains last (§15.72-89) is not to be trusted until repeated. The exponential tilt growth of the free n-p-n (§15.73, 120-160 tu) had a part from this.
+- The at-rest opening at 0.45 (q84_m1) was mostly the field's push by the same bookkeeping (field +1410, other +71), so its direction stands; the timing may change.
+- The gain from circling (§15.89) and the heavy run need repeating.
+
+**Contacts stay fully bouncy.** hof.pdf: with charge included "all collisions should be elastic". New knob `CFM_D_BOUNCE` (1 = as before) for tests only.
+
+**Also from the light circling runs (old rule):** seed 2 at r 1.5 (q88_n3) went like seed 1 (p-p 4.12 at 551, 4.89 at 952). Started at r 2 (q88_n2) the neutrons are clear of the proton faces: the
+protons fell in between them (p-p 2.4-2.5 from 351) and the neutrons moved off (r 3.7 at 952). In the good arrangement the protons rest on the neutrons' flat ends at p-p 4.0, held on by the push; that
+needs the neutrons inside r 2. (In the frozen map of §15.89 the row z 1.5 with neutrons at r 1.5 overlaps in this contact shape.)
+
+Running with the fix (cfm90): ESTELLE tc90/q90r.sh (radius 8): at rest 0.45 seeds 1 and 2, at rest 0.40, circling r 1.5, circling 16 x heavier. ISABELLE queue90 (radius 6, 16 x heavier): circling seeds 1
+and 2, at rest.
 
 ## 12. Out of scope for this step
 

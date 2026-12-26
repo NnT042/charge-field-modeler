@@ -244,4 +244,78 @@ mod tests {
         assert!(c.normal.dot(DVec3::Z) > 0.99, "{c:?}");
         assert!(c.point.x > 0.2, "{c:?}");
     }
+
+    /// Doc §15.90: the He4 sandwich with circling neutrons under the harness's
+    /// own contact and turning rules, but constant pushes instead of the photon
+    /// field: protons pressed in along the axis (CFM_T_FP), neutrons toward the
+    /// axis (CFM_T_FN), drag time CFM_T_TAU (0 = none), bounce CFM_T_E. Prints the
+    /// proton distance and where the energy sits. Energy must not grow.
+    #[test]
+    #[ignore]
+    fn report_circling_contact_toy() {
+        let env = |k: &str, d: f64| std::env::var(k).map(|v| v.parse().unwrap()).unwrap_or(d);
+        let (m, inertia, l_spin) = (env("CFM_T_M", 1.12e8), env("CFM_T_I", 4.48e7), env("CFM_T_L", 1.4e7));
+        let (fp, fnr, tau, e, dt) = (env("CFM_T_FP", 85.0), env("CFM_T_FN", 560.0), env("CFM_T_TAU", 0.0), env("CFM_T_E", 1.0), env("CFM_T_DT", 0.06));
+        let steps = (env("CFM_T_T", 6000.0) / dt) as usize;
+        let (r0, v0, kick) = (env("CFM_T_R", 1.5), env("CFM_T_V", 0.00279), env("CFM_T_KICK", 1e-5));
+        let w = trace_washer();
+        let flip = DQuat::from_rotation_arc(DVec3::Z, -DVec3::Z);
+        let mut x = [DVec3::Z * -2.0, DVec3::X * r0, DVec3::X * -r0, DVec3::Z * 2.0];
+        let mut q = [DQuat::IDENTITY, DQuat::IDENTITY, flip, DQuat::IDENTITY];
+        // small uneven start speeds stand in for the field's noise
+        let mut v = [DVec3::new(kick, 0.0, 0.0), DVec3::new(0.0, v0, kick), DVec3::new(0.0, -v0, 0.5 * kick), DVec3::new(0.0, -kick, 0.0)];
+        let mut l: Vec<DVec3> = q.iter().map(|q| *q * DVec3::Z * l_spin).collect();
+        let perp = |l: DVec3, q: DQuat| { let a = q * DVec3::Z; l - a * l.dot(a) };
+        let (mut de_contact, mut nc) = (0.0f64, 0u64);
+        let every = (steps / 25).max(1);
+        for s in 1..=steps {
+            for b in 0..4 {
+                let f = if b == 0 || b == 3 { DVec3::Z * (-fp * x[b].z.signum()) } else { -DVec3::new(x[b].x, x[b].y, 0.0).normalize_or_zero() * fnr };
+                v[b] += f * (dt / m);
+                if tau > 0.0 {
+                    v[b] *= 1.0 - dt / tau;
+                }
+                x[b] += v[b] * dt;
+            }
+            for i in 0..4 {
+                for k in i + 1..4 {
+                    if let Some(c) = contact(&w, x[i], q[i], x[k], q[k]) {
+                        let n = c.normal;
+                        x[i] -= n * (c.depth * 0.5);
+                        x[k] += n * (c.depth * 0.5);
+                        let (ri, rk) = (c.point - x[i], c.point - x[k]);
+                        let (wi, wk) = (perp(l[i], q[i]) / inertia, perp(l[k], q[k]) / inertia);
+                        let vn = ((v[k] + wk.cross(rk)) - (v[i] + wi.cross(ri))).dot(n);
+                        if vn < 0.0 {
+                            let ke = |v: &[DVec3; 4], l: &[DVec3]| [i, k].iter().map(|&b| 0.5 * m * v[b].length_squared() + 0.5 * perp(l[b], q[b]).length_squared() / inertia).sum::<f64>();
+                            let k0 = ke(&v, &l);
+                            let den = 2.0 / m + (ri.cross(n).length_squared() + rk.cross(n).length_squared()) / inertia;
+                            let j = n * (-(1.0 + e) * vn / den);
+                            v[i] -= j / m;
+                            v[k] += j / m;
+                            l[i] += ri.cross(-j);
+                            l[k] += rk.cross(j);
+                            de_contact += ke(&v, &l) - k0;
+                            nc += 1;
+                        }
+                    }
+                }
+            }
+            for b in 0..4 {
+                let rule = if env("CFM_T_OLD", 0.0) > 0.0 { crate::gyro::turn_old } else { crate::gyro::turn };
+                (q[b], l[b]) = rule(q[b], l[b], inertia, l_spin, dt);
+            }
+            if s % every == 0 {
+                let plane: f64 = (1..3).map(|b| 0.5 * m * (v[b].x * v[b].x + v[b].y * v[b].y)).sum();
+                let up: f64 = (0..4).map(|b| 0.5 * m * v[b].z * v[b].z).sum();
+                let tum: f64 = (0..4).map(|b| 0.5 * perp(l[b], q[b]).length_squared() / inertia).sum();
+                let pot = fp * (x[0].z.abs() + x[3].z.abs()) + fnr * (1..3).map(|b| x[b].x.hypot(x[b].y)).sum::<f64>();
+                let tilt: Vec<f64> = q.iter().map(|q| (*q * DVec3::Z).z.abs().min(1.0).acos().to_degrees()).collect();
+                println!(
+                    "t {:6.0} p-p {:.3} n r {:.2} {:.2} | circling {plane:7.1} up-down {up:6.2} tumble {tum:6.2} total {:8.1} | contacts {nc} made energy {de_contact:+.2} | tilt {:.1} {:.1} {:.1} {:.1}",
+                    s as f64 * dt, x[3].distance(x[0]), x[1].x.hypot(x[1].y), x[2].x.hypot(x[2].y), plane + up + tum + pot, tilt[0], tilt[1], tilt[2], tilt[3]
+                );
+            }
+        }
+    }
 }
