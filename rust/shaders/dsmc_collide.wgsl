@@ -250,7 +250,34 @@ fn rough_collide(pa: ptr<function, GpuPhoton>, pb: ptr<function, GpuPhoton>, key
             vb = normalize(vb) * spb_in;
         }
         let e_rot = 0.5 * ia * dot(wa, wa) + 0.5 * ib * dot(wb, wb);
-        if (e_rot > 1e-12) {
+        // Doc §15.82 (mix_flags bit 7): keep the pair's spin angular momentum
+        // l = ia wa + ib wb and return the spin energy through the relative
+        // spin alone. e_rel < 0 (only an edge grip can do that) falls
+        // through to the one-factor rule.
+        let ws = (ia * wa + ib * wb) / (ia + ib);
+        let ir = ia * ib / (ia + ib);
+        let e_rel = e_rot_in - 0.5 * (ia + ib) * dot(ws, ws);
+        if ((params.mix_flags & 128u) != 0u && e_rel >= 0.0) {
+            let rel_pre = wa_pre - wb_pre;
+            let rel = rel_pre + (kick_a - kick_b);
+            let dws = (ia * kick_a + ib * kick_b) / (ia + ib);
+            let len = length(rel);
+            var drel = vec3<f32>(0.0);
+            if (len > 1e-5) {
+                let sc = sqrt(2.0 * e_rel / ir) / len;
+                drel = (sc - 1.0) * rel_pre + sc * (kick_a - kick_b);
+            } else {
+                // The grip took all the relative spin: along its old line.
+                let lp = length(rel_pre);
+                var ax = vec3<f32>(0.0);
+                if (lp > 1e-5) { ax = rel_pre / lp; }
+                drel = ax * sqrt(2.0 * e_rel / ir) - rel_pre;
+            }
+            kick_a = dws + drel * (ib / (ia + ib));
+            kick_b = dws - drel * (ia / (ia + ib));
+            wa = wa_pre + kick_a;
+            wb = wb_pre + kick_b;
+        } else if (e_rot > 1e-12) {
             let sc = sqrt(e_rot_in / e_rot);
             wa = wa * sc;
             wb = wb * sc;

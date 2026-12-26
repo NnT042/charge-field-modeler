@@ -21,7 +21,7 @@ use super::config::{Boundary, DsmcConfig, EmissionMode, ExchangeRule, MeshMode, 
 use super::engine::{DsmcEngine, Totals};
 use super::gpu_types::{GpuPhoton, FLAG_ALIVE, FLAG_SPECIES_PLUS};
 use crate::gpu::context::GpuContext;
-use crate::rough_sphere::{collide_full, contact_normal, level_radius, pin_pair_to, Ball, ContactLaw, StackRule, Stacked};
+use crate::rough_sphere::{collide_full, contact_normal, level_radius, pin_pair_keep_spin, pin_pair_to, Ball, ContactLaw, StackRule, Stacked};
 
 fn hash_u32(x: u32) -> u32 {
     let mut v = x;
@@ -273,7 +273,11 @@ fn run_pair_match(rough: RoughParams, seed: u64) -> MatchResult {
             let e_rot_in = a.e_rot(l.kappa) + b.e_rot(l.kappa);
             let out = collide_full(&mut a, &mut b, n, l);
             if rough.speed_mode != SpeedMode::Free && slip_n > 0.0 {
-                pin_pair_to(&mut a, &mut b, l.kappa, e_rot_in, n.cross(out.j), ba0.v.length(), bb0.v.length());
+                if rough.pin_keep_spin {
+                    pin_pair_keep_spin(&mut a, &mut b, l.kappa, e_rot_in, ba0.w - bb0.w, n.cross(out.j), ba0.v.length(), bb0.v.length());
+                } else {
+                    pin_pair_to(&mut a, &mut b, l.kappa, e_rot_in, n.cross(out.j), ba0.v.length(), bb0.v.length());
+                }
             }
             let (mut sa, mut sb) = (sa0, sb0);
             if rough.stacking {

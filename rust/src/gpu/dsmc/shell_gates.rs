@@ -1225,6 +1225,13 @@ fn two_body_config(centers: &[DVec3], classes: &[&str], n_a: f64, lambda: f64, c
         speed_mode: SpeedMode::BodyFree,
         g_max: 12.0,
         photon_mix: photon_mix_from_env(),
+        // CFM_P_PINSPIN=keep|scale (doc §15.82): scale = the rule before
+        // 2026-12-26 (both spins scaled, spins line up by themselves).
+        pin_keep_spin: match std::env::var("CFM_P_PINSPIN").as_deref() {
+            Ok("scale") => false,
+            Ok("keep") | Err(_) => true,
+            Ok(o) => panic!("CFM_P_PINSPIN {o}"),
+        },
         ..twist_rough(true, SpeedMode::PinnedC)
     };
     let mut c = ball_config(Boundary::SphereEscape { r_d: 6.0 }, PROTON_STATES[0], rough, 1.0 / (lambda * n_a), n_a, cap, seed);
@@ -2954,6 +2961,9 @@ fn report_deuteron() {
     let mut gap_hist: Vec<Vec<f64>> = vec![Vec::new(); n_g];
     // CFM_D_MAP=path (doc §15.56): bubble map JSON, a photon snapshot every
     // CFM_D_MAP_EVERY steps (20) of the main loop.
+    // CFM_D_ORDER=N (doc §15.82, off by default): every N steps print
+    // the net flow, spin and swirl of the field by radius (field_order).
+    let order_every: u32 = env("CFM_D_ORDER", "0").parse().unwrap();
     let map_out = env("CFM_D_MAP", "");
     let map_every: u32 = env("CFM_D_MAP_EVERY", "20").parse().unwrap();
     let mut bmap = if map_out.is_empty() { None } else { Some(BubbleMap::new(r_d)) };
@@ -2971,6 +2981,9 @@ fn report_deuteron() {
         }
         let t = engine.step_flux(&ctx);
         steps_done = s;
+        if order_every > 0 && s % order_every == 0 {
+            println!("order x1000 t {:6.1}{}", s as f64 * dt, field_order(&engine.read_photons(&ctx), &[(0.0, 1.5), (1.5, 3.0), (3.0, 4.5), (4.5, 6.0)]));
+        }
         for (x, y) in rel_lat.iter_mut().zip(&t.maze_lat) {
             *x += y;
         }
@@ -4063,6 +4076,58 @@ fn report_photon_mix() {
     println!("wall {:.0} s", t0.elapsed().as_secs_f64());
 }
 
+/// Doc §15.82: net order of the photon field about the origin, by radius
+/// shell. Per shell: count, mean travel direction, mean outer spin (x edge
+/// radius, so 1 = edge c), mean swirl x_hat cross v, mean helicity v.w,
+/// and the line order of position (xy only), travel and spin: 1 = all along
+/// one line either way, 0 = no preferred line (S of the traceless mean of
+/// u u^T, spin by direction). A field with no preferred direction gives zero
+/// to about 1/sqrt(count) in every column.
+fn field_order(ph: &[GpuPhoton], shells: &[(f64, f64)]) -> String {
+    let mut acc = vec![(0.0f64, DVec3::ZERO, DVec3::ZERO, DVec3::ZERO, [0.0f64; 2], [[0.0f64; 6]; 2]); shells.len()];
+    for p in ph {
+        // Dead photons and photons held in a tank (flag bit 20) don't count.
+        if p.c[0] & FLAG_ALIVE == 0 || p.c[0] & (1u32 << 20) != 0 {
+            continue;
+        }
+        let x = DVec3::new(p.a[0] as f64, p.a[1] as f64, p.a[2] as f64);
+        let r = x.length();
+        let Some(i) = shells.iter().position(|&(a, b)| r >= a && r < b) else { continue };
+        let v = DVec3::new(p.b[0] as f64, p.b[1] as f64, p.b[2] as f64);
+        let w = DVec3::new(p.d[0] as f64, p.d[1] as f64, p.d[2] as f64) * f64::from(1u32 << p.c[3].min(3));
+        let u = x / r.max(1e-9);
+        let e = &mut acc[i];
+        e.0 += 1.0;
+        e.1 += v;
+        e.2 += w;
+        e.3 += u.cross(v);
+        e.4[0] += v.dot(w);
+        e.4[1] += u.x * u.y;
+        for (q, d) in e.5.iter_mut().zip([v, w.normalize_or_zero()]) {
+            for (c, m) in q.iter_mut().zip([d.x * d.x, d.y * d.y, d.z * d.z, d.x * d.y, d.y * d.z, d.z * d.x]) {
+                *c += m;
+            }
+        }
+    }
+    let mut s = String::new();
+    for (&(a, b), e) in shells.iter().zip(&acc) {
+        let k = 1e3 / e.0.max(1.0);
+        let f = |q: DVec3| format!("{:+.2} {:+.2} {:+.2}", q.x * k, q.y * k, q.z * k);
+        // sqrt(3/2 sum Q_ij^2), Q = <u u^T> - trace/3: 1 for a single line.
+        let line = |q: &[f64; 6]| {
+            let n = e.0.max(1.0);
+            let t = (q[0] + q[1] + q[2]) / 3.0;
+            let d: f64 = q[..3].iter().map(|c| ((c - t) / n).powi(2)).sum::<f64>() + 2.0 * q[3..].iter().map(|c| (c / n).powi(2)).sum::<f64>();
+            1e3 * (1.5 * d).sqrt()
+        };
+        s += &format!(
+            " | r {a:.1}-{b:.1} n {:.0} err {:.2} flow {} spin {} swirl {} hel {:+.2} xy {:+.2} line-travel {:.2} line-spin {:.2}",
+            e.0, 1e3 / (3.0 * e.0.max(1.0)).sqrt(), f(e.1), f(e.2), f(e.3), e.4[0] * k, e.4[1] * k, line(&e.5[0]), line(&e.5[1])
+        );
+    }
+    s
+}
+
 /// Doc §15.59 step 0 (VAST_HITBOX_PLAN.md): is the hit-box pile-up a
 /// boundary artifact? A field box with no bodies under the CFM_P_* mix,
 /// snapshotted every CFM_P_SNAP time units up to CFM_P_TIME: density by
@@ -4142,6 +4207,7 @@ fn report_photon_mix_profile() {
             line += &format!(" | {a:.1}-{:.1}: {:6.2} {:+.3} {:.3}", b.min(r_out), cnt[i] / vol / n_a, vr[i] / n, l3[i] / n);
         }
         println!("{line}");
+        println!("order x1000 t {:6.1}{}", s as f64 * snap, field_order(&ph, &shells));
     }
     println!("wall {:.0} s", t0.elapsed().as_secs_f64());
 }

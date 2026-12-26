@@ -785,7 +785,7 @@ fn main(@builtin(workgroup_id) wid: vec3<u32>, @builtin(local_invocation_id) lid
         cell_of[idx] = params.num_cells + 1u; // dead bucket (num_cells = held-photon parking, §15.11)
         return;
     }
-    if ((idx & 63u) == 0u && (params.mix_flags != 0u || params.mix_c0 < 1.0)) {
+    if ((idx & 63u) == 0u && ((params.mix_flags & 127u) != 0u || params.mix_c0 < 1.0)) {
         atomicAdd(&tallies[TALLY_LIVE_LEVEL + min(ph.c[3], 3u)], 1);
         atomicAdd(&tallies[TALLY_LIVE_BIRTH + ((ph.c[0] >> FLAG_BIRTH_SHIFT) & 3u)], 1);
     }

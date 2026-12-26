@@ -161,6 +161,30 @@ pub fn pin_pair(a: &mut Ball, b: &mut Ball, kappa: f64, e_rot_before: f64, fallb
     pin_pair_to(a, b, kappa, e_rot_before, fallback_axis, 1.0, 1.0)
 }
 
+/// Doc §15.82: [`pin_pair_to`] that conserves the pair's spin angular
+/// momentum. The contact itself conserves angular momentum; scaling both
+/// spins afterwards does not, and it amplifies any net spin. Here the shared
+/// spin stays as the contact left it and the energy goes back into the
+/// relative spin. `rel_pre` is the relative spin before the contact, the axis
+/// to use if the grip took all of it. Falls back to [`pin_pair_to`] when the
+/// shared spin alone holds more than `e_rot_before` (edge grip only).
+pub fn pin_pair_keep_spin(a: &mut Ball, b: &mut Ball, kappa: f64, e_rot_before: f64, rel_pre: DVec3, fallback_axis: DVec3, sa: f64, sb: f64) -> bool {
+    let (ia, ib) = (a.inertia(kappa), b.inertia(kappa));
+    let shared = (ia * a.w + ib * b.w) / (ia + ib);
+    let e_rel = e_rot_before - 0.5 * (ia + ib) * shared.length_squared();
+    if e_rel < 0.0 {
+        return pin_pair_to(a, b, kappa, e_rot_before, fallback_axis, sa, sb);
+    }
+    a.v = a.v.normalize() * sa;
+    b.v = b.v.normalize() * sb;
+    let rel = a.w - b.w;
+    let axis = if rel.length() > 1e-5 { rel.normalize() } else if rel_pre.length() > 1e-5 { rel_pre.normalize() } else { DVec3::ZERO };
+    let rel = axis * (2.0 * e_rel * (ia + ib) / (ia * ib)).sqrt();
+    a.w = shared + rel * ib / (ia + ib);
+    b.w = shared - rel * ia / (ia + ib);
+    false
+}
+
 /// [`pin_pair`] with each photon pinned to its own speed `sa` / `sb` (the
 /// speed it came in with) instead of c: D7 BodyFree (doc §15.2), where a
 /// body contact may have left a photon off c. Each linear energy is
@@ -725,6 +749,33 @@ mod tests {
             d_u: acc.d_u / n_ok,
             edge_over_c: acc.edge_over_c / n_ok,
         }
+    }
+
+    /// Doc §15.82: the twist grip plus the pinned-energy return must conserve
+    /// spin angular momentum and energy; the one-factor rule does not.
+    #[test]
+    fn pin_keeps_spin_angular_momentum() {
+        let law = ContactLaw { e: 1.0, beta: -1.0, beta_twist: 0.0, kappa: KAPPA_SOLID, twist_loss_to_normal: true };
+        let mut s = 7u64;
+        let mut worst_old = 0.0f64;
+        for i in 0..4000 {
+            let dir = |s: &mut u64| { let z = 2.0 * rng(s) - 1.0; let p = std::f64::consts::TAU * rng(s); let q = (1.0 - z * z).sqrt(); DVec3::new(q * p.cos(), q * p.sin(), z) };
+            let mut a = Ball::level(i % 4, dir(&mut s), dir(&mut s) * rng(&mut s));
+            let mut b = Ball::level((i / 4) % 4, dir(&mut s), dir(&mut s) * rng(&mut s));
+            let n = contact_normal(a.v - b.v, rng(&mut s), std::f64::consts::TAU * rng(&mut s));
+            let k = law.kappa;
+            let l0 = a.inertia(k) * a.w + b.inertia(k) * b.w;
+            let (e0, rel) = (a.e_rot(k) + b.e_rot(k), a.w - b.w);
+            let out = collide_full(&mut a, &mut b, n, &law);
+            let (mut ao, mut bo) = (a, b);
+            pin_pair_keep_spin(&mut a, &mut b, k, e0, rel, n.cross(out.j), 1.0, 1.0);
+            pin_pair_to(&mut ao, &mut bo, k, e0, n.cross(out.j), 1.0, 1.0);
+            assert!((a.inertia(k) * a.w + b.inertia(k) * b.w - l0).length() < 1e-9 * (1.0 + l0.length()));
+            assert!((a.e_rot(k) + b.e_rot(k) - e0).abs() < 1e-9 * (1.0 + e0));
+            assert!((a.v.length() - 1.0).abs() < 1e-12 && (b.v.length() - 1.0).abs() < 1e-12);
+            worst_old = worst_old.max((ao.inertia(k) * ao.w + bo.inertia(k) * bo.w - l0).length() / l0.length());
+        }
+        assert!(worst_old > 0.01, "the one-factor rule should fail this check");
     }
 
     /// RS3 gate. The sign pattern of grav4.pdf/halbach.pdf ("DirRel": the

@@ -6842,6 +6842,8 @@ physical setting); c: gear 0.5, neutron +74. If b clearly outlasts a, the seesaw
 
 ### 15.79 tc79: free sandwich with fixed self-forces (2026-12-25)
 
+**Read §15.82 first: the torque studied here comes largely from a field whose spins had lined up through a bug.**
+
 **ESTELLE long calibrations (reference/tc78/q78_e1-3).** Neutron along its axis +108 (seed 49344 up), +88 (49344 down), +101
 (seed 1 up; ISABELLE gave +74 for the same seed). All nine long runs: **+82 +/- 6** (was +74 from six). Against the raw +115
 in the sandwich that leaves a seesaw force of about +30.
@@ -6898,6 +6900,8 @@ fading of the start is slow, and that everything ends near -320 rests on the thr
 
 ### 15.80 The free sandwich spins itself apart (2026-12-26)
 
+**Read §15.82 first: these runs sat in a field whose spins had lined up through a bug; the drive measured here is not to be trusted.**
+
 Turn rate of the pair in the tc79 runs without gear (deg per 100 tu): it grows evenly, about -6, -12, -18 ... at 50, 100, 150 tu, to
 48-54 at seeds 49344 and 1, with no sign of levelling off, and the neutrons part there (n-n 2.02 -> 2.17). The inward push on each neutron
 is 520-620, which can hold m = 7e6 at r = 1 up to sqrt(F / (m r)) = **49-54 deg per 100 tu**. A torque of 320 on I = 1.4e7 gets there in
@@ -6943,6 +6947,57 @@ Knob off gives the same log as cfm79.
 **Queued 2026-12-26** (cfm81.exe): gates; frozen sandwich with 30 deg at neutron r 1 (map), 1.5, 2, 3 and flat at r 1 (map) on ISABELLE; the same
 distances with the output as it is now on ESTELLE (tc81/q81f.sh). A wall shows as a push that rises with distance. Then a long self-force
 calibration at 30 deg, needed before any free run with it.
+
+### 15.82 BUG: the photon field lined its own spins up (2026-12-26)
+
+**How it showed.** The queue81 answers did not fit §15.79-80. Turning torque on the neutron pair about z, per 50 tu:
+
+| run | start | end |
+|---|---|---|
+| seed 2, 1200 tu | +238 | about -260 (crosses zero near 550 tu) |
+| protons turned over, seed 1, 600 tu | -230 | **-309, never reverses** |
+| protons turned over, seed 2, 600 tu | +300 | +340 |
+| protons turned over, seed 3, 600 tu | -116 | +197 (crosses zero near 200 tu) |
+| field half and half, seeds 1 and 3 | about 0 | about 0 |
+| field 1/3, seed 1 | -405 | -321 |
+
+A torque made by the protons had to reverse in all three turned-over runs. The free run held for 900 tu first (seed 1) came apart as
+before (n-n 2.2 at 461 tu, turning 48 deg per 100 tu at the end of the hold). So something in the field held a direction for hundreds of tu.
+
+**What it is.** New readout `field_order` (net flow, spin and swirl of the photons by radius; CFM_D_ORDER=N in report_deuteron, always in
+report_photon_mix_profile). In a sealed periodic box (half size 1.5) with **no bodies at all**, the net spin (1 = all aligned at edge c) went
+
+| field | old rule | new rule |
+|---|---|---|
+| size mix 1,1,1,1, phi 2/3, seed 1 | 0.10 at 9 tu, 0.38 at 12, **0.59 from 18 on, for good** | under 0.003 for 150 tu (seeds 1 and 2) |
+| size mix, phi 1/2 | the same, 0.59, another direction | not run |
+| plain level-0 field | 0.19 at 30 tu, **0.33 from 60 on**, spins along one line 100% | under 0.002 for 120 tu |
+
+Sampling error 0.0017. In the open ball (R_D 6, prefilled) the inner 1.5 went 0.004 -> 0.014 -> 0.038 in the first 6 tu. The direction is
+picked by chance.
+
+**Cause.** The twist grip evens out the two photons' spins about the contact line and so loses spin energy. PinnedC (§13.5) gave that energy back by
+scaling BOTH spins by one factor. That also scales the spin they share, so it makes angular momentum from nothing: averaging plus
+pumping is a recipe for alignment. §13.2 asks for angular momentum to be conserved, and the contact itself does conserve it; only the energy
+return broke it. RS1 checked energy and |v| for PinnedC, not spin angular momentum, so no gate saw it.
+
+**Fix (default on).** The energy goes back into the pair's relative spin only; the shared spin stays as the contact left it
+(`rough_sphere::pin_pair_keep_spin`, same in dsmc_collide.wgsl, `RoughParams::pin_keep_spin`). `CFM_P_PINSPIN=scale` brings the old rule back.
+New test `pin_keeps_spin_angular_momentum` (exact to 1e-9, and the old rule must fail it); GPU matches CPU; 25/25 dsmc gates pass.
+
+**What this touches.** The old rule has been in every PinnedC run since 2026-09-29. How far each one was affected depends on the time it
+ran and on how fast photons leave its ball, so nothing is thrown out unseen, but these need repeating before they are used: the pair-turning torque and the
+seesaw (§15.78-80), all free lifetimes, the self-forces (+82, +13), and the lone proton's sideways push of random direction (§15.63), which is
+just what a randomly aligned field would give. The claims "the drive is from the protons" and "all seeds settle near -320" (§15.79-80) are **withdrawn**.
+
+**Still open: travel lines up too, later.** With the fix, the size-mixed field in the sealed box stays even until about 105 tu, then travel
+directions gather along one line (<vx vy> 0.29, collisions per tu down from 1.7M to 0.47M by 150 tu, both seeds). The plain field does not (line order
+under 0.005 to 120 tu). Suspect: pinning speeds of photons of unequal mass does not conserve momentum. In the sealed box no photon is ever
+replaced; whether it matters in the open ball is being run (reference/tc82/open_field.sh, queue82).
+
+The rest of queue81 (saucers, distances) and q81e/q81f used the old rule and were stopped; they are to be redone on the fixed field.
+
+Queued (scripts/isabelle/queue82, cfm84.exe): open field with both rules, frozen sandwich seeds 1 and 2, protons turned over seed 1, long self-forces.
 
 ## 12. Out of scope for this step
 
