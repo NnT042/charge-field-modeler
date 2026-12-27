@@ -513,6 +513,12 @@ fn maze_contact(p: ptr<function, GpuPhoton>, b: u32, xh: vec3<f32>, ch: vec3<f32
     if (((params.maze_mode >> 10u) & 1u) != 0u) {
         xe = bodies[b].center.xyz + out_w * bodies[b].center.w * (1.0 + 1e-3);
         v_out = out_w;
+        // Doc §15.92: the sprinkler. An escaped photon also carries the outer
+        // surface's velocity at its exit point (0 = off).
+        let swirl = ballkeys[base + 2u].w;
+        if (escaped && swirl != 0.0) {
+            v_out = out_w + swirl * cross(bodies[b].axis.xyz, out_w);
+        }
         if (!escaped) {
             // A trapped photon leaves along the pole. Spread its exit point
             // uniformly over the polar opening (radius 1/3 of the envelope,

@@ -7412,7 +7412,24 @@ Running: at rest 64 x (tc91/q91i.sh, the missing comparison) and a second long r
 (`MazeSpeed::EjectSurface`, dsmc_move.wgsl `maze_contact`) a photon leaves the proton straight out from the surface: `v_out = out_w`. The surface's own motion, the `cross(om, ..)` term of the older rule, is dropped. The spin of
 the body is also a fixed number; the field's torque along its axis is recorded but not applied. So a proton does not push the neutrons round, whatever its spin, and the results "the protons do not drive the
 circling" and "nothing renews it" hold **only for this release rule**. Mathis has the opposite: "The equatorial charge is released by the protons on their own equators like a spinning lawn sprinkler" (graphene.pdf).
-To test: give escapes a sideways part along the spin (size needs a source), torque on held neutrons first, then free from rest. Not built yet.
+Built and being tested: §15.92.
+
+### 15.92 The sprinkler: the protons' output carries the motion of their spinning surface (2026-12-27)
+
+**Rule** (`CFM_D_SWIRL=k`, `RoughParams::maze_swirl`, default 0 = off; `maze_contact` in dsmc_move.wgsl). An escaped (equatorial) photon leaves with the outward direction plus the outer surface's own velocity where it leaves:
+v = out + k x s x (axis x out), brought back to c. s is the outer spin's signed equatorial speed (level-12 sign x speed), the number the neutrons' deflection already uses. The photon's own spin is not changed.
+Polar releases (the neutrons' output) are left as they were. The body takes the recoil.
+
+**Size, not a choice:** k = 1, s = 1. Mathis: the proton's "outer or z-spin is already at c" (bottom.pdf), its field "is emitted at a tangent" (elecpro.html), the sprinkler (graphene.pdf, stack.html). So at the equator a photon
+leaves at 45 deg between straight out and along the spin.
+
+**Checks.** k = 0 prints the same 125 lines as cfm91 (12 tu frozen run). k = 1, same run: torque per neutron about +400 in the sense of the proton spin (it was 0 +/- 100), against a drag of about 28.
+
+**What it costs the proton:** its own spin feels -7100 (it was -10). The spins are fixed numbers here, so they do not slow; a 16 x body spinning freely would stop in about 2000 tu. In Mathis's picture the incoming streams keep the
+spin up, "about twice as strong" at the south (bottom.pdf); that is not modelled. So with this rule the drive on the neutrons comes from a spin that is held up by hand.
+
+Running (cfm92, opening 0.465, k = 1): ISABELLE queue95, free, light from rest, 16 x from rest, 16 x circling; ESTELLE tc95/q95e.sh, held-still map with neutrons at r 1, 1.5, 2, 3. The old-rule runs q94_1 and q91_i1
+were stopped for these.
 
 ## 12. Out of scope for this step
 

@@ -2534,6 +2534,12 @@ fn report_deuteron() {
         // CFM_D_SAUCER=30|15|0 (doc §15.81 test knob, off by default): escapes
         // leave in a band of +/- 5 deg about that latitude, both hemispheres.
         config.rough.maze_saucer = match env("CFM_D_SAUCER", "off").as_str() { "off" => 0, "30" => 1, "0" => 2, "15" => 3, o => panic!("CFM_D_SAUCER {o}") };
+        // CFM_D_SWIRL (doc §15.92, 0 = off): the sprinkler; 1 = escapes carry
+        // the full surface velocity of the outer spin.
+        config.rough.maze_swirl = env("CFM_D_SWIRL", "0").parse().unwrap();
+        if config.rough.maze_swirl != 0.0 {
+            println!("sprinkler: escapes carry {} x the outer surface velocity", config.rough.maze_swirl);
+        }
         // CFM_D_POLAR=normal (doc §15.30): trapped releases leave along the
         // surface normal over the polar opening.
         // CFM_D_COPIES (doc §15.45): trace copies per body (1 = real ball only).

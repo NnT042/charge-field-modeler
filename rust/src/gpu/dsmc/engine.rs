@@ -1072,6 +1072,9 @@ impl DsmcEngine {
                 data[base + 3] = [q.x as f32, q.y as f32, q.z as f32, q.w as f32];
                 sb.advance(self.config.dt / 8.0);
             }
+            // Doc §15.92: keyframe 0's velocity.w = sprinkler speed (factor x
+            // the outer spin's signed equatorial surface speed; 0 = off).
+            data[b * BALLKEY_STRIDE + 2][3] = if body.lepton { 0.0 } else { (self.config.rough.maze_swirl * body.signs[3] * body.speeds[3]) as f32 };
             let lv = body.unresolved_levels();
             let th9 = body.angles[0].rem_euclid(std::f64::consts::TAU);
             data[b * BALLKEY_STRIDE + 36] = [lv.len() as f32, body.photon_radius() as f32, th9 as f32, body.rate(0) as f32];

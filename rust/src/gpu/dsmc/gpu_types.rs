@@ -568,7 +568,8 @@ pub const TALLY_LEN: usize = 3132;
 /// then (unresolved count m, photon radius, 0, 0), then 8 x (axis, signed rate
 /// in photon units) for levels 1..8 (the first m are used). The meta vec4's
 /// z, w hold the level-9 phase at the step start (mod 2 pi) and its rate
-/// (doc §15.9 swept maze). Then the body `orient` quaternion and the body's
+/// (doc §15.9 swept maze). Keyframe 0's centre-velocity w holds the sprinkler
+/// speed (doc §15.92, 0 = off). Then the body `orient` quaternion and the body's
 /// (a, x, y, z) signs.
 /// Doc §15.11: [47] = (intake open 1/0, hold steps, intake parameter,
 /// intake mode 0 ball / 1 envelope / 2 polar).
