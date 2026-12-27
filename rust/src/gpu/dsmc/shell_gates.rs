@@ -2931,6 +2931,11 @@ fn report_deuteron() {
     }
     let mut win = vec![DVec3::ZERO; n];
     let mut twin = vec![DVec3::ZERO; n];
+    // Doc §15.91: turning torque about z through the centre, summed step by step
+    // (pairing a window's mean force with its end position fakes one on a moving
+    // body), and each body's m (r x v)z at the last row, for the torque from motion.
+    let mut orb = vec![0.0f64; n];
+    let mut orb_l: Option<Vec<f64>> = None;
     // Doc §15.75 shaped contact TEST (off by default): CFM_D_SHAPE=trace makes
     // the hard contact the trace's washer (flat faces, polar hole) scaled to the
     // envelope reach, so contact impulses act off the centre line and turn the
@@ -3029,12 +3034,14 @@ fn report_deuteron() {
                 spin_out[b][a] += t.spin_out[b][a];
             }
         }
+        let cen_orb = x.iter().sum::<DVec3>() / n as f64;
         for b in 0..n {
             let dp = DVec3::new(t.sh_dp[b][0], t.sh_dp[b][1], t.sh_dp[b][2]);
             let mut j = dp - (q[b] * f_self[classes[b]]) * dt;
             if axial_only {
                 j = e * j.dot(e);
             }
+            orb[b] += (x[b] - cen_orb).cross(j).z;
             win[b] += j;
             caps[b] += t.feed[b].iter().sum::<i64>();
             if !freeze {
@@ -3311,11 +3318,22 @@ fn report_deuteron() {
                     line += &format!(" | e{b} on {}{k}: r {:.2} lat {lat:+.0}", &classes[k][..1], d.length());
                 }
             }
-            if freeze {
-                // Doc §15.79: turning drive about z through the centre, this interval.
-                let cen = x.iter().sum::<DVec3>() / n as f64;
-                let tz: Vec<String> = (0..n).map(|b| format!("{:+.0}", ((x[b] - cen).cross(win[b] / tw)).z)).collect();
+            // Doc §15.79, §15.91: field torque about z through the centre, this interval;
+            // free runs add the torque that the motion shows (the rest is contacts).
+            {
+                let tz: Vec<String> = orb.iter().map(|&o| format!("{:+.0}", o / tw)).collect();
                 line += &format!(" | orbital torque z {}", tz.join(" "));
+                if !freeze {
+                    let c = x.iter().sum::<DVec3>() / n as f64;
+                    let vc = v.iter().sum::<DVec3>() / n as f64;
+                    let l: Vec<f64> = (0..n).map(|b| m_b[b] * (x[b] - c).cross(v[b] - vc).z).collect();
+                    if let Some(l0) = &orb_l {
+                        let tm: Vec<String> = (0..n).map(|b| format!("{:+.0}", (l[b] - l0[b]) / tw)).collect();
+                        line += &format!(" from motion {}", tm.join(" "));
+                    }
+                    orb_l = Some(l);
+                }
+                orb = vec![0.0; n];
             }
             line += &format!(" | contact steps {n_contacts}");
             line += " | captures/time";

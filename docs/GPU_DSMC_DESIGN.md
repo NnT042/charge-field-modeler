@@ -7308,6 +7308,24 @@ prediction. ESTELLE tc91/q91e.sh, 16 x, 3000 tu each: one proton 0.3 off the axi
   grid. Test running: the same frozen setup turned 45 and 22.5 deg (q91_4b-d).
 - Next on ESTELLE: 64 x heavier, circling (tc91/q91f.sh).
 
+**One proton started tilted 10 deg** (q91_e2, radius 8, 16 x, 3000 tu): still closed, p-p 4.13 at the end (4.11-4.19 since t 600), still pressed in from both sides. The tilt went from 11 to 8 deg in the first
+1000 tu and then stayed at 8, with the axis pointing the same way: it neither grows nor rights itself. The other three axes stay within 1 deg. So the alpha tolerates a tilted proton but does not straighten it.
+
+**Does the direction from the grid matter to the held-still torque?** Per neutron, opening 0.45, 1200 tu each, protons at z 2:
+
+| neutrons at | seed | torque |
+|---|---|---|
+| r 1.2, 0 deg | 2 | +4.3 +/- 2.9 |
+| r 1.5, 0 deg | 2 | +11.4 +/- 3.3 |
+| r 1.8, 0 deg | 2 | +15.0 +/- 4.0 |
+| r 1.5, 22.5 deg | 2 | +10.4 +/- 3.5 |
+| r 1.5, 45 deg | 2 | +2.1 +/- 3.7 |
+| r 1.5, 45 deg | 1 | +4.7 +/- 4.0 |
+
+Lower at 45 deg, but only by 2 errors: a hint, not a finding. All six are positive, average at r 1.5 about +9 +/- 2 over directions, still against -1 +/- 2 (plus seed scatter, about 3) from the circling runs. Open.
+Hidden losses are ruled out: free runs now print the field torque summed step by step, and the torque the motion shows; for the pair they add up the same, so the contacts take nothing (cfm91, output only; the
+rest of a short run prints identically to cfm90). Running: circling against the spin seeds 2 and 3, with it seed 3 (ISABELLE queue92).
+
 ## 12. Out of scope for this step
 
 Moving or rotating bodies (atom-mode coupling), the Godot live view, >44M photons,
