@@ -7353,6 +7353,11 @@ the inward push on the protons goes to nothing, the sandwich opens. Anything tha
 **So this He4 is long-lived, not stable.** It stayed closed for about 8000 tu on a start given by hand and has nothing that renews the circling. How long it lasts goes with the body mass, which has no source here.
 Running: 64 x (tc91/q91f.sh), and starts at r 1.15 with r x v 2.1e-3 and 2.9e-3 to test the threshold directly (tc91/q91g.sh: the first should open, the second hold for its 1500 tu).
 
+**64 x heavier, circling** (q91_f1, radius 8, opening 0.45, seed 1, 6000 tu): closed throughout, p-p 4.00, no tilt, protons within 0.08 of the axis, pushed in by 40-45 all run (radius 8 units); neutrons between r 1.38 and 1.52.
+The circling's decay time is about 54500 tu against 13600 at 16 x in the same ball: 4.0 x for 4 x the mass, so 970, 13600, 54500 for 1, 16, 64 x. Loss per neutron -9.5 +/- 1.6 (first half) and -7.5 +/- 1.5 (second), so the
+circling does not keep itself going at this mass either. Limits: one seed; no at-rest run at 64 x to compare with; in 6000 tu the neutrons made just under one turn (motion is 2 x slower than at 16 x), so this is a shorter test
+than the 16 x runs, not a longer one.
+
 ## 12. Out of scope for this step
 
 Moving or rotating bodies (atom-mode coupling), the Godot live view, >44M photons,
