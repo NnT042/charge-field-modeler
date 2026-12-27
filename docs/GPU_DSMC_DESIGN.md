@@ -7461,22 +7461,23 @@ From rest the circling builds up evenly (torque +284 per neutron) but too late: 
 but at t 1440 they were still moving apart. Started circling, the protons are pressed in the whole time and come closer (3.2), but the neutrons spiral out without stopping: r 4.2 at the end. So the full push starts the circling
 and then takes the alpha apart by the neutrons.
 
-**Held-still map** (tc95/q95e.sh, k 1, protons at z 2, 600 tu each; r 3 still running):
+**Held-still map** (tc95/q95e.sh, k 1, protons at z 2, 600 tu each):
 
 | neutrons at r | sideways torque per neutron | sideways force (torque / r) | inward force on a neutron | inward push on the protons |
 |---|---|---|---|---|
 | 1.0 | +308 +/- 4 | 308 | 482 | +25 / -30 |
 | 1.5 | +565 +/- 7 | 376 | 597 | +126 / +85 |
 | 2.0 | +762 +/- 6 | 381 | 452 | +111 / +87 |
+| 3.0 | +901 +/- 11 | 300 | 107 | +98 / +63 |
 
-The sideways force hardly changes with distance, so nothing in the field ends the spin-up.
+The sideways force changes little with distance (300 to 380), so nothing in the field ends the spin-up, while the inward hold on a neutron drops to about a quarter between r 2 and 3.
 
 **The full push cannot pay for itself.** Each proton gives away 7060 of spin per unit time through its output. The photons' own spin brings in 0 (the photon spin torque line prints +0.00 and -0.03). A proton that had to earn its
 spin would slow down until what goes out equals what comes in. Mathis says there is such a balance but gives no number: spin and through-charge feed each other "up to some calculable maximum, at which point it stabilizes"
 (pole.pdf); the ambient stream supplies the spin (bottom.pdf); a nucleus "will be given spin by the charge field" (nuclear.pdf). So k = 1 with a spin held by hand overstates the lasting push, by how much is not known.
 
 **Balance estimate.** Sideways force about 380 k; drag about 8240 v (from the 16 x fading time of 13,600 tu, §15.91). They cancel at v = 0.046 k, whatever the distance. A circle at r needs mass x v^2 = inward force x r, which is
-482 at r 1, 895 at r 1.5 and 904 at r 2: it grows out to about 1.5 and is flat beyond. So a steady circle that corrects itself should exist only for r between about 1 and 1.5. For light bodies (7e6) that is v 0.0083 to 0.0113,
+482 at r 1, 895 at r 1.5, 904 at r 2 and 320 at r 3: it grows out to about 1.5, is flat to 2 and then falls. So a steady circle that corrects itself should exist only for r between about 1 and 1.5. For light bodies (7e6) that is v 0.0083 to 0.0113,
 or k about 0.18 to 0.24; for 16 x about a quarter of that.
 
 **This is tuned, not derived**: k is picked so that push and drag cancel, and the right k goes down with the body mass, which has no source. What the runs can show is whether a steady circle that corrects itself exists at all.
