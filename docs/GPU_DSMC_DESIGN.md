@@ -7367,6 +7367,21 @@ than the 16 x runs, not a longer one.
 
 As predicted from the long run. In the first one the push on the protons averaged about zero once the neutrons were near r 1.05, so it parts slowly. One seed each.
 
+**The protons do not drive the circling: three seeds each way** (queue91, queue92; radius 6, 16 x, opening 0.45, mean loss per neutron t 100-2900):
+
+| seed | with the protons' spin | against it |
+|---|---|---|
+| 1 | 26.2 | 27.1 |
+| 2 | 31.9 | 29.0 |
+| 3 | 28.4 | 29.3 |
+| mean | 28.8 | 28.5 |
+
+A drive would show as half the difference: -0.2 +/- 0.9. All six stayed closed to 3000 tu (p-p 4.00-4.02). The +9 seen on held-still neutrons does not act on a circling pair.
+
+**Is it the ambient field that turns it?** Mathis: the ambient charge field spins the nucleus up (graphene.pdf, nuclear.pdf), and wind blown through a still fan starts it turning (solidlight.pdf). Our ambient field has no
+stream, so that was missing. Frozen tests with a stream along the axis (`CFM_D_WIND`) and neutrons pitched like fan blades are running (tc91/q91h.sh, ISABELLE queue93). The stream alone, 0.1 c past upright
+neutrons (q91_h1), gives no torque: -0.4 +/- 3.5. The pitch and the stream speeds are choices, not from Mathis; he has the alpha's neutrons level with the protons (atmo2.pdf).
+
 ## 12. Out of scope for this step
 
 Moving or rotating bodies (atom-mode coupling), the Godot live view, >44M photons,
