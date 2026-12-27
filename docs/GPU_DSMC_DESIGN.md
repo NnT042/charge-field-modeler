@@ -7331,6 +7331,28 @@ rest of a short run prints identically to cfm90). Running: circling against the 
 **Opening nearest Mathis's 0.34** (q91_e3, deflect0.465, radius 8, 16 x, circling, 3000 tu): closed throughout, p-p 4.00 at the end, protons pressed in by 38-47 as at 0.45, and the circling fades about as fast
 (-11.3 +/- 0.5 against -13.1 +/- 0.7 per neutron, one seed each). So the hold does not need the opening tuned away from his number (deut.pdf).
 
+**The long run opened, at about 8200 tu; the 12500 predicted above was wrong** (q91_5, radius 6, 16 x, opening 0.45, seed 1, 15000 tu asked). p-p first above 4.05 at 6984, last below 4.05 at 7920, above 4.1 from
+8184, 5.0 at 9864, 9.4 at 11500. No body tilted; the protons stayed within 0.1 of the axis until it opened. Why the prediction missed: the pair loses a steady amount (loss about 25 per neutron throughout), not a steady
+fraction, and it opens at r x v = 2.4e-3, not at the 1.75e-3 scaled from the light run.
+
+**What does the holding: the neutrons' distance from the axis** (tc91/pushr.py, all rows of this run with p-p below 4.05; push on each proton, + = inward; the errors ignore that rows follow each other):
+
+| neutrons at r | push in | r x v, 1e-3 |
+|---|---|---|
+| 1.45-1.50 | +89 +/- 1 | 4.0 |
+| 1.35-1.40 | +88 +/- 1 | 3.7 |
+| 1.25-1.30 | +79 +/- 2 | 3.3 |
+| 1.15-1.20 | +62 +/- 3 | 2.8 |
+| 1.10-1.15 | +43 +/- 4 | 2.8 |
+| 1.05-1.10 | +12 +/- 6 | 2.7 |
+| 1.00-1.05 | -25 +/- 10 | 2.5 |
+
+The push turns outward near r 1.05, just outside touching (r 1). It agrees with the frozen map (§15.89, where + is outward: -92 at r 1.5, +9 to +14 at r 1). So the chain is: drag slows the circling, the neutrons sink towards the axis,
+the inward push on the protons goes to nothing, the sandwich opens. Anything that keeps the neutrons beyond about r 1.1 should keep it closed; circling is the only thing found that does.
+
+**So this He4 is long-lived, not stable.** It stayed closed for about 8000 tu on a start given by hand and has nothing that renews the circling. How long it lasts goes with the body mass, which has no source here.
+Running: 64 x (tc91/q91f.sh), and starts at r 1.15 with r x v 2.1e-3 and 2.9e-3 to test the threshold directly (tc91/q91g.sh: the first should open, the second hold for its 1500 tu).
+
 ## 12. Out of scope for this step
 
 Moving or rotating bodies (atom-mode coupling), the Godot live view, >44M photons,
