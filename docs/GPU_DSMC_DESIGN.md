@@ -7328,6 +7328,9 @@ Lower at 45 deg, but only by 2 errors: a hint, not a finding. All six are positi
 Hidden losses are ruled out: free runs now print the field torque summed step by step, and the torque the motion shows; for the pair they add up the same, so the contacts take nothing (cfm91, output only; the
 rest of a short run prints identically to cfm90). Running: circling against the spin seeds 2 and 3, with it seed 3 (ISABELLE queue92).
 
+**Opening nearest Mathis's 0.34** (q91_e3, deflect0.465, radius 8, 16 x, circling, 3000 tu): closed throughout, p-p 4.00 at the end, protons pressed in by 38-47 as at 0.45, and the circling fades about as fast
+(-11.3 +/- 0.5 against -13.1 +/- 0.7 per neutron, one seed each). So the hold does not need the opening tuned away from his number (deut.pdf).
+
 ## 12. Out of scope for this step
 
 Moving or rotating bodies (atom-mode coupling), the Godot live view, >44M photons,
