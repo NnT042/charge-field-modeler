@@ -7299,6 +7299,15 @@ real recycling drag is far weaker still (§15.89). This is an estimate from two 
 **Running.** ISABELLE queue91: circling the opposite way (if the protons drive, it must fade faster), long frozen averages of the drive torque at r 1.2, 1.5, 1.8 (seed 2), and the 16 x run to 15000 tu for the
 prediction. ESTELLE tc91/q91e.sh, 16 x, 3000 tu each: one proton 0.3 off the axis, one proton tilted 10 deg, and the opening nearest Mathis's 0.34 (deflect0.465).
 
+**First follow-ups (2026-12-27).**
+- *One proton started 0.3 off the axis* (q91_e1, radius 8, 16 x): still closed at 3000 tu, p-p 4.00; the protons end 0.03 and 0.15 off, axes within 1 deg. An uneven start is pulled in, not blown up.
+- *Circling against the proton spin* (q91_1, radius 6, 16 x) holds just as well (p-p 4.02 at 2880) and fades at the same rate. Mean torque per neutron over t 100-2900 (tc91/drive.py): -26.2 and -31.9 with the spin
+  (seeds 1, 2), +27.1 against it. A drive of +11 should give about -16 and +38 around the same drag. Half the sum is -1 +/- 2: **while circling, no drive by the protons is seen.** The estimate above of a
+  balance near 200 x the light mass is withdrawn.
+- *Held still*, neutrons at r 1.5 on the x axis, seed 2, 1200 tu: +11.4 +/- 3.3 (seed 1: +13 +/- 7). So the torque is there when held on the grid axis and not over a circle. Suspect: it depends on the direction from the
+  grid. Test running: the same frozen setup turned 45 and 22.5 deg (q91_4b-d).
+- Next on ESTELLE: 64 x heavier, circling (tc91/q91f.sh).
+
 ## 12. Out of scope for this step
 
 Moving or rotating bodies (atom-mode coupling), the Godot live view, >44M photons,
