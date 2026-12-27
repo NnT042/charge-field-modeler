@@ -7276,6 +7276,7 @@ Repeats of §15.89 with the exact turning rule (cfm90), opening 0.45 unless stat
 | q90_r2 seed 1 | 8 | 1 x | circling, r 1.5 | **832** | 4.25 at 952 |
 | q90_2 seed 1 | 6 | 16 x | at rest, r 1 | 792 | 8.6 at 2952 |
 | q90_1 seed 1 | 6 | 16 x | circling, r 1.5 | **never in 6000** | 4.01 |
+| q90_3 seed 2 | 6 | 16 x | circling, r 1.5 | **never in 6000** | 4.01 |
 | q90_r5 seed 1 | 8 | 16 x | circling, r 1.5 | **never in 6000** | 4.04 |
 
 (Time runs 4 x slower for the 16 x heavier bodies: 6000 tu there = 1500 of the light runs, against 200 for the at-rest one to open. The neutrons made about 1.8 turns.)
@@ -7285,7 +7286,7 @@ Repeats of §15.89 with the exact turning rule (cfm90), opening 0.45 unless stat
   (radius 8), cancelled by the contacts: the protons are pressed on the neutrons all the time. The light 0.40 run got +50 to +250 of its parting speed from contacts, the rest from the field.
 - The heavy at-rest run also shows the fix works: the unexplained part was +480 in the circling run with the old rule (§15.90).
 
-**The circling still dies.** It loses angular momentum with a time constant of 14900 (radius 6) and 13600 tu (radius 8), against 970 for the light bodies: 14-15 x, so the drag time goes with the mass as expected (tc91/decay.py).
+**The circling still dies.** It loses angular momentum with a time constant of 14900 and 13400 (radius 6, two seeds) and 13600 tu (radius 8), against 970 for the light bodies: 14-15 x, so the drag time goes with the mass as expected (tc91/decay.py).
 The loss is 26-28 (radius 6 units) per neutron. The radius breathes between 1.5 and 1.1 and drifts in. The light run opened when r^2 x rate had fallen to about 7e-3, which is 1.75e-3 at 16 x; from 2.83e-3 at 5664
 that comes at about **12500 tu**: a prediction to test.
 
@@ -7293,7 +7294,7 @@ that comes at about **12500 tu**: a prediction to test.
 at 16 x. The drag torque goes as the circling speed, so as 1/sqrt(mass): drive and drag would balance near 200 x the light mass (1.4e9). Above that the circling would keep itself going, or even widen. The
 real recycling drag is far weaker still (§15.89). This is an estimate from two rough numbers, not a result.
 
-**Limits.** The circling was put in by hand at the start; nothing here shows how it begins. One seed per ball size so far (seed 2, q90_3, was still closed at 4896, p-p 4.01). Starts were symmetric. The body mass has no source.
+**Limits.** The circling was put in by hand at the start; nothing here shows how it begins. Two seeds in the radius 6 ball, one in the radius 8 ball. Starts were symmetric. The body mass has no source.
 
 **Running.** ISABELLE queue91: circling the opposite way (if the protons drive, it must fade faster), long frozen averages of the drive torque at r 1.2, 1.5, 1.8 (seed 2), and the 16 x run to 15000 tu for the
 prediction. ESTELLE tc91/q91e.sh, 16 x, 3000 tu each: one proton 0.3 off the axis, one proton tilted 10 deg, and the opening nearest Mathis's 0.34 (deflect0.465).
