@@ -7408,6 +7408,12 @@ Three reasons it does not solve the fading (worked out, not run):
 light bodies, far below what these runs can measure (+/- 1). So whether a real alpha keeps circling cannot be decided at the masses we can run. This is an extrapolation from masses of 1-64 x.
 Running: at rest 64 x (tc91/q91i.sh, the missing comparison) and a second long run, opening 0.465, seed 2, 12000 tu (ISABELLE queue94).
 
+**Missing mechanic: the protons' output carries no swirl** (found 2026-12-27 from the user's question whether the protons can really spin above and below neutrons that sit still). With the release rule in use since §15.29
+(`MazeSpeed::EjectSurface`, dsmc_move.wgsl `maze_contact`) a photon leaves the proton straight out from the surface: `v_out = out_w`. The surface's own motion, the `cross(om, ..)` term of the older rule, is dropped. The spin of
+the body is also a fixed number; the field's torque along its axis is recorded but not applied. So a proton does not push the neutrons round, whatever its spin, and the results "the protons do not drive the
+circling" and "nothing renews it" hold **only for this release rule**. Mathis has the opposite: "The equatorial charge is released by the protons on their own equators like a spinning lawn sprinkler" (graphene.pdf).
+To test: give escapes a sideways part along the spin (size needs a source), torque on held neutrons first, then free from rest. Not built yet.
+
 ## 12. Out of scope for this step
 
 Moving or rotating bodies (atom-mode coupling), the Godot live view, >44M photons,
