@@ -7308,8 +7308,10 @@ prediction. ESTELLE tc91/q91e.sh, 16 x, 3000 tu each: one proton 0.3 off the axi
   grid. Test running: the same frozen setup turned 45 and 22.5 deg (q91_4b-d).
 - Next on ESTELLE: 64 x heavier, circling (tc91/q91f.sh).
 
-**One proton started tilted 10 deg** (q91_e2, radius 8, 16 x, 3000 tu): still closed, p-p 4.13 at the end (4.11-4.19 since t 600), still pressed in from both sides. The tilt went from 11 to 8 deg in the first
-1000 tu and then stayed at 8, with the axis pointing the same way: it neither grows nor rights itself. The other three axes stay within 1 deg. So the alpha tolerates a tilted proton but does not straighten it.
+**One proton started tilted 10 deg** (q91_e2, radius 8, 16 x, 3000 tu): still closed, p-p 4.13 at the end (4.11-4.19 since t 600), still pressed in from both sides. The axis did not move:
+10 deg tilted the whole time, pointing the same way (an "11 to 8 deg" in the first summary was rounding of the logged 2-decimal axis; late.py now uses the sideways part). Nor could it: the torques of about 10 on
+a spin of 5.95e6 turn it by 0.3 deg in 3000 tu. So the run shows that the alpha stays closed with a proton held tilted by its own spin, and says nothing about whether the field rights a tilt. The "axes within 1 deg"
+of the other heavy runs is the same stiffness, not a restoring force.
 
 **Does the direction from the grid matter to the held-still torque?** Per neutron, opening 0.45, 1200 tu each, protons at z 2:
 
