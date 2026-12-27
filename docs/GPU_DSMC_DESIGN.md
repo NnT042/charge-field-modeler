@@ -7445,6 +7445,45 @@ The torque is steady at about +240 per neutron, with the proton spin. r x v pass
 neutrons only left the axis from t 280. After that the field pushed the lower proton in and the upper one hardly, too weakly to bring them back within the run. The neutrons went on spiralling out and were at r 1.6 and still
 speeding up at the end. Held still, the torque at r 1.5 is larger than at r 1 (about +580, first five blocks), so moving out does not end it. One seed; the 16 x runs, one of them already circling, are still going.
 
+**16 x free runs: from rest it opens, already circling it stays shut but the neutrons leave** (q95_2, q95_3, radius 6, opening 0.465, k 1, seed 1, 1500 tu each):
+
+| run | t | neutrons at r | r x v, 1e-3 | push in on the protons (mean) | p-p |
+|---|---|---|---|---|---|
+| from rest | 480 | 1.00 | 1.3 | -25 | 4.03 |
+| | 768 | 1.00 | 2.1 | -33 | 4.10 |
+| | 1056 | 1.06 | 2.8 | -31 | 4.25 |
+| | 1344 | 1.25 | 3.5 | +51 | 4.39 |
+| circling, r 1.5 | 480 | 1.7 | 6.5 | +109 | 4.00 |
+| | 960 | 2.6 | 9.6 | +94 | 3.79 |
+| | 1440 | 4.2 | - | about +110 | 3.20 |
+
+From rest the circling builds up evenly (torque +284 per neutron) but too late: the protons are already 4.10 apart when the neutrons leave the axis. Once the neutrons pass r 1.1 the push on the protons turns inward, as in §15.91,
+but at t 1440 they were still moving apart. Started circling, the protons are pressed in the whole time and come closer (3.2), but the neutrons spiral out without stopping: r 4.2 at the end. So the full push starts the circling
+and then takes the alpha apart by the neutrons.
+
+**Held-still map** (tc95/q95e.sh, k 1, protons at z 2, 600 tu each; r 3 still running):
+
+| neutrons at r | sideways torque per neutron | sideways force (torque / r) | inward force on a neutron | inward push on the protons |
+|---|---|---|---|---|
+| 1.0 | +308 +/- 4 | 308 | 482 | +25 / -30 |
+| 1.5 | +565 +/- 7 | 376 | 597 | +126 / +85 |
+| 2.0 | +762 +/- 6 | 381 | 452 | +111 / +87 |
+
+The sideways force hardly changes with distance, so nothing in the field ends the spin-up.
+
+**The full push cannot pay for itself.** Each proton gives away 7060 of spin per unit time through its output. The photons' own spin brings in 0 (the photon spin torque line prints +0.00 and -0.03). A proton that had to earn its
+spin would slow down until what goes out equals what comes in. Mathis says there is such a balance but gives no number: spin and through-charge feed each other "up to some calculable maximum, at which point it stabilizes"
+(pole.pdf); the ambient stream supplies the spin (bottom.pdf); a nucleus "will be given spin by the charge field" (nuclear.pdf). So k = 1 with a spin held by hand overstates the lasting push, by how much is not known.
+
+**Balance estimate.** Sideways force about 380 k; drag about 8240 v (from the 16 x fading time of 13,600 tu, §15.91). They cancel at v = 0.046 k, whatever the distance. A circle at r needs mass x v^2 = inward force x r, which is
+482 at r 1, 895 at r 1.5 and 904 at r 2: it grows out to about 1.5 and is flat beyond. So a steady circle that corrects itself should exist only for r between about 1 and 1.5. For light bodies (7e6) that is v 0.0083 to 0.0113,
+or k about 0.18 to 0.24; for 16 x about a quarter of that.
+
+**This is tuned, not derived**: k is picked so that push and drag cancel, and the right k goes down with the body mass, which has no source. What the runs can show is whether a steady circle that corrects itself exists at all.
+
+Running (cfm92, light, opening 0.465, circling start r 1.3, v 0.0101, 3000 tu = 3 fading times). Expected before the runs: ISABELLE queue96, k 0.21 seeds 1 and 2 (settles), k 0.10 (fades and opens), k 0.35 (spirals out); ESTELLE
+tc96/q96e.sh, radius 8, k 0.26 (just too strong), 0.16 (just too weak), 0 (fades and opens).
+
 ## 12. Out of scope for this step
 
 Moving or rotating bodies (atom-mode coupling), the Godot live view, >44M photons,
