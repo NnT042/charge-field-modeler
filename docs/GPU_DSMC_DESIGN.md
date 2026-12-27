@@ -7431,6 +7431,20 @@ spin up, "about twice as strong" at the south (bottom.pdf); that is not modelled
 Running (cfm92, opening 0.465, k = 1): ISABELLE queue95, free, light from rest, 16 x from rest, 16 x circling; ESTELLE tc95/q95e.sh, held-still map with neutrons at r 1, 1.5, 2, 3. The old-rule runs q94_1 and q91_i1
 were stopped for these.
 
+**First free run: the circling starts by itself, and does not stop growing** (q95_1, radius 6, light bodies, opening 0.465, k 1, seed 1, neutrons started at rest at r 1, 500 tu):
+
+| t | neutrons at r | r x v, 1e-3 | p-p |
+|---|---|---|---|
+| 80 | 1.00 | 3.4 | 4.02 |
+| 179 | 1.00 | 7.1 | 4.09 |
+| 279 | 1.04 | 10.2 | 4.29 |
+| 378 | 1.23 | 13.2 | 4.61 |
+| 498 | 1.64 | - | 5.05 |
+
+The torque is steady at about +240 per neutron, with the proton spin. r x v passes 7e-3, where the light circling run of §15.91 opened, at t 180, but by then the protons had started to part (4.1 at about t 180), and the
+neutrons only left the axis from t 280. After that the field pushed the lower proton in and the upper one hardly, too weakly to bring them back within the run. The neutrons went on spiralling out and were at r 1.6 and still
+speeding up at the end. Held still, the torque at r 1.5 is larger than at r 1 (about +580, first five blocks), so moving out does not end it. One seed; the 16 x runs, one of them already circling, are still going.
+
 ## 12. Out of scope for this step
 
 Moving or rotating bodies (atom-mode coupling), the Godot live view, >44M photons,
