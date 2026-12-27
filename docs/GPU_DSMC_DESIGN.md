@@ -7264,6 +7264,40 @@ needs the neutrons inside r 2. (In the frozen map of §15.89 the row z 1.5 with 
 Running with the fix (cfm90): ESTELLE tc90/q90r.sh (radius 8): at rest 0.45 seeds 1 and 2, at rest 0.40, circling r 1.5, circling 16 x heavier. ISABELLE queue90 (radius 6, 16 x heavier): circling seeds 1
 and 2, at rest.
 
+### 15.91 With the turning fixed, circling neutrons hold the free sandwich together for as long as they circle (2026-12-26)
+
+Repeats of §15.89 with the exact turning rule (cfm90), opening 0.45 unless stated, trace contacts, no imposed rule on the neutrons except the starting speed.
+
+| run | ball | body mass | neutrons start | p-p passes 4.1 at | p-p at the end |
+|---|---|---|---|---|---|
+| q90_r1 seed 1 | 8 | 1 x | at rest, r 1 | 281 | 9.0 at 952 |
+| q90_r4 seed 2 | 8 | 1 x | at rest, r 1 | 240 | 11.6 at 952 |
+| q90_r3 seed 1, opening 0.40 | 8 | 1 x | at rest, r 1 | 381 | 6.1 at 952 |
+| q90_r2 seed 1 | 8 | 1 x | circling, r 1.5 | **832** | 4.25 at 952 |
+| q90_2 seed 1 | 6 | 16 x | at rest, r 1 | 792 | 8.6 at 2952 |
+| q90_1 seed 1 | 6 | 16 x | circling, r 1.5 | **never in 6000** | 4.01 |
+| q90_r5 seed 1 | 8 | 16 x | circling, r 1.5 | **never in 6000** | 4.04 |
+
+(Time runs 4 x slower for the 16 x heavier bodies: 6000 tu there = 1500 of the light runs, against 200 for the at-rest one to open. The neutrons made about 1.8 turns.)
+
+- **This is the first free He4 sandwich to stay together for a whole long run.** Both ball sizes agree. Body axes stay within 1 deg, protons within 0.14 of the axis, neutrons level with the middle (z 0.01).
+- **Why, by the bookkeeping** (kicks.py). At rest, 16 x: speed of parting +503, field +501, everything else +1 (1e-5 c): the field alone opens it, as the push map said. Circling: field -818 (radius 6) and -863
+  (radius 8), cancelled by the contacts: the protons are pressed on the neutrons all the time. The light 0.40 run got +50 to +250 of its parting speed from contacts, the rest from the field.
+- The heavy at-rest run also shows the fix works: the unexplained part was +480 in the circling run with the old rule (§15.90).
+
+**The circling still dies.** It loses angular momentum with a time constant of 14900 (radius 6) and 13600 tu (radius 8), against 970 for the light bodies: 14-15 x, so the drag time goes with the mass as expected (tc91/decay.py).
+The loss is 26-28 (radius 6 units) per neutron. The radius breathes between 1.5 and 1.1 and drifts in. The light run opened when r^2 x rate had fallen to about 7e-3, which is 1.75e-3 at 16 x; from 2.83e-3 at 5664
+that comes at about **12500 tu**: a prediction to test.
+
+**Do the protons drive it?** The at-rest runs do start turning, always the same way as the protons (+21, +17, +23, +3 deg), which fits a drive of about 10 per neutron, as measured frozen (+9 to +20). Against a loss of 26 that is not enough
+at 16 x. The drag torque goes as the circling speed, so as 1/sqrt(mass): drive and drag would balance near 200 x the light mass (1.4e9). Above that the circling would keep itself going, or even widen. The
+real recycling drag is far weaker still (§15.89). This is an estimate from two rough numbers, not a result.
+
+**Limits.** The circling was put in by hand at the start; nothing here shows how it begins. One seed per ball size so far (seed 2, q90_3, was still closed at 4896, p-p 4.01). Starts were symmetric. The body mass has no source.
+
+**Running.** ISABELLE queue91: circling the opposite way (if the protons drive, it must fade faster), long frozen averages of the drive torque at r 1.2, 1.5, 1.8 (seed 2), and the 16 x run to 15000 tu for the
+prediction. ESTELLE tc91/q91e.sh, 16 x, 3000 tu each: one proton 0.3 off the axis, one proton tilted 10 deg, and the opening nearest Mathis's 0.34 (deflect0.465).
+
 ## 12. Out of scope for this step
 
 Moving or rotating bodies (atom-mode coupling), the Godot live view, >44M photons,
