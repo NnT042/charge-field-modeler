@@ -7382,6 +7382,32 @@ A drive would show as half the difference: -0.2 +/- 0.9. All six stayed closed t
 stream, so that was missing. Frozen tests with a stream along the axis (`CFM_D_WIND`) and neutrons pitched like fan blades are running (tc91/q91h.sh, ISABELLE queue93). The stream alone, 0.1 c past upright
 neutrons (q91_h1), gives no torque: -0.4 +/- 3.5. The pitch and the stream speeds are choices, not from Mathis; he has the alpha's neutrons level with the protons (atmo2.pdf).
 
+**Fan test: a stream does push pitched neutrons round, but that cannot keep spinning neutrons circling** (frozen, radius 6, neutrons at r 1.5, opening 0.465, 1200 tu each; torque about the axis per neutron):
+
+| pitch | stream along z, c | seed | torque | run |
+|---|---|---|---|---|
+| 0 | +0.1 | 1 | -0.4 +/- 3.5 | q91_h1 |
+| 30 deg | 0 | 1 | -0.1 +/- 3.6 | q91_h2 |
+| 30 deg | +0.1 | 1 | -402.5 +/- 3.2 | q91_h3 |
+| 30 deg | +0.02 | 1 | -78.9 +/- 3.8 | q91_h4 |
+| 30 deg | +0.02 | 2 | -75.4 +/- 3.5 | q93_1 |
+| 30 deg | -0.02 | 1 | +69.6 +/- 3.4 | q93_2 |
+| -30 deg | +0.02 | 1 | +80.7 +/- 3.6 | q93_3 |
+| 10 deg | +0.1 | 1 | -153.8 +/- 2.8 | q93_4 |
+
+It needs both pitch and stream, reverses with either, and goes as the stream speed (about 4000 per c at 30 deg) and as sin x cos of the pitch (10 deg predicted 159). Against the drag of about 28 a stream of 0.007 c would do.
+Three reasons it does not solve the fading (worked out, not run):
+
+- **The pitch does not go round with the neutron.** Its own spin holds its axis fixed in space, so half a turn later the same axis is pitched the other way and the push is reversed: zero over a full turn. To carry the pitch
+  round the axis must turn once per circle, which takes a torque of about spin x rate x sin(pitch) = 1.4e7 x 1.9e-3 x 0.5 = 1.3e4 at 16 x; the field gives 14-30.
+- **The stream carries the alpha off.** At 0.02 c the four bodies feel about 900 along z together, enough to bring a free 16 x alpha to the stream's speed in about 10000 tu, as fast as the circling fades.
+- **It pulls at the sandwich.** At 0.02 c the neutrons are pushed harder (+306) than the lower proton (+259), which then lags. Equal near 0.014 c, so only weaker streams leave it closed.
+
+**Where this leaves the He4.** Nothing found renews the circling: not the protons, not a stream. How much that matters depends on the mass. Scaling the drag time up to Mathis's recycling rate (19 x its mass per second, fine3.pdf;
+1/19 s) makes the bodies about 1.4e17 x the light ones, and with the circling period going as sqrt(mass) the pair would make about 1e9 turns before fading. The drive needed goes as 1/sqrt(mass), 4e8 x less than for
+light bodies, far below what these runs can measure (+/- 1). So whether a real alpha keeps circling cannot be decided at the masses we can run. This is an extrapolation from masses of 1-64 x.
+Running: at rest 64 x (tc91/q91i.sh, the missing comparison) and a second long run, opening 0.465, seed 2, 12000 tu (ISABELLE queue94).
+
 ## 12. Out of scope for this step
 
 Moving or rotating bodies (atom-mode coupling), the Godot live view, >44M photons,
