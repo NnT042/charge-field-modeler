@@ -7358,6 +7358,15 @@ The circling's decay time is about 54500 tu against 13600 at 16 x in the same ba
 circling does not keep itself going at this mass either. Limits: one seed; no at-rest run at 64 x to compare with; in 6000 tu the neutrons made just under one turn (motion is 2 x slower than at 16 x), so this is a shorter test
 than the 16 x runs, not a longer one.
 
+**The threshold tested directly** (tc91/q91g.sh, radius 8, 16 x, opening 0.465, seed 1, 1500 tu, neutrons started at r 1.15; the outcomes were written down before the runs):
+
+| started with r x v | neutrons at r | outcome |
+|---|---|---|
+| 2.1e-3 | sank to 1.03 by t 400 | **opened**: p-p above 4.05 from 552, 4.1 from 648, 4.5 at 1464 |
+| 2.9e-3 | 1.10-1.18 | **closed throughout**, p-p 4.00, r x v 2.69e-3 left at the end |
+
+As predicted from the long run. In the first one the push on the protons averaged about zero once the neutrons were near r 1.05, so it parts slowly. One seed each.
+
 ## 12. Out of scope for this step
 
 Moving or rotating bodies (atom-mode coupling), the Godot live view, >44M photons,
