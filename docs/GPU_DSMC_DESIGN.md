@@ -7608,6 +7608,16 @@ somewhere real, such as the charge field between the bodies.
 
 The bounces grow here too, and the circle shrinks slowly (r x v 16 to 12.4e-3), so the push fades with it. A wider circle buys time by starting further from the r 1.1 edge; it does not stop either drift. One seed, and not the same seed as the r 1.3 run to 6000 tu.
 
+**With the wider circle the press survives a sideways slip** (tc99/q99e.sh, frozen, k 0.21, seed 1, protons shifted 0.4 opposite ways; push in = mean of the two protons):
+
+| neutrons at r | unshifted | shifted towards the neutrons (x) | shifted across (y) | mean of x and y | sideways pull back per unit (x, y) |
+|---|---|---|---|---|---|
+| 1.3 | +80 | -52 | +75 | +11 | 122, 96 |
+| 1.6 | +92 | +65 | +82 | +74 | 51, 89 |
+
+At r 1.3 a shift of 0.4 brings a proton's axis to 0.9 from a neutron, at r 1.6 to 1.2: the rule of about 1.1 (§15.91) holds counted from each proton's axis. So the wider circle keeps four fifths of its press where the narrow one loses nearly all of it, though it pulls
+the protons back sideways more weakly. That is a reason for q99_1 to last longer. It does nothing about the growing bounces.
+
 ## 12. Out of scope for this step
 
 Moving or rotating bodies (atom-mode coupling), the Godot live view, >44M photons,
