@@ -7539,6 +7539,38 @@ How strongly a real alpha is jostled depends on the number of photons in the spa
 Running: ESTELLE tc98/q98e.sh (frozen, protons shifted 0.4, both modes, along and across the neutron line), then q98f.sh (16 x at radius 8, 6000 tu, two seeds). ISABELLE after queue97, queue98: light alphas with 1.725 x the photons (radius
 5, n_a 13800, bodies scaled by the same factor so only the noise changes), two seeds, and the usual setting for 6000 tu. If jostling is the cause the denser ones last clearly longer.
 
+**Held off the axis: the pull back is real, and the press between the protons is lost** (tc98/q98e.sh, frozen, light setting at radius 6, k 0.21, neutrons at r 1.3 on x, protons 0.4 off, 600 tu each, seed 1; tc98/spring.py):
+
+| protons shifted | direction | force back per unit of shift | push in on the lower / upper proton |
+|---|---|---|---|
+| opposite ways | towards the neutrons (x) | -122 | -49 / -56 (outward) |
+| opposite ways | across (y) | -96 | +91 / +59 |
+| same way | towards the neutrons (x) | -162 | -19 / -26 (outward) |
+| same way | across (y) | -361 | +100 / +72 |
+
+Errors about +/-7 (opposite) and +/-12 (same), from the 50 tu blocks of the x force. Averaged over x and y: -109 opposite and -262 same, against -106 to -118 and -251 to -359 in the free runs at radius 6. So the pull back read from the free runs is confirmed.
+
+New here: a proton that moves towards a neutron is pushed outward along the axis. Averaged over the two directions the push in is about +11 for opposite shifts of 0.4. Unshifted it was about +105 with the neutrons at r 1.5 and k 1; the like-for-like case
+(r 1.3, k 0.21) is queued. So a sideways shift of about 0.4 leaves nothing to hold the protons together, which fits the light runs passing 4.1 with shifts near 0.3. It is the same rule as before (§15.91, the press needs the
+neutrons beyond r about 1.1), counted from each proton's own axis.
+
+**Jostling explains the usual wander, not the large ones** (tc98/jostle.py; expected from the measured noise, pull and drag, no fitting; opposite shift, rms):
+
+| run | expected | seen early (to 900 tu) | seen later, while closed |
+|---|---|---|---|
+| light, radius 6, seeds 1, 2 | 0.05 | 0.05, 0.03 | 0.03 then 0.12; 0.07 then 0.06 |
+| 16 x, radius 6 | 0.03 | 0.01 | 0.03 then 0.05 |
+| light, radius 8, seeds 1, 2 | 0.07 | 0.10, 0.06 | 0.22; 0.12 |
+
+The size and the dependence on photon count come out about right, but the runs that open reach 0.2 to 0.3, about 3 times the expected rms, which random jostling alone should almost never do. So something else makes a shift grow. Not included in the estimate: the
+contacts between protons and neutrons (absent in frozen runs), tilts of the axes, and any weakening of the pull at larger shifts. Which one it is has not been tested.
+
+**Started above the balance** (q97_3, r x v 16e-3, neutrons at r 1.45, k 0.21, light, radius 6, seed 1): closed all 3000 tu, push in +78 to +95 almost throughout, r x v drifting slowly down (16.3 to 15.1e-3). The low start ended open: past 5.0 at t 1584.
+So starts at 13 and 16 both stay near where they began and the 10.2 one opens: a band of circles that work, with little self-correction. This run too was loosening at the end (p-p up to 4.10, opposite shift up to 0.2).
+
+Running or queued: ESTELLE tc98/q98f.sh as above, then tc99/q99e.sh (frozen: neutrons at r 1.6, protons shifted 0.4 opposite ways along x and y, and unshifted at r 1.6 and 1.3). If the wider circle keeps the press when the protons are off the
+axis, it should outlast r 1.3. ISABELLE after queue98, queue99: the wider start for 6000 tu, seed 2.
+
 ## 12. Out of scope for this step
 
 Moving or rotating bodies (atom-mode coupling), the Godot live view, >44M photons,
