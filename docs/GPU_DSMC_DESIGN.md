@@ -7618,6 +7618,27 @@ The bounces grow here too, and the circle shrinks slowly (r x v 16 to 12.4e-3), 
 At r 1.3 a shift of 0.4 brings a proton's axis to 0.9 from a neutron, at r 1.6 to 1.2: the rule of about 1.1 (§15.91) holds counted from each proton's axis. So the wider circle keeps four fifths of its press where the narrow one loses nearly all of it, though it pulls
 the protons back sideways more weakly. That is a reason for q99_1 to last longer. It does nothing about the growing bounces.
 
+**Softer contacts stop the growing bounces; one of the runs opens anyway, sideways** (tc100, light, k 0.21, r 1.3, contacts give back half the closing speed; bouncy runs for comparison):
+
+| run | p-p past 4.1 at | contact steps, first 600 tu to last block | opposite shift, largest listed while closed |
+|---|---|---|---|
+| radius 6, seed 1, soft | never (6000 tu) | 1335 to 627 | 0.21 |
+| radius 6, seed 1, bouncy (q98_2) | 2808 | falling to a few | 0.18 |
+| radius 6, seed 2, soft | never (6000 tu; highest just under 4.1) | 1025 to 467 | 0.27 |
+| radius 8, seed 1, soft | **1632** | 465 to 270 (at 1800) | 0.23 to 0.28 |
+| radius 8, seed 1, bouncy (q97_e) | 1776 | 92 to 33 | 0.27 |
+| radius 8, seed 2, soft | not by 3120 (still running) | 659 to 644 | 0.14 |
+| radius 8, seed 2, bouncy (q97_e) | 1872 | 106 to 29 | 0.16 |
+
+The written prediction was that all four stay near 4.01 and clearly outlast the bouncy ones. It holds for both radius 6 runs and so far for radius 8 seed 2, and fails for radius 8 seed 1. In that run the bounces did not grow (p-p 4.02 to 4.04 to t 1500), but the
+protons slid opposite ways, steadily, 0.09 at 1150 to 0.27 at 1560. One proton's axis came within 0.77 of a neutron, the push in went from about +25 to -17, and p-p then left. That is the r ~1.1 rule again.
+
+So there are two ways out: growing bounces (removed here) and a sideways slip (not removed). The slip does not need the bounces. The sideways wander also grows slowly in the closed radius 6 runs (same way 0.02 to 0.3-0.5, opposite 0.04 to 0.2), so they are not shown to hold for ever either.
+Radius 8 has fewer photons for the same push and may slip more easily; one seed does not show it. The circle itself stayed put (r x v 13.1e-3 throughout at radius 6).
+
+Next: the wider circle, which keeps its press through a 0.4 slip, together with soft contacts. ISABELLE queue101 (radius 6, seeds 2, 1, 12000 tu), ESTELLE tc101/q101e.sh (radius 8, soft seeds 1, 2, then bouncy seed 1 as the comparison, 6000 tu). Expected if these are the only two ways
+out: closed throughout. Soft contacts remain a test only (hof.pdf: elastic).
+
 ## 12. Out of scope for this step
 
 Moving or rotating bodies (atom-mode coupling), the Godot live view, >44M photons,
