@@ -7485,6 +7485,27 @@ or k about 0.18 to 0.24; for 16 x about a quarter of that.
 Running (cfm92, light, opening 0.465, circling start r 1.3, v 0.0101, 3000 tu = 3 fading times). Expected before the runs: ISABELLE queue96, k 0.21 seeds 1 and 2 (settles), k 0.10 (fades and opens), k 0.35 (spirals out); ESTELLE
 tc96/q96e.sh, radius 8, k 0.26 (just too strong), 0.16 (just too weak), 0 (fades and opens).
 
+**Balance runs: as expected, a push of 0.21 holds and pushes either side do not** (q96, light bodies, opening 0.465, circling start r 1.3, 3000 tu; the range 0.18 to 0.24 was written down before the runs):
+
+| push k | PC, seed | expected | seen |
+|---|---|---|---|
+| 0.10 | ISABELLE, 1 | fades, opens | faded; protons past 4.1 at t 792, 5.0 at 1056 |
+| 0.16 | ESTELLE, 1 | fades, opens | faded more slowly; past 4.1 at t 1224, 5.0 at 1608 (run not finished) |
+| 0.21 | ISABELLE, 1 | settles | closed all 3000 tu, neutrons at r 1.23 to 1.31, but looser at the end: p-p 4.14 from t 2850 |
+| 0.21 | ISABELLE, 2 | settles | closed all 3000 tu, neutrons at r 1.20 to 1.27, p-p 4.03 at the end |
+| 0.26 | ESTELLE, 1 | spirals out | neutrons at r 2 by t 2000, 4 by 2450 |
+| 0.35 | ISABELLE, 1 | spirals out | neutrons at r 2 by t 750, 3.2 by 1030 |
+
+At 0.21 the neutrons keep a speed of 0.0100 to 0.0105 (estimate 0.0097) and the protons stay pressed in at +60 to +80. Without any push the circling of light bodies fades by a factor of about 20 in this time. These are the first free
+light He4 runs to stay closed for 3000 tu.
+
+**What this does not show.** (1) r x v still drifts down a little (13.3 to 12.7e-3 and 13.1 to 12.2e-3), so whether it has levelled off is open. (2) In seed 1 the protons had wandered 0.2 off the axis by the end and stood
+at 4.14; it was not opening further when the run stopped, but nothing shows it would close. (3) All runs began near the balance, so a return from outside has not been seen. (4) k is still tuned; 0.16 is too weak and
+0.26 too strong, so in a real alpha the push would have to set itself.
+
+Running: ISABELLE queue97: 16 x at the matching push 0.0525 (a quarter), 6000 tu, seeds 1 and 2; light at 0.21 started below (r x v 10.2e-3) and above (16e-3) the balance, 3000 tu. If the circle corrects itself both come to about
+12.5e-3. ESTELLE tc97/q97e.sh: light at 0.21, 6000 tu, seeds 1 and 2.
+
 ## 12. Out of scope for this step
 
 Moving or rotating bodies (atom-mode coupling), the Godot live view, >44M photons,

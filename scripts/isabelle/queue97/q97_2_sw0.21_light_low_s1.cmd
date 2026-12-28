@@ -1,0 +1,47 @@
+@echo off
+rem minutes=70
+rem doc 15.92 off-balance start below: r 1.1, r x v 10.2e-3, does it climb back to about 12.5, 3000 tu
+set CFM_PAUSE_FILE=C:\cfm\pause\cfm_pause
+set CFM_D_INTAKE=ball
+set CFM_D_COPIES=64
+set CFM_D_POLAR=through
+set CFM_D_BEAM=0.222
+set CFM_C_DT=0.06
+set CFM_F_RD=6
+set CFM_D_FIXT=300
+set CFM_D_CALWARMT=150
+set CFM_D_CALT=100
+set CFM_C_LAMBDA=1.5
+set CFM_P_FEED=aged
+set CFM_C_H=0.25
+set CFM_P_MIX=1,1,1,1
+set CFM_P_INNER=random
+set CFM_P_SIZE=1
+set CFM_P_MASS=1
+set CFM_P_PREFILL=1
+set CFM_P_NORM=masspath
+set CFM_P_CELLS=1
+set CFM_D_PIPE=p
+set CFM_D_PIPE_DEG=90
+set CFM_D_PIPE_LANE=1
+set CFM_D_PIPE_FOCUS=1
+set CFM_D_PIPE_FOCUS_EDGE=-1
+set CFM_F_PAIR=pnnp
+set CFM_D_LAYOUT=custom
+set CFM_D_AXES=0,0,1;0,0,1;0,0,-1;0,0,1
+set CFM_D_INTAKE_N=deflect0.465
+set CFM_D_POS=0,0,-2;1.1,0,0;-1.1,0,0;0,0,2
+set CFM_C_SEED=1
+set CFM_D_RELAY=off
+set CFM_D_FSELF=neutron:0,0,0,0,0,0;proton:0,0,0,0,0,0
+set CFM_D_FREEZE=0
+set CFM_D_LOG=400
+set CFM_D_MASS=7e6
+set CFM_D_INERTIA=2.8e6
+set CFM_D_LSPIN=8.75e5
+set CFM_D_SHAPE=trace
+set CFM_D_VEL=0,0,0;0,0.0093,0;0,-0.0093,0;0,0,0
+set CFM_D_STEPS=50000
+set CFM_D_SWIRL=0.21
+C:\cfm\cfm92.exe --exact gpu::dsmc::shell_gates::report_deuteron --ignored --nocapture > C:\cfm\out\q97_2_sw0.21_light_low_s1.txt 2>&1
+exit /b %ERRORLEVEL%
