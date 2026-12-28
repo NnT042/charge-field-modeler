@@ -7627,17 +7627,23 @@ the protons back sideways more weakly. That is a reason for q99_1 to last longer
 | radius 6, seed 2, soft | never (6000 tu; highest just under 4.1) | 1025 to 467 | 0.27 |
 | radius 8, seed 1, soft | **1632** | 465 to 270 (at 1800) | 0.23 to 0.28 |
 | radius 8, seed 1, bouncy (q97_e) | 1776 | 92 to 33 | 0.27 |
-| radius 8, seed 2, soft | not by 3120 (still running) | 659 to 644 | 0.14 |
+| radius 8, seed 2, soft | never (6000 tu), but sliding off at the end, see below | 659 to 492 | 0.19 |
 | radius 8, seed 2, bouncy (q97_e) | 1872 | 106 to 29 | 0.16 |
 
-The written prediction was that all four stay near 4.01 and clearly outlast the bouncy ones. It holds for both radius 6 runs and so far for radius 8 seed 2, and fails for radius 8 seed 1. In that run the bounces did not grow (p-p 4.02 to 4.04 to t 1500), but the
+The written prediction was that all four stay near 4.01 and clearly outlast the bouncy ones. It holds for both radius 6 runs and, by p-p, for radius 8 seed 2, and fails for radius 8 seed 1. In that run the bounces did not grow (p-p 4.02 to 4.04 to t 1500), but the
 protons slid opposite ways, steadily, 0.09 at 1150 to 0.27 at 1560. One proton's axis came within 0.77 of a neutron, the push in went from about +25 to -17, and p-p then left. That is the r ~1.1 rule again.
 
-So there are two ways out: growing bounces (removed here) and a sideways slip (not removed). The slip does not need the bounces. The sideways wander also grows slowly in the closed radius 6 runs (same way 0.02 to 0.3-0.5, opposite 0.04 to 0.2), so they are not shown to hold for ever either.
+So there are at least two ways out: growing bounces (removed here) and a sideways slip (not removed). The slip does not need the bounces. The sideways wander also grows slowly in the closed radius 6 runs (same way 0.02 to 0.3-0.5, opposite 0.04 to 0.2), so they are not shown to hold for ever either.
 Radius 8 has fewer photons for the same push and may slip more easily; one seed does not show it. The circle itself stayed put (r x v 13.1e-3 throughout at radius 6).
 
 Next: the wider circle, which keeps its press through a 0.4 slip, together with soft contacts. ISABELLE queue101 (radius 6, seeds 2, 1, 12000 tu), ESTELLE tc101/q101e.sh (radius 8, soft seeds 1, 2, then bouncy seed 1 as the comparison, 6000 tu). Expected if these are the only two ways
 out: closed throughout. Soft contacts remain a test only (hof.pdf: elastic).
+
+**A third way out: the two pairs slide off each other** (radius 8, seed 2, soft; tc101/slip.py). p-p stayed at 3.98 to 4.03 to the end, but the proton pair moved off the centre of the neutron pair, both protons the same way, at a growing speed: 0.25 at t 5400, 0.31 at 5690, 0.54 at 5830,
+0.99 at 5976, when the run ended. Neutrons 3.2 apart by then, both protons still pressed in (+33) and near one neutron (1.2). It was on its way out, so this run did not hold for good either; the p-p distance alone does not show it.
+
+The same shift is also larger in the soft radius 6 runs (seed 1 up to 0.51, then back to 0.2-0.3; seed 2 up to 0.31) than in the bouncy wide run to 6000 (q99_1, 0.14 or less from t 4000). Contacts that lose energy may feed it: loss in contact with a circling partner can drive a sideways whirl. Not shown, since the circle
+size differs too. The tc101 runs compare it directly at radius 8: wide and soft against wide and bouncy, seed 1. Judge every run from here on by the pair shift as well as p-p.
 
 ## 12. Out of scope for this step
 
