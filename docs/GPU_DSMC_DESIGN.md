@@ -7645,6 +7645,31 @@ out: closed throughout. Soft contacts remain a test only (hof.pdf: elastic).
 The same shift is also larger in the soft radius 6 runs (seed 1 up to 0.51, then back to 0.2-0.3; seed 2 up to 0.31) than in the bouncy wide run to 6000 (q99_1, 0.14 or less from t 4000). Contacts that lose energy may feed it: loss in contact with a circling partner can drive a sideways whirl. Not shown, since the circle
 size differs too. The tc101 runs compare it directly at radius 8: wide and soft against wide and bouncy, seed 1. Judge every run from here on by the pair shift as well as p-p.
 
+**Wide circle with soft contacts opens too: the expectation above was wrong** (q101_1, radius 6, r 1.5, k 0.21, bounce 0.5, seed 2, 12000 tu asked): past 4.1 at t 5328, 4.5 at 5616, 5.0 at 5808. The bouncy run with the same start and seed (q99_1) passed 4.1 at 5664, so with the wide circle soft contacts gain
+nothing. The opposite shift grew steadily, 0.04, 0.19, 0.26, 0.34 (rms by quarter), and p-p crept up along with it (4.000 to 4.12), with tilts growing to 2-3 deg.
+
+**The sideways slips are a slow whirl** (tc101/whirl.py). In the long light runs the shifts are not a random wander: they circle, mostly the same way as the neutrons, and grow.
+
+| run (light, k 0.21) | shift | rms size by quarter | circles at (deg/100 tu) | free swing | neutrons go round at |
+|---|---|---|---|---|---|
+| radius 6, r 1.3, soft, seed 1 | together | 0.06 0.15 0.25 0.39 | +35 | 37 | 46 |
+| radius 6, r 1.3, soft, seed 2 | together | 0.10 0.07 0.15 0.28 | +34 | 38 | 47 |
+| radius 8, r 1.3, soft, seed 2 | together | 0.07 0.17 0.29 0.46 | +27 | 35 | 44 |
+| radius 6, r 1.5, soft, seed 2 | together | 0.12 0.16 0.21 0.28 | +29 | 36 | 43 |
+| radius 6, r 1.5, soft, seed 2 | opposite | 0.04 0.19 0.26 0.34 | +18 | 20 | 43 |
+
+"Together" = both protons against the neutron pair; "opposite" = the protons against each other. Free swing = from the measured pull back and the mass.
+
+Reading (textbook rotor whirl, not yet shown to be the whole story): the spin push and the drag together act like a medium turning at the neutrons' rate. Such a medium calms any swing faster than itself and feeds any slower one that goes round the same way. Both swings here are slower than the circle (20 and 36 against 43-47).
+Mass does not change that order, since both rates scale the same way with it; a heavier alpha only does everything later. A wider circle turns a little slower, but its pull back is weaker as well. **If so, this alpha cannot hold for good on its present forces, however well it starts**: it needs a stiffer
+sideways hold (swing faster than the circle), or something that calms the swing.
+
+Evidence for and against: in the frozen runs (tc98/spring.py) protons shifted together by 0.4 are pushed round at about 58 per unit (74 and 41), against a drag of about 50 at the free swing rate: slightly more push than drag, so slow growth. For opposite shifts it is about 12 (31 and -6) against 33, so
+the photons alone should calm that one, yet it grew here; not explained (contacts and tilts are not in it). In the free runs the leftover push after drag is positive for the together shift in all ten light runs at k 0.21 but mostly within its error (e.g. +26 +/- 18, +71 +/- 27, +32 +/- 19). Heavy runs without the spin push lean the other way
+(-11 to -162, errors 32 to 112).
+
+Test queued: ISABELLE queue102, frozen as tc98: protons shifted together and opposite with the spin push off, and together at r 1.6 with it on. If the push round vanishes at k 0, the spin push is what drives the whirl.
+
 ## 12. Out of scope for this step
 
 Moving or rotating bodies (atom-mode coupling), the Godot live view, >44M photons,

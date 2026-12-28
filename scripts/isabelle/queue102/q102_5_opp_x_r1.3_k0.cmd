@@ -1,0 +1,42 @@
+@echo off
+rem minutes=35
+rem doc 15.92 held off the axis: is the sideways slide pushed round, and by the spin push? (as q98e.sh, frozen)
+set CFM_PAUSE_FILE=C:\cfm\pause\cfm_pause
+set CFM_D_INTAKE=ball
+set CFM_D_COPIES=64
+set CFM_D_POLAR=through
+set CFM_D_BEAM=0.222
+set CFM_C_DT=0.06
+set CFM_F_RD=6
+set CFM_D_FIXT=300
+set CFM_D_CALWARMT=150
+set CFM_D_CALT=100
+set CFM_C_LAMBDA=1.5
+set CFM_P_FEED=aged
+set CFM_C_H=0.25
+set CFM_P_MIX=1,1,1,1
+set CFM_P_INNER=random
+set CFM_P_SIZE=1
+set CFM_P_MASS=1
+set CFM_P_PREFILL=1
+set CFM_P_NORM=masspath
+set CFM_P_CELLS=1
+set CFM_D_PIPE=p
+set CFM_D_PIPE_DEG=90
+set CFM_D_PIPE_LANE=1
+set CFM_D_PIPE_FOCUS=1
+set CFM_D_PIPE_FOCUS_EDGE=-1
+set CFM_F_PAIR=pnnp
+set CFM_D_LAYOUT=custom
+set CFM_D_AXES=0,0,1;0,0,1;0,0,-1;0,0,1
+set CFM_D_INTAKE_N=deflect0.465
+set CFM_D_POS=0.4,0,-2;1.3,0,0;-1.3,0,0;-0.4,0,2
+set CFM_C_SEED=1
+set CFM_D_RELAY=off
+set CFM_D_FSELF=neutron:0,0,0,0,0,0;proton:0,0,0,0,0,0
+set CFM_D_FREEZE=1
+set CFM_D_LOG=833
+set CFM_D_STEPS=10000
+set CFM_D_SWIRL=0
+C:\cfm\cfm92.exe --exact gpu::dsmc::shell_gates::report_deuteron --ignored --nocapture > C:\cfm\out\q102_5_opp_x_r1.3_k0.txt 2>&1
+exit /b %ERRORLEVEL%
