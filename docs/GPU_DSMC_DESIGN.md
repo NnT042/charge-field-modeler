@@ -7507,6 +7507,38 @@ at 4.14; it was not opening further when the run stopped, but nothing shows it w
 Running: ISABELLE queue97: 16 x at the matching push 0.0525 (a quarter), 6000 tu, seeds 1 and 2; light at 0.21 started below (r x v 10.2e-3) and above (16e-3) the balance, 3000 tu. If the circle corrects itself both come to about
 12.5e-3. ESTELLE tc97/q97e.sh: light at 0.21, 6000 tu, seeds 1 and 2.
 
+**Long runs at the balance: the heavy one holds, the light ones do not** (q97, 6000 tu asked):
+
+| run | result |
+|---|---|
+| 16 x, k 0.0525, ISABELLE, seed 1 | closed all 6000 tu, p-p 4.00 throughout, neutrons at r 1.26 to 1.37 and circling steadily (r x v 3.32 to 3.50e-3, creeping up) |
+| light, k 0.21, ESTELLE (radius 8), seed 1 | past 4.1 at t 1776, 5.0 at 2376 |
+| light, k 0.21, ESTELLE (radius 8), seed 2 | past 4.1 at t 1872, 5.0 at 2208 |
+| light, k 0.21, ISABELLE, started below the balance (r x v 10.2e-3) | did not climb: flat at 10.2 to 1000 tu, then faded; past 4.1 at t 912 (still running at t 1500) |
+
+So the light result above (closed for 3000 tu) is a delay, not a hold: with the push the ESTELLE setting opens at about 1800 tu instead of 500. **The circle hardly corrects itself**: a start at 10.2 stays there. The estimate explains it:
+the push is weaker closer in, so the speed at which push and drag cancel falls with r in almost the same way as the speed a circle needs. The start above the balance is still to come.
+
+**How the light ones fail.** The protons wander off the axis first, in opposite directions, while the neutrons are still circling normally (q97_e seed 1: 0.27 at t 936, 0.36 at t 1872 when p-p was 4.34). There is a pull back: from the
+free runs (tc98/wander.py, closed rows) the force on a proton per unit of shift is
+
+| run | both protons shifted the same way | shifted opposite ways |
+|---|---|---|
+| light, radius 6, seeds 1, 2 | -323 +/- 30, -359 +/- 53 | -114 +/- 28, -106 +/- 23 |
+| 16 x, radius 6 | -251 +/- 51 | -118 +/- 28 |
+| light, radius 8 (forces 2.35 x smaller), seeds 1, 2 | -122 +/- 24, -113 +/- 18 | -58 +/- 15, -75 +/- 25 |
+
+Errors are from the scatter of the rows, which are not all independent, so they are too small.
+
+**Reading (not yet tested): jostling.** The photons arrive one by one, so a proton is shaken at random, held by this weak pull and slowed by the drag. In such a trap the size of the wander does not depend on the body's mass, only how fast
+it is reached (the fading time: 970 tu light, 13,600 tu 16 x), and it shrinks as 1 over the square root of the number of photons. That fits two things: radius 8 (2.35 x fewer photons) wanders more and opens sooner than radius 6, and
+the 16 x body has wandered only 0.07 after 6000 tu, less than half a fading time. **So the 16 x run is not proof of a lasting hold**; it may only be slower.
+
+How strongly a real alpha is jostled depends on the number of photons in the space of a proton, which is not settled here.
+
+Running: ESTELLE tc98/q98e.sh (frozen, protons shifted 0.4, both modes, along and across the neutron line), then q98f.sh (16 x at radius 8, 6000 tu, two seeds). ISABELLE after queue97, queue98: light alphas with 1.725 x the photons (radius
+5, n_a 13800, bodies scaled by the same factor so only the noise changes), two seeds, and the usual setting for 6000 tu. If jostling is the cause the denser ones last clearly longer.
+
 ## 12. Out of scope for this step
 
 Moving or rotating bodies (atom-mode coupling), the Godot live view, >44M photons,
