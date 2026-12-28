@@ -7574,6 +7574,30 @@ axis, it should outlast r 1.3. ISABELLE after queue98, queue99: the wider start 
 **The 16 x run repeats** (q97_4, k 0.0525, seed 2, 6000 tu): closed throughout, p-p 4.00 (briefly 4.02), neutrons at r 1.20 to 1.45, r x v steady at 3.35 to 3.42e-3 (no upward creep this time), opposite shift 0.03 or less. So two seeds of two.
 6000 tu is still under half of the 16 x fading time (13,600 tu), so this does not yet separate a lasting hold from a slow one.
 
+**More photons do not make it last clearly longer** (q98_1-3, light, k 0.21, r 1.3, 6000 tu asked; dense = 1.725 x the photons, radius 5, bodies scaled to match):
+
+| run | p-p past 4.1 at | past 5.0 at | opposite shift when p-p passed 4.1 |
+|---|---|---|---|
+| usual, seed 1 | 2808 | 3408 | 0.18 |
+| dense, seed 1 | 3816 | 4272 | about 0.03 |
+| dense, seed 2 | 2040 | 2736 | about 0.04 |
+
+The dense protons do wander less, as expected, and it opens all the same, before any large sideways shift. So photon jostling is not what opens it, and the sideways slip is not needed either. In the dense runs the circle also faded somewhat
+(r x v 13.1 to about 11.5e-3, r to 1.16, close to the 1.1 where the press ends), so k 0.21 is a little weak there.
+
+**What all of them share: growing bounces** (tc98/tilt.py). The protons rest on the neutrons, pressed in with about +70 to +110, and bounce there. In every run, light or heavy, the contacts get rarer while the average distance creeps up: usual, seed 1: 69 contact
+steps in the first 288 tu, 16-28 around 1500, 4 at 2880, with p-p 4.000, 4.03, 4.10. A bounce that takes longer to come back down is a higher bounce, so the bouncing gains energy, against a steady push in, until it leaves the range of the push.
+
+Where the energy could come from: photon noise with the measured drag gives a mean bounce height of only about 0.01 in p-p (noise energy about 0.5 per direction), which is the size seen early on, not later. The circling neutrons carry about 360 each and the sprinkler keeps refilling them;
+contacts are fully bouncy, so they can pass this on to the protons. Opening takes something like 40. The path is not shown directly; it is the reading that fits.
+
+**The heavy runs are no exception.** They creep in the same way (contact steps per 600 tu 126 falling to 20, p-p 4.004; at radius 8 80 falling to 16, p-p 4.02). At 16 x the mass everything moves 4 x slower, so their 6000 tu are worth 1500 of the light runs, and at 1500 all the light radius 6
+runs at this push and circle were closed too. **So the heavy runs say nothing yet in favour of a lasting hold.** (q98_f, 16 x at radius 8, seed 1: closed 6000 tu, largest opposite shift 0.05; seed 2 still running.)
+
+Test queued: contacts that give back half the closing speed (`CFM_D_BOUNCE=0.5`), everything else the same; ISABELLE queue100 (radius 6, seeds 1, 2) and ESTELLE tc100/q100e.sh (radius 8, seeds 1, 2), 6000 tu. If the growing bounces open the alpha, these stay at p-p
+about 4.01 and outlast the bouncy ones clearly (2808 at radius 6 seed 1; 1776 and 1872 at radius 8). **A test of the cause only, not a proposed rule**: hof.pdf says that with charge included collisions should be elastic (§15.90). If it is the cause, the lost energy has to go
+somewhere real, such as the charge field between the bodies.
+
 ## 12. Out of scope for this step
 
 Moving or rotating bodies (atom-mode coupling), the Godot live view, >44M photons,
