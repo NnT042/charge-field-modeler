@@ -7592,7 +7592,7 @@ Where the energy could come from: photon noise with the measured drag gives a me
 contacts are fully bouncy, so they can pass this on to the protons. Opening takes something like 40. The path is not shown directly; it is the reading that fits.
 
 **The heavy runs are no exception.** They creep in the same way (contact steps per 600 tu 126 falling to 20, p-p 4.004; at radius 8 80 falling to 16, p-p 4.02). At 16 x the mass everything moves 4 x slower, so their 6000 tu are worth 1500 of the light runs, and at 1500 all the light radius 6
-runs at this push and circle were closed too. **So the heavy runs say nothing yet in favour of a lasting hold.** (q98_f, 16 x at radius 8, seed 1: closed 6000 tu, largest opposite shift 0.05; seed 2 still running.)
+runs at this push and circle were closed too. **So the heavy runs say nothing yet in favour of a lasting hold.** (q98_f, 16 x at radius 8, seed 1: closed 6000 tu, largest opposite shift 0.05; seed 2 the same: closed 6000 tu, contact steps per 600 tu 83 falling to 15, p-p 4.015.)
 
 Test queued: contacts that give back half the closing speed (`CFM_D_BOUNCE=0.5`), everything else the same; ISABELLE queue100 (radius 6, seeds 1, 2) and ESTELLE tc100/q100e.sh (radius 8, seeds 1, 2), 6000 tu. If the growing bounces open the alpha, these stay at p-p
 about 4.01 and outlast the bouncy ones clearly (2808 at radius 6 seed 1; 1776 and 1872 at radius 8). **A test of the cause only, not a proposed rule**: hof.pdf says that with charge included collisions should be elastic (§15.90). If it is the cause, the lost energy has to go
