@@ -7571,6 +7571,9 @@ So starts at 13 and 16 both stay near where they began and the 10.2 one opens: a
 Running or queued: ESTELLE tc98/q98f.sh as above, then tc99/q99e.sh (frozen: neutrons at r 1.6, protons shifted 0.4 opposite ways along x and y, and unshifted at r 1.6 and 1.3). If the wider circle keeps the press when the protons are off the
 axis, it should outlast r 1.3. ISABELLE after queue98, queue99: the wider start for 6000 tu, seed 2.
 
+**The 16 x run repeats** (q97_4, k 0.0525, seed 2, 6000 tu): closed throughout, p-p 4.00 (briefly 4.02), neutrons at r 1.20 to 1.45, r x v steady at 3.35 to 3.42e-3 (no upward creep this time), opposite shift 0.03 or less. So two seeds of two.
+6000 tu is still under half of the 16 x fading time (13,600 tu), so this does not yet separate a lasting hold from a slow one.
+
 ## 12. Out of scope for this step
 
 Moving or rotating bodies (atom-mode coupling), the Godot live view, >44M photons,
