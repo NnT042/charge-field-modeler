@@ -7489,8 +7489,9 @@ tc96/q96e.sh, radius 8, k 0.26 (just too strong), 0.16 (just too weak), 0 (fades
 
 | push k | PC, seed | expected | seen |
 |---|---|---|---|
+| 0 | ESTELLE, 1 | fades, opens | faded fastest; past 4.1 at t 504, 5.0 at 792 |
 | 0.10 | ISABELLE, 1 | fades, opens | faded; protons past 4.1 at t 792, 5.0 at 1056 |
-| 0.16 | ESTELLE, 1 | fades, opens | faded more slowly; past 4.1 at t 1224, 5.0 at 1608 (run not finished) |
+| 0.16 | ESTELLE, 1 | fades, opens | faded more slowly; past 4.1 at t 1224, 5.0 at 1608 |
 | 0.21 | ISABELLE, 1 | settles | closed all 3000 tu, neutrons at r 1.23 to 1.31, but looser at the end: p-p 4.14 from t 2850 |
 | 0.21 | ISABELLE, 2 | settles | closed all 3000 tu, neutrons at r 1.20 to 1.27, p-p 4.03 at the end |
 | 0.26 | ESTELLE, 1 | spirals out | neutrons at r 2 by t 2000, 4 by 2450 |
