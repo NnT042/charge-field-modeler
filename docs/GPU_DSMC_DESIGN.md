@@ -7598,6 +7598,16 @@ Test queued: contacts that give back half the closing speed (`CFM_D_BOUNCE=0.5`)
 about 4.01 and outlast the bouncy ones clearly (2808 at radius 6 seed 1; 1776 and 1872 at radius 8). **A test of the cause only, not a proposed rule**: hof.pdf says that with charge included collisions should be elastic (§15.90). If it is the cause, the lost energy has to go
 somewhere real, such as the charge field between the bodies.
 
+**The wider circle lasts longest of the light runs so far** (q99_1, start r 1.5, v 0.0107, k 0.21, seed 2, 6000 tu): past 4.1 at t 5664, never past 4.2 by 6000. The r 1.3 starts at radius 6 passed 4.1 at 2808 (usual) and at 3816 and 2040 (dense). But it was on its way out:
+
+| t (600 tu blocks) | p-p | neutrons at r | push in | contact steps |
+|---|---|---|---|---|
+| to 600 | 4.004 | 1.45 | +88 | 126 |
+| to 3000 | 4.042 | 1.36 | +80 | 40 |
+| to 5400 | 4.077 | 1.26 | +61 | 24 |
+
+The bounces grow here too, and the circle shrinks slowly (r x v 16 to 12.4e-3), so the push fades with it. A wider circle buys time by starting further from the r 1.1 edge; it does not stop either drift. One seed, and not the same seed as the r 1.3 run to 6000 tu.
+
 ## 12. Out of scope for this step
 
 Moving or rotating bodies (atom-mode coupling), the Godot live view, >44M photons,
