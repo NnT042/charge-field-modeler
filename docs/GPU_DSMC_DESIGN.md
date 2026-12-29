@@ -7821,7 +7821,7 @@ So at density 8000 the first electron was lost at 267, not within 600, and 106 t
 | seed | without electrons | with |
 |---|---|---|
 | 2 | 5328 (q101_1) | about 1650 (q106_1) |
-| 1 | 7680 (q101_2) | q106_2, ISABELLE |
+| 1 | 7680 (q101_2) | about 2000 (q106_2) |
 | 3 | q106_e2, ESTELLE | q106_e1, ESTELLE |
 
 Set down beforehand: the lifetimes without electrons already differ by 1.4 x, so only a clear gain in all three pairs would count as help. From the held test no gain is expected.
@@ -7840,7 +7840,23 @@ Set down beforehand: the lifetimes without electrons already differ by 1.4 x, so
 (5328 is when p-p passed 4.1, which this way of opening never shows, so the time here is when the together shift passes 1.) The neutrons' circle widened from n-n 3.0 to 3.8 by 1460 and turned at 28 deg per 100 tu on average (43 without electrons), as the weaker pull to the axis in the held test would suggest.
 
 - By the rule set down above, electrons already fail to count as a help: not every pair gained. One pair does not show that they harm; the other two seeds will say more.
-- **The electrons themselves stayed for as long as the helium was whole.** Up to t 1400 neither passed r 3.1, each stayed with its own proton, and they spent 50 and 57 % of the time within r 1.5. The only send-back was at 1918, with the helium already open. So the losses at 106 and 267 in the ring runs are not the rule.
+- **The electrons themselves stayed for as long as the helium was whole.** Up to t 1400 neither passed r 3.1, each stayed with its own proton, and they spent 50 and 57 % of the time within r 1.5. The only send-back was at 1918, with the helium already open. (Not so with seed 1, below.)
+
+**Second long run with electrons (q106_2, seed 1): also sooner, about 2000 against 7680, and the same way.** The protons slid off the neutron pair together: shift 0.10 at 888, 0.31 at 1320, 0.62 at 1752, 1.14 at 2040, 4.9 at 2616; ended at 2824. Here the electrons did not stay: they were sent back 53 times, 43 of them up to t 2523, the first at about 250. Whether they stay differs a lot from seed to seed.
+
+The same stretch of all runs while the helium was whole (tc106/early.py, t 24-744):
+
+| run | neutrons' pull to the axis (per unit distance) | circle radius | circling, deg/100 tu |
+|---|---|---|---|
+| seed 2 without / with | 396 / 347 | 1.46 / 1.56 | 43.3 / 39.9 |
+| seed 1 without / with | 397 / 354 | 1.48 / 1.54 | 43.4 / 40.5 |
+| seed 3 with | 378 | 1.49 | 42.3 |
+
+- With electrons the pull on the neutrons is 11-12 % lower (errors 1-2 %), the circle wider and slower, in both seeds. The pull per unit distance can also fall because the circle is wider, so cause and effect are not separated here. The pull back on the shifted protons is too noisy in these runs to compare (errors as large as the values).
+- All of this is for electrons about 360 times too wide (radius 0.2; Mathis's would be 1/1821), which can shade a good part of the channel mouth. Smaller ones did not stay long enough to test. So: electrons of this size do not help. It says nothing about electrons of the right size.
+
+Queued on ISABELLE (scripts/isabelle/queue107): the held shifted alpha again with each electron held IN THE RING (q107_1-4; references q98 without electrons and q104_4 with them on the poles). Lower pull back or lower pull on the neutrons at the same radius = the electrons themselves weaken the hold. Each electron sits sideways to the shift, on opposite sides for the same-way shifts and on the same side for the opposite ones, so that its own sideways push cancels out of the number wanted.
+After that the same helium without electrons with seeds 4 and 5 (q107_5, 6, 12000 tu): every comparison of lifetimes so far (push 0.16, locked axes, electrons) rests on two seeds.
 
 ## 12. Out of scope for this step
 
