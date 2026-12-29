@@ -7695,6 +7695,9 @@ run reached 0.58 together too.
 With the push off the push round is well under the drag, so the whirl should die; with it on it is a little over, so it grows slowly. That is the rotor whirl reading for the together shift. For opposite shifts, moved along x, the push round is the same with and without the spin push (+29 and +31), so it does not
 drive those, and their growth stays unexplained. New at r 1.6: a proton pair shifted towards a neutron is pushed further that way (-81), so the wide circle has less sideways hold in this direction, which fits the slide off at radius 8.
 
+The last held run (opposite, shifted along y, push off) completes it: push round -24, against -6 with the push. Mean of x and y for the opposite shift: +2 without the spin push, +12 with it, both well under the drag of about 33. So the photon forces should calm an opposite slip in either case; what makes it grow in the free runs
+is something the frozen runs leave out (contacts, tilts, or its coupling to the other motions).
+
 Test running: the spin push at 0.16 instead of 0.21 (push round about 49 by the straight line between the two, no more than the drag), wide circle, soft contacts: ESTELLE tc103/q103e.sh (radius 8, seeds 2, 1), ISABELLE queue103 (radius 6, seeds 2, 1, 12000 tu). Expected: the together shift no longer grows, but the circle fades (0.21 was
 the balance), so the alpha still opens later, by the circle shrinking to about 1.1.
 
