@@ -7798,6 +7798,33 @@ The push back there (about -6 over 10 deg, 0.2 in distance) can only stop about 
 **Would electrons help if something did hold them?** This can be asked without waiting: the frozen shifted alpha of tc98 (protons 0.4 off, neutrons at r 1.3, k 0.21, 600 tu, density 8000, seed 1) again, with one radius 0.2 electron held at r 1.25 on each outer pole. References without electrons: pull back +122 / +96 (opposite, x / y), +162 / +361 (together), errors 5-12, repeats at k 0 within 6 to 29.
 A clearly stronger pull back would make a holding mechanism worth looking for; no change would mean electrons of this kind do not steady the alpha. ISABELLE queue105 q104_4a-4d, after the ring runs.
 
+**Held at the poles, electrons do not steady the alpha** (q104_4a-4d against tc98 q98, same density, seed and geometry; tc102/across.py):
+
+| protons shifted 0.4 | pull back without / with electrons | push in on the protons without / with |
+|---|---|---|
+| opposite ways, x | +122 / +132 | -52 / -64 |
+| opposite ways, y | +96 / +80 | +75 / +68 |
+| same way, x | +162 / +209 | -22 / -40 |
+| same way, y | +361 / +232 | +86 / +72 |
+
+- Opposite shift: 109 without, 106 with (mean of x and y): no change. Same way: 262 against 221, one direction up and one down, so no sign of a stronger hold.
+- The push in is lower in all four (by 7 to 18). One pair of runs per case, one seed.
+- The neutrons are pulled toward the axis much less: about 505 to 210 (opposite x), 600 to 410 (opposite y), 495 to 215 (same x), 610 to 415 (same y). A radius 0.2 electron on the pole nearly covers the 0.222 channel mouth, so less through-charge is the likely reason (not checked). For circling neutrons a weaker pull means a wider circle.
+- This is for electrons ON the poles, where they do not stay by themselves. In the ring they leave the mouth open.
+
+**Denser field (tc105/q105s.sh): the ring holds radius 0.2 electrons, loosely.** Density 8000, seed 2: both electrons were still there at 600 tu, the end of the run. Each drifted out (to r 2.4 and 3.0) and came back by itself, and spent most of the time against the proton at 55-72 deg off the pole, going round the pole at roughly 40-50 deg per 100 tu, the same way in both.
+The two runs at density 13800 ended at about 160 and 55 tu, but they say nothing about the knocks: they needed a radius 5 ball, whose limit is 3.8 from the centre, and the electrons were stopped there at distances from which others came back. So density (3400 lost, 8000 held, 2 seeds) is suggestive, not shown.
+
+**Now the question itself: does helium last longer with its electrons?** Same settings as the longest-lived light alphas (radius 6, density 8000, wide, soft, push 0.21), plus two radius 0.2 electrons started in the ring, up to 12000 tu. New knob CFM_D_ERETURN=1 (cfm95): an electron that reaches the limit is sent back with its outward speed reversed and no longer ends the run, a stand-in for the surroundings supplying a new one; the count is logged. Four-body output is identical to cfm94.
+
+| seed | without electrons | with |
+|---|---|---|
+| 2 | 5328 (q101_1) | q106_1, ISABELLE |
+| 1 | 7680 (q101_2) | q106_2, ISABELLE |
+| 3 | q106_e2, ESTELLE | q106_e1, ESTELLE |
+
+Set down beforehand: the lifetimes without electrons already differ by 1.4 x, so only a clear gain in all three pairs would count as help. From the held test no gain is expected.
+
 ## 12. Out of scope for this step
 
 Moving or rotating bodies (atom-mode coupling), the Godot live view, >44M photons,

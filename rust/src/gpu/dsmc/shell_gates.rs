@@ -2963,6 +2963,15 @@ fn report_deuteron() {
     if bounce != 1.0 {
         println!("contact bounce {bounce}");
     }
+    // CFM_D_ERETURN = 1 (doc §15.93): an electron that reaches the end-of-run
+    // limit (r_d - 1.2 from the centre) is sent back in with its outward speed
+    // reversed instead of ending the run: a stand-in for the surroundings
+    // handing the atom a new electron. Only protons and neutrons end the run.
+    let e_return = env("CFM_D_ERETURN", "0") == "1";
+    let mut n_returns = vec![0u32; n];
+    if e_return {
+        println!("electrons are sent back at the limit");
+    }
     let mut ctorque = vec![DVec3::ZERO; n];
     // Doc §15.76 gear contact TEST (off by default): CFM_D_GEAR = mu > 0 adds a
     // tangential (friction) impulse to each washer contact impulse, Coulomb
@@ -3352,7 +3361,18 @@ fn report_deuteron() {
             win = vec![DVec3::ZERO; n];
             caps = vec![0; n];
         }
-        if (contact == 0.0 && g.iter().any(|&q| q < 0.5)) || x.iter().any(|p| p.length() > r_d - 1.2) {
+        if e_return {
+            for b in (0..n).filter(|&b| is_e[b]) {
+                let u = x[b].normalize_or_zero();
+                let out = v[b].dot(u);
+                if x[b].length() > r_d - 1.2 && out > 0.0 {
+                    v[b] -= u * 2.0 * out;
+                    n_returns[b] += 1;
+                    println!("electron {b} sent back from the limit at t {:.2} ({} so far)", s as f64 * dt, n_returns[b]);
+                }
+            }
+        }
+        if (contact == 0.0 && g.iter().any(|&q| q < 0.5)) || (0..n).any(|b| !(e_return && is_e[b]) && x[b].length() > r_d - 1.2) {
             println!("stopped at t {:.2}: gaps {:?}, centres {:?}", s as f64 * dt, g, x.iter().map(|p| p.dot(e)).collect::<Vec<_>>());
             break;
         }
