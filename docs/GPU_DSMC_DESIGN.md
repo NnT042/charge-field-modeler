@@ -7822,7 +7822,7 @@ So at density 8000 the first electron was lost at 267, not within 600, and 106 t
 |---|---|---|
 | 2 | 5328 (q101_1) | about 1650 (q106_1) |
 | 1 | 7680 (q101_2) | about 2000 (q106_2) |
-| 3 | q106_e2, ESTELLE | q106_e1, ESTELLE |
+| 3 | q106_e2, ESTELLE, running | about 2050 (q106_e1) |
 
 Set down beforehand: the lifetimes without electrons already differ by 1.4 x, so only a clear gain in all three pairs would count as help. From the held test no gain is expected.
 
@@ -7857,6 +7857,24 @@ The same stretch of all runs while the helium was whole (tc106/early.py, t 24-74
 
 Queued on ISABELLE (scripts/isabelle/queue107): the held shifted alpha again with each electron held IN THE RING (q107_1-4; references q98 without electrons and q104_4 with them on the poles). Lower pull back or lower pull on the neutrons at the same radius = the electrons themselves weaken the hold. Each electron sits sideways to the shift, on opposite sides for the same-way shifts and on the same side for the opposite ones, so that its own sideways push cancels out of the number wanted.
 After that the same helium without electrons with seeds 4 and 5 (q107_5, 6, 12000 tu): every comparison of lifetimes so far (push 0.16, locked axes, electrons) rests on two seeds.
+
+**Third long run with electrons (q106_e1, seed 3): about 2050, the same slide again** (together shift 0.27 at 600, 0.60 at 1944, 0.97 at 2040, 4.55 at 2616; ended at 2644). Electrons were sent back 69 times, all before it opened, the first at 108. So all three runs with electrons opened at 1650-2050 by the protons sliding off together; its partner without electrons is running.
+
+**Held in the ring, the electrons weaken the hold a little** (q107_1-4; seed 1, protons shifted 0.4, neutrons at r 1.3, k 0.21):
+
+| protons shifted | pull back: none / ring / poles | neutrons pulled in: none / ring / poles | push in on the protons: none / ring / poles |
+|---|---|---|---|
+| opposite ways, x | 122 / 117 / 132 | 506 / 462 / 209 | -52 / -61 / -64 |
+| opposite ways, y | 96 / 94 / 80 | 598 / 565 / 409 | +75 / +71 / +68 |
+| same way, x | 162 / 131 / 209 | 496 / 462 / 216 | -22 / -34 / -40 |
+| same way, y | 361 / 311 / 232 | 601 / 560 / 411 | +86 / +76 / +72 |
+
+- The neutrons are pulled to the axis 6-9 % less at the same radius, in all four. So the electrons themselves cause part of what the free runs show, not only the wider circle.
+- The pull back on the same-way shift, the one that fails, is 31 and 50 lower (262 to 221 on average); on the opposite shift there is no change. Errors are about 11 each and repeats have differed by up to 29, so this is likely but not certain.
+- A loss of 15 % does not look like enough to cut a lifetime by 3-4. **A second way, estimated and not tested:** an electron resting in the ring is pressed sideways against its proton by about 50 (44-56 in the eight cases), while the proton itself is drawn about 12 toward it, so the pair is pushed about 38 to one side. The electron goes round the pole at roughly 30-50 deg per 100 tu, close to the rate at which the same-way slide swings by itself (about 36). A push that goes round in step makes a swing grow: at mass 7e6 one electron would add about 0.1 in 500 tu.
+- **For electrons of the right size:** the pull on an electron near the ring went from about 25 at radius 0.2 to about 1.8 at radius 0.05, close to its area (16 times smaller). At Mathis's size (1/1821) that leaves about 0.0002, against hundreds between the protons and neutrons. In this model a true-size electron at the poles could then neither steady nor disturb the alpha by pushing or shading. This extends a trend measured over a factor 4 in size by another factor 90.
+
+So the electron question is answered as far as this model goes: big ones do harm or at best nothing, true-size ones should not matter. Back to what drives the slide of both protons together.
 
 ## 12. Out of scope for this step
 
