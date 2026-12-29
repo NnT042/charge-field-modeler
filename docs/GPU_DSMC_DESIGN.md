@@ -7738,7 +7738,16 @@ Checks:
 - pnnp plus eight specks (electrons of radius 0.001): the alpha in slots 0-3 against slots 8-11: same forces, torques, collision counts and push by source for each body.
 - All 49 GPU gates pass.
 
-**Full helium atom, first test (running):** pnnp plus two electrons (`CFM_F_PAIR=pnnpee`) just outside the outer poles, with the longest-lived helium settings (wide circle, soft contacts, push 0.21), 300 tu settled and 300 tu free. Electron mass 1/1836 of the proton's. Radius 0.2 (the size used in the hydrogen tests, far too big: 1/1821 of the proton's would be right) and 0.05, because a 0.2 ball nearly covers the 0.222 channel mouth. The question first: do the electrons stay at the outer poles? Only then: does the alpha live longer with them? tc105/q105e.sh (ESTELLE, seed 2, density 3400) and scripts/isabelle/queue105 (seed 1, density 8000), read with tc105/electrons.py. In the harness the electrons do not spin up or tilt, and photons bounce off them.
+**Full helium atom, first test:** pnnp plus two electrons (`CFM_F_PAIR=pnnpee`) just outside the outer poles, with the longest-lived helium settings (wide circle, soft contacts, push 0.21), 300 tu settled and 300 tu free. Electron mass 1/1836 of the proton's. Radius 0.2 (the size used in the hydrogen tests, far too big: 1/1821 of the proton's would be right) and 0.05, because a 0.2 ball nearly covers the 0.222 channel mouth. The question first: do the electrons stay at the outer poles? Only then: does the alpha live longer with them? tc105/q105e.sh (ESTELLE, seed 2, density 3400) and scripts/isabelle/queue105 (seed 1, density 8000), read with tc105/electrons.py. In the harness the electrons do not spin up or tilt, and photons bounce off them.
+
+**Result (2026-12-29): the electrons do not stay, in any of the four runs.** (A run ends when a body is 4.8 from the centre.)
+
+| run | what the electrons did |
+|---|---|
+| radius 0.2, both seeds and densities | pulled in to contact (r 1.2-1.3), rolled off the pole to the equator within about 50 tu, thrown out to r 2-4; one of the four electrons came back to r 1.25 at 47-69 deg off the pole; ended at 163 (seed 1) and 184 tu (seed 2) |
+| radius 0.05, both seeds and densities | blown straight off along the axis (5-7 deg off it at the end with seed 1, 10-21 with seed 2), gone in about 30 tu |
+
+The alpha itself did not notice them in that time. So the long runs with electrons wait. diatom.pdf has the electron too big to go down the hole and therefore circling the pole in the incoming charge, not sitting on it. Next: a map of the force on held electrons round the outer poles of the frozen alpha and of a lone proton (8-12 at once, the first use of the bigger body limit): tc105/q105m.sh, read with mapforce.py. A 300-step trial, not settled, already shows a narrow outward jet on the axis (+35 at radius 0.2, r 1.3, density 1500) and an inward pull 25-45 deg off it (-9 to -15), with a small push toward the equator. Wanted: is there a ring where the pull is inward and the sideways push points back to the pole, and does the field carry an electron round it.
 
 ## 12. Out of scope for this step
 

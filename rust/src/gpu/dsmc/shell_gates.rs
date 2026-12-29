@@ -3457,8 +3457,10 @@ fn report_deuteron() {
                 nb += &format!(" {}{}:{:+.0}", &classes[k][..1], k, f.dot((x[k] - x[b]).normalize()));
             }
         }
+        // Electrons feel only a few units, so they get two decimals.
+        let fp = if classes[b] == "electron" { 2 } else { 0 };
         println!(
-            "screen body {b} {:<7} at ({:+.2},{:+.2},{:+.2}) axis ({:+.2},{:+.2},{:+.2}): force ({:+.0},{:+.0},{:+.0}) |{:.0}| inward {inward:+.0} | toward neighbours{nb} | tilt torque {:.0} ({:+.0},{:+.0},{:+.0}), axis pushed toward ({:+.0},{:+.0},{:+.0})",
+            "screen body {b} {:<7} at ({:+.2},{:+.2},{:+.2}) axis ({:+.2},{:+.2},{:+.2}): force ({:+.fp$},{:+.fp$},{:+.fp$}) |{:.0}| inward {inward:+.0} | toward neighbours{nb} | tilt torque {:.0} ({:+.0},{:+.0},{:+.0}), axis pushed toward ({:+.0},{:+.0},{:+.0})",
             classes[b],
             x[b].x, x[b].y, x[b].z,
             (q[b] * DVec3::Z).x, (q[b] * DVec3::Z).y, (q[b] * DVec3::Z).z,
