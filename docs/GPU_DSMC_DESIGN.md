@@ -7749,6 +7749,24 @@ Checks:
 
 The alpha itself did not notice them in that time. So the long runs with electrons wait. diatom.pdf has the electron too big to go down the hole and therefore circling the pole in the incoming charge, not sitting on it. Next: a map of the force on held electrons round the outer poles of the frozen alpha and of a lone proton (8-12 at once, the first use of the bigger body limit): tc105/q105m.sh, read with mapforce.py. A 300-step trial, not settled, already shows a narrow outward jet on the axis (+35 at radius 0.2, r 1.3, density 1500) and an inward pull 25-45 deg off it (-9 to -15), with a small push toward the equator. Wanted: is there a ring where the pull is inward and the sideways push points back to the pole, and does the field carry an electron round it.
 
+**Force maps (2026-12-29, tc105/q105_m1-m5, everything held, seed 2, 300 tu settled + 300 measured, 8-12 electrons at once).** Away from the proton / toward its equator / round the axis; mean of the north and south sides:
+
+| angle off the pole | alpha, radius 0.2, r 1.3 | lone proton, radius 0.2, r 1.3 | alpha, radius 0.05, r 1.2 |
+|---|---|---|---|
+| 0 | +35 / +4 / -3 | +114 / +4 / -4 | +15 / 0 / 0 |
+| 25 (small: 20) | -22 / +9 / -1 | -23 / +14 / -1 | -1.5 / +0.6 / 0 |
+| 45 (small: 50) | -27 / +8 / +5 | -27 / +13 / +3 | -2.0 / +0.6 / 0 |
+| 70 (small: 75) | -2 / -6 / +6 | 0 / -5 / +8 | +2.2 / -0.6 / +0.8 |
+
+- On the axis there is a narrow jet that pushes the electron off (gone by 10 deg at radius 0.05). From 10 to 50 deg the electron is pulled in. By 70-75 deg the pull is gone or reversed.
+- The sideways push points to the equator up to about 45-50 deg and back to the pole at 70-75, so an electron resting on the proton should settle in a ring about 60 deg off the pole. The equator side of that ring is weak: the pull inward ends close by, which fits the first runs (started on the pole, they arrived with speed and went past). The returning part for the small electron is near the noise (north and south differ by up to 1).
+- The field carries a radius 0.2 electron round the axis, mostly far from the pole (+3 to +8 at 45-70 deg). For radius 0.05 this is only clear at 75 deg.
+- At r 1.6 (radius 0.05, alpha) the same pattern, weaker: jet +3, pull -0.2 to -1.8, +1.6 at 75 deg.
+- The map does not show the circling close to the pole that diatom.pdf describes: near the pole nothing pushes the electron back toward it. per4.pdf puts the electron about 1.5 electron radii from the pole.
+- Limits: one seed; the electrons are held and several at once, so they shade each other.
+
+Next: free helium with both electrons started in the ring (58 deg): tc105/q105r.sh (seed 2, density 3400, radius 0.2, 0.1, 0.05, and one from 35 deg) and scripts/isabelle/queue105/q104_3a, 3b (seed 1, density 8000, radius 0.2 and 0.1), up to 600 tu.
+
 ## 12. Out of scope for this step
 
 Moving or rotating bodies (atom-mode coupling), the Godot live view, >44M photons,

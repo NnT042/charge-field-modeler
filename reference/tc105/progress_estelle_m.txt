@@ -1,0 +1,7 @@
+START Tue Dec 29 08:24:24 CST 2026
+q105_m1_alpha_r1.2_re0.05 done rc=0 Tue Dec 29 08:47:04 CST 2026
+q105_m2_lone_p_r1.2_re0.05 done rc=0 Tue Dec 29 09:08:16 CST 2026
+q105_m3_alpha_r1.3_re0.2 done rc=0 Tue Dec 29 09:29:42 CST 2026
+q105_m4_lone_p_r1.3_re0.2 done rc=0 Tue Dec 29 09:49:42 CST 2026
+q105_m5_alpha_r1.6_re0.05 done rc=0 Tue Dec 29 10:12:09 CST 2026
+ALL DONE Tue Dec 29 10:12:09 CST 2026
