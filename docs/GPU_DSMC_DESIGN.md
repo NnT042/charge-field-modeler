@@ -7820,11 +7820,27 @@ So at density 8000 the first electron was lost at 267, not within 600, and 106 t
 
 | seed | without electrons | with |
 |---|---|---|
-| 2 | 5328 (q101_1) | q106_1, ISABELLE |
+| 2 | 5328 (q101_1) | about 1650 (q106_1) |
 | 1 | 7680 (q101_2) | q106_2, ISABELLE |
 | 3 | q106_e2, ESTELLE | q106_e1, ESTELLE |
 
 Set down beforehand: the lifetimes without electrons already differ by 1.4 x, so only a clear gain in all three pairs would count as help. From the held test no gain is expected.
+
+**Force map farther out (2026-12-29, tc105/q105_f1, f2; seed 2, density 3400, radius 0.2, 85 deg off the pole, 300 tu settled + 600): no resting distance.** Push away from the proton, mean of north and south, in the two arrangements:
+
+| r | 1.50 | 2.25 | 3.00 | 3.75 | 4.50 | 5.25 |
+|---|---|---|---|---|---|---|
+| f1 | +45 | +16 | +7.5 | +2.9 | +2.8 | +2.1 |
+| f2 | +46 | +17 | +7.0 | +2.8 | +1.6 | +1.6 |
+
+- The push is outward at every distance in both; it never turns into a pull. So the long hang of q105_r4 at r 3.4-4.6 was slow wandering in a weak outward push, not a resting place. This is one direction (near the equator) and one seed.
+- The field carries the electron round the axis here too: +15 at r 1.5, +4 at 2.25, about +1.6 at 3, +1 at 3.75, then nothing clear.
+
+**First long run with electrons (q106_1, seed 2): helium opened sooner, at about 1650 against 5328 without them.** It opened by the slide of both protons together off the neutron pair: together shift 0.16 at 888, 0.40 at 1320, 0.89 at 1608, 1.96 at 1824, then a neutron reached the limit at 1947 and ended the run. The p-p distance never passed 4.05; it fell below 3.9 from about 1450 as the protons closed in beside the neutrons.
+(5328 is when p-p passed 4.1, which this way of opening never shows, so the time here is when the together shift passes 1.) The neutrons' circle widened from n-n 3.0 to 3.8 by 1460 and turned at 28 deg per 100 tu on average (43 without electrons), as the weaker pull to the axis in the held test would suggest.
+
+- By the rule set down above, electrons already fail to count as a help: not every pair gained. One pair does not show that they harm; the other two seeds will say more.
+- **The electrons themselves stayed for as long as the helium was whole.** Up to t 1400 neither passed r 3.1, each stayed with its own proton, and they spent 50 and 57 % of the time within r 1.5. The only send-back was at 1918, with the helium already open. So the losses at 106 and 267 in the ring runs are not the rule.
 
 ## 12. Out of scope for this step
 
