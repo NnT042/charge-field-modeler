@@ -95,9 +95,8 @@ const TALLY_MOM_DRIFT_COUNT_IDX: u32 = 62u;
 const TALLY_MOM_DRIFT_SUM_IDX: u32 = 67u;
 const TALLY_CELL_OVERFLOW_IDX: u32 = 68u;
 // Doc §15.41: collisions by the two photons' emitter tags (0 never
-// captured, 1 + last emitting body), [min tag*5 + max tag], len 25; a
+// captured, 1 + last emitting body), [min tag*EMIT_TAGS + max tag] (TALLY_XCOLL); a
 // collision between two different bodies' emission marks both photons.
-const TALLY_XCOLL_IDX: u32 = 2964u;
 const FLAG_XHIT: u32 = 1u << 21u;
 const TALLY_PAR_CELLS_IDX: u32 = 2315u; // doc §15.13: cells run in parallel rounds
 const TALLY_EXCHANGE_DRIFT_SUM_IDX: u32 = 69u;
@@ -593,7 +592,7 @@ fn beam_first(p: ptr<function, GpuPhoton>, partner_tag: u32) {
         return;
     }
     (*p).c[0] = (*p).c[0] | FLAG_BEAM_COLL;
-    let e = ((*p).c[0] >> 17u) & 7u;
+    let e = emit_tag((*p).c[0]);
     let x = (*p).a.xyz;
     var region = 2u;
     var rho = 0.0;
@@ -627,7 +626,7 @@ fn beam_near(p: ptr<function, GpuPhoton>, q_c0: u32) {
     if (((*p).c[0] & FLAG_BEAM) == 0u) {
         return;
     }
-    let e = ((*p).c[0] >> 17u) & 7u;
+    let e = emit_tag((*p).c[0]);
     if (e == 0u || e > params.n_bodies) {
         return;
     }
@@ -639,7 +638,7 @@ fn beam_near(p: ptr<function, GpuPhoton>, q_c0: u32) {
     if (s < 0.0 || s >= 1.0 || z < rho) {
         return;
     }
-    let qe = (q_c0 >> 17u) & 7u;
+    let qe = emit_tag(q_c0);
     var k = 3u;
     if (qe == 0u) {
         k = 0u;
@@ -655,7 +654,6 @@ fn beam_near(p: ptr<function, GpuPhoton>, q_c0: u32) {
 const FLAG_PIPED: u32 = 1u << 24u;
 const FLAG_LANE: u32 = 1u << 25u;
 const TALLY_FAR: u32 = 3056u;
-const TALLY_CHAN: u32 = 3080u;
 
 // Doc §15.53 channel spin rule (halbach.pdf; test knob). Bit 14 of maze_mode
 // on, eta = bits 16..23 / 255. Called for a pair holding a piped photon,
@@ -672,11 +670,11 @@ const TALLY_CHAN: u32 = 3080u;
 // reverses with its spin unchanged, so its helicity flips (reflected photons
 // are antiphotons).
 fn chan_collide(pa: ptr<function, GpuPhoton>, pb: ptr<function, GpuPhoton>) {
-    var bi = ((*pa).c[2] & 7u);
+    var bi = ((*pa).c[2] & INSIDE_MASK);
     if (bi == 0u) {
-        bi = ((*pb).c[2] & 7u);
+        bi = ((*pb).c[2] & INSIDE_MASK);
     }
-    let slot = TALLY_CHAN + min(max(bi, 1u) - 1u, 3u) * 4u;
+    let slot = TALLY_CHAN + (max(bi, 1u) - 1u) * 4u;
     let da = (*pa).b.xyz;
     let db = (*pb).b.xyz;
     if (dot(da, db) >= 0.0) {
@@ -840,9 +838,9 @@ fn try_pair(i: u32, j: u32, key_base: u32, draw0: u32, g_max: f32, size_max: f32
     }
 
     {
-        let tag_a = min((pa.c[0] >> 17u) & 7u, 4u);
-        let tag_b = min((pb.c[0] >> 17u) & 7u, 4u);
-        atomicAdd(&tallies[TALLY_XCOLL_IDX + min(tag_a, tag_b) * 5u + max(tag_a, tag_b)], 1);
+        let tag_a = emit_tag(pa.c[0]);
+        let tag_b = emit_tag(pb.c[0]);
+        atomicAdd(&tallies[TALLY_XCOLL + min(tag_a, tag_b) * EMIT_TAGS + max(tag_a, tag_b)], 1);
         if (tag_a != 0u && tag_b != 0u && tag_a != tag_b) {
             pa.c[0] = pa.c[0] | FLAG_XHIT;
             pb.c[0] = pb.c[0] | FLAG_XHIT;
@@ -851,9 +849,9 @@ fn try_pair(i: u32, j: u32, key_base: u32, draw0: u32, g_max: f32, size_max: f32
         let cb0 = pb.c[0];
         beam_near(&pa, cb0);
         beam_near(&pb, ca0);
-        beam_first(&pa, (pb.c[0] >> 17u) & 7u);
-        beam_first(&pb, (pa.c[0] >> 17u) & 7u);
-        far_tally(pa.a.xyz, (pa.c[0] >> 17u) & 7u, (pb.c[0] >> 17u) & 7u);
+        beam_first(&pa, emit_tag(pb.c[0]));
+        beam_first(&pb, emit_tag(pa.c[0]));
+        far_tally(pa.a.xyz, emit_tag(pa.c[0]), emit_tag(pb.c[0]));
         // Doc §15.52: a collision ends a photon's guided run down a pipe.
         pa.c[0] = pa.c[0] & ~FLAG_PIPED;
         pb.c[0] = pb.c[0] & ~FLAG_PIPED;

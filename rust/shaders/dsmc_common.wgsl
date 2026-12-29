@@ -207,6 +207,29 @@ fn axial_helicity(p: ptr<function, GpuPhoton>, w_outer: vec3<f32>, d: vec3<f32>)
 }
 
 
+// "No body": returned by body searches that find nothing.
+const NO_BODY: u32 = 0xFFFFFFFFu;
+// Photon c[2], passage state: bits 0-4 = inside body index + 1 (0 = outside),
+// bits 5-10 = entry latitude bin, 11-14 = entry angle-to-pole bin (doc §15),
+// 15-31 = contacts this passage.
+const INSIDE_MASK: u32 = 31u;
+const PASS_LAT_SHIFT: u32 = 5u;
+const PASS_ABIN_SHIFT: u32 = 11u;
+const PASS_CONTACT_SHIFT: u32 = 15u;
+
+// Doc §15.10 emitter tag: 1 + the body whose maze last emitted the photon (0 =
+// never captured). Low 3 bits at 17-19, high 2 bits at 3-4. Bits 3-4 are the
+// Absorber model's source index, set only together with the "emitted" flag
+// (bit 1), which photons of the Shells and Ball models never carry.
+fn emit_tag(c0: u32) -> u32 {
+    return ((c0 >> 17u) & 7u) | (select((c0 >> 3u) & 3u, 0u, (c0 & 2u) != 0u) << 3u);
+}
+// c0 re-tagged as emitted by body b; clears the crossed-emission flag (bit 21).
+fn with_emitter(c0: u32, b: u32) -> u32 {
+    let t = b + 1u;
+    return (c0 & ~((7u << 17u) | (3u << 3u) | (1u << 21u))) | ((t & 7u) << 17u) | ((t >> 3u) << 3u);
+}
+
 // Doc §15.59 photon mix: birth level in photon flag bits 26-27.
 const FLAG_BIRTH_SHIFT: u32 = 26u;
 

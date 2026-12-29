@@ -55,7 +55,6 @@ const FLAG_SPECIES_PLUS: u32 = 4u;
 const SOURCE_SHIFT: u32 = 3u;
 
 const HIST_BINS: u32 = 36u;
-const HIST_MAX_BODIES: u32 = 4u;
 const HIST_EMISSION_BLOCK: u32 = 0u;
 
 @group(0) @binding(0) var<storage, read_write> photons: array<GpuPhoton>;

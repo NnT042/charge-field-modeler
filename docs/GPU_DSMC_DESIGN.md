@@ -7719,6 +7719,16 @@ not clearly grow in three of the four runs (as expected), and grows a little in 
 Test running: the same wide, soft, k 0.21 alphas with every spin axis locked upright (CFM_D_INERTIA=0, CFM_D_LSPIN=0: contacts and photon forces still act, tilting does not). In the k 0.21 runs the tilts grew along with the opposite shift (0 to about 2 deg). Expected if tilts feed the opposite slip: it stays small (under about 0.1),
 while the together shift still grows. If the opposite slip grows as before, contacts or the coupling to the other motions are left. ISABELLE queue104 (radius 6, seeds 2, 1, 12000 tu), ESTELLE tc104/q104e.sh (radius 8, seeds 2, 1, 6000 tu, after its last 0.16 run).
 
+### 15.93 More than four bodies (2026-12-29)
+
+The engine now takes up to 16 bodies in the Shells and Ball models (`gpu_types::MAX_BODIES`; the old Absorber model stays at 4). Every per-body tally, buffer and shader constant follows from that one number: `gpu_types::body_consts_wgsl` writes the constants that `engine::load` puts in front of the shaders, so
+there are no per-body offsets to keep in sync by hand any more. The photon's emitter tag has 5 bits (hard ceiling 31 bodies): the old 3 at flag bits 17-19 plus bits 3-4, which only the Absorber model used. The "inside body" field in c[2] has 5 bits too. The relay channel test (CFM_D_RELAY) still takes 4 bodies at most.
+
+Checks:
+- pnnp, free and frozen, 500 steps, old engine (cfm92) against new (cfm93): every printed number the same, push-by-source tables included.
+- pnnp plus eight specks (electrons of radius 0.001): the alpha in slots 0-3 against slots 8-11: same forces, torques, collision counts and push by source for each body.
+- All 49 GPU gates pass.
+
 ## 12. Out of scope for this step
 
 Moving or rotating bodies (atom-mode coupling), the Godot live view, >44M photons,

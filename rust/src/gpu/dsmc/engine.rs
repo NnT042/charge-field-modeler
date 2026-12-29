@@ -22,13 +22,13 @@ use crate::gpu::kernel::{workgroup_grid_for_threads, Kernel};
 use crate::gpu::sort::CellSorter;
 
 use super::config::{BodyModel, Boundary, DsmcConfig, GpuClass, EmissionMode, ExchangeRule, GpuOrient, MeshMode, RateKernel, SpeedMode, StiffnessShed};
-use super::gpu_types::{GpuBody, GpuInjectParams, GpuParams, GpuPhoton, HIST_LEN, TALLY_LEN};
+use super::gpu_types::{body_consts_wgsl, GpuBody, GpuInjectParams, GpuParams, GpuPhoton, EMIT_TAGS, HIST_LEN, MAX_BODIES, TALLY_LEN};
 use super::precompute::{precompute, Grid};
 
 const COMMON_WGSL: &str = include_str!("../../../shaders/dsmc_common.wgsl");
 
 fn load(ctx: &GpuContext, common: bool, src: &str) -> Kernel {
-    let full = if common { format!("{COMMON_WGSL}\n{src}") } else { src.to_string() };
+    let full = if common { format!("{}\n{COMMON_WGSL}\n{src}", body_consts_wgsl()) } else { src.to_string() };
     let module = ctx.load_wgsl_compute(&full);
     Kernel::new(ctx, &module, "main")
 }
@@ -99,16 +99,16 @@ pub struct Totals {
     pub size_overflow: i64,
 
     // --- Doc §14: permeable shell bodies (per body) ---
-    pub sh_entries: [i64; 4],
-    pub sh_exits: [i64; 4],
-    pub sh_through: [i64; 4],
-    pub sh_contacts: [i64; 4],
-    pub sh_clean: [i64; 4],
-    pub sh_exit_band: [[i64; 3]; 4],
-    pub sh_exit_band_hel: [[f64; 3]; 4],
-    pub sh_dp: [[f64; 3]; 4],
-    pub sh_torque: [[f64; 3]; 4],
-    pub sh_work: [f64; 4],
+    pub sh_entries: [i64; MAX_BODIES],
+    pub sh_exits: [i64; MAX_BODIES],
+    pub sh_through: [i64; MAX_BODIES],
+    pub sh_contacts: [i64; MAX_BODIES],
+    pub sh_clean: [i64; MAX_BODIES],
+    pub sh_exit_band: [[i64; 3]; MAX_BODIES],
+    pub sh_exit_band_hel: [[f64; 3]; MAX_BODIES],
+    pub sh_dp: [[f64; 3]; MAX_BODIES],
+    pub sh_torque: [[f64; 3]; MAX_BODIES],
+    pub sh_work: [f64; MAX_BODIES],
 
     // --- Doc §15 ball ---
     pub ball_overlap: i64,
@@ -130,19 +130,19 @@ pub struct Totals {
     pub maze_az: Vec<i64>,
     /// Doc §15.10: captures [body][emitter tag] and the two-body line flux
     /// (gpu_types::TALLY_LINE layout).
-    pub feed: [[i64; 5]; 4],
+    pub feed: [[i64; EMIT_TAGS]; MAX_BODIES],
     pub line: Vec<i64>,
     /// Doc §15.11: tank in/out per body, capture latitude (body 0, by
     /// never-captured / recaptured), envelope captures per body.
-    pub hold: [[i64; 2]; 4],
+    pub hold: [[i64; 2]; MAX_BODIES],
     pub capt_lat: Vec<i64>,
-    pub env_capt: [i64; 4],
+    pub env_capt: [i64; MAX_BODIES],
     /// Doc §15.24: photons passed through the through-charge hole.
-    pub hole_pass: [i64; 4],
+    pub hole_pass: [i64; MAX_BODIES],
     /// Doc §15.40: photon spin angular momentum taken in by body b, by
     /// category (north entry)*2 + (species plus), and sent out.
-    pub spin_in: [[[f64; 3]; 4]; 4],
-    pub spin_out: [[f64; 3]; 4],
+    pub spin_in: [[[f64; 3]; 4]; MAX_BODIES],
+    pub spin_out: [[f64; 3]; MAX_BODIES],
     /// Doc §15.41: push by source, raw fixed-point sums (TALLY_SCALE) laid
     /// out as TALLY_SRC_IN / TALLY_SRC_OUT; counts as TALLY_SRC_N; collisions
     /// by emitter-tag pair as TALLY_XCOLL.
@@ -158,7 +158,7 @@ pub struct Totals {
     /// len gpu_types::TALLY_FAR_LEN.
     pub far: Vec<i64>,
     /// Doc §15.53: channel spin rule events per body, len
-    /// gpu_types::TALLY_CHAN_LEN ([pass, bounce, co-moving, energy*SCALE] x 4).
+    /// gpu_types::TALLY_CHAN_LEN ([pass, bounce, co-moving, energy*SCALE] per body).
     pub chan: Vec<i64>,
     /// Doc §15.77: relay channel events, len gpu_types::TALLY_RELAY_LEN.
     pub relay: Vec<i64>,
@@ -251,7 +251,7 @@ impl Totals {
             self.live_birth[k] += other.live_birth[k];
         }
         self.size_overflow += other.size_overflow;
-        for b in 0..4 {
+        for b in 0..MAX_BODIES {
             self.sh_entries[b] += other.sh_entries[b];
             self.sh_exits[b] += other.sh_exits[b];
             self.sh_through[b] += other.sh_through[b];
@@ -287,14 +287,14 @@ impl Totals {
         }
         add_vec(&mut self.maze_lat, &other.maze_lat);
         add_vec(&mut self.maze_az, &other.maze_az);
-        for b in 0..4 {
-            for t in 0..5 {
+        for b in 0..MAX_BODIES {
+            for t in 0..EMIT_TAGS {
                 self.feed[b][t] += other.feed[b][t];
             }
         }
         add_vec(&mut self.line, &other.line);
         add_vec(&mut self.relay, &other.relay);
-        for b in 0..4 {
+        for b in 0..MAX_BODIES {
             self.hold[b][0] += other.hold[b][0];
             self.hold[b][1] += other.hold[b][1];
             self.env_capt[b] += other.env_capt[b];
@@ -329,7 +329,11 @@ impl Totals {
 
     /// Sum of absorbed counts (both kind, both species) for one body -- the
     /// per-step scalar the pump EMA tracks (doc §3.3).
+    /// Absorber model only, so 0 for any body past its 4.
     pub fn absorbed_total(&self, body: usize) -> i64 {
+        if body >= self.absorbed.len() {
+            return 0;
+        }
         self.absorbed[body][0][0] + self.absorbed[body][0][1] + self.absorbed[body][1][0] + self.absorbed[body][1][1]
     }
 
@@ -450,7 +454,7 @@ impl Totals {
             TALLY_SH_CLEAN, TALLY_SH_CONTACTS, TALLY_SH_DP, TALLY_SH_ENTRIES, TALLY_SH_EXITS, TALLY_SH_EXIT_BAND, TALLY_SH_EXIT_BAND_HEL,
             TALLY_SH_THROUGH, TALLY_SH_TORQUE, TALLY_SH_WORK,
         };
-        for b in 0..4 {
+        for b in 0..MAX_BODIES {
             self.sh_entries[b] += raw[TALLY_SH_ENTRIES + b] as i64;
             self.sh_exits[b] += raw[TALLY_SH_EXITS + b] as i64;
             self.sh_through[b] += raw[TALLY_SH_THROUGH + b] as i64;
@@ -496,15 +500,15 @@ impl Totals {
         add_vec(&mut self.maze_lat, &ml);
         add_vec(&mut self.maze_az, &ma);
         use super::gpu_types::{LINE_N, TALLY_FEED, TALLY_LINE};
-        for b in 0..4 {
-            for t in 0..5 {
-                self.feed[b][t] += raw[TALLY_FEED + b * 5 + t] as i64;
+        for b in 0..MAX_BODIES {
+            for t in 0..EMIT_TAGS {
+                self.feed[b][t] += raw[TALLY_FEED + b * EMIT_TAGS + t] as i64;
             }
         }
         let ln: Vec<i64> = raw[TALLY_LINE..TALLY_LINE + LINE_N * 6].iter().map(|&x| x as i64).collect();
         add_vec(&mut self.line, &ln);
         use super::gpu_types::{TALLY_CAPT_LAT, TALLY_ENV_CAPT, TALLY_HOLD};
-        for b in 0..4 {
+        for b in 0..MAX_BODIES {
             self.hold[b][0] += raw[TALLY_HOLD + b * 2] as i64;
             self.hold[b][1] += raw[TALLY_HOLD + b * 2 + 1] as i64;
             self.env_capt[b] += raw[TALLY_ENV_CAPT + b] as i64;
@@ -520,12 +524,12 @@ impl Totals {
         let cl: Vec<i64> = raw[TALLY_CAPT_LAT..TALLY_CAPT_LAT + 360].iter().map(|&x| x as i64).collect();
         add_vec(&mut self.capt_lat, &cl);
         {
-            use super::gpu_types::{TALLY_SRC_IN, TALLY_SRC_N, TALLY_SRC_OUT, TALLY_XCOLL};
+            use super::gpu_types::{SRC_CATS, TALLY_SRC_IN, TALLY_SRC_N, TALLY_SRC_OUT, TALLY_XCOLL};
             let grab = |lo: usize, len: usize| -> Vec<i64> { raw[lo..lo + len].iter().map(|&x| x as i64).collect() };
-            add_vec(&mut self.src_in, &grab(TALLY_SRC_IN, 480));
-            add_vec(&mut self.src_n, &grab(TALLY_SRC_N, 80));
-            add_vec(&mut self.src_out, &grab(TALLY_SRC_OUT, 24));
-            add_vec(&mut self.xcoll, &grab(TALLY_XCOLL, 25));
+            add_vec(&mut self.src_in, &grab(TALLY_SRC_IN, MAX_BODIES * SRC_CATS * 6));
+            add_vec(&mut self.src_n, &grab(TALLY_SRC_N, MAX_BODIES * SRC_CATS));
+            add_vec(&mut self.src_out, &grab(TALLY_SRC_OUT, MAX_BODIES * 6));
+            add_vec(&mut self.xcoll, &grab(TALLY_XCOLL, EMIT_TAGS * EMIT_TAGS));
             add_vec(&mut self.beam, &grab(super::gpu_types::TALLY_BEAM, super::gpu_types::TALLY_BEAM_LEN));
             add_vec(&mut self.far, &grab(super::gpu_types::TALLY_FAR, super::gpu_types::TALLY_FAR_LEN));
             add_vec(&mut self.chan, &grab(super::gpu_types::TALLY_CHAN, super::gpu_types::TALLY_CHAN_LEN));
@@ -634,9 +638,13 @@ impl DsmcEngine {
         }
         if config.body_model != BodyModel::Absorber {
             assert!(config.exchange_rule == ExchangeRule::RoughSphere, "Shells bodies use the rough-sphere photon mechanics");
-            assert!(config.bodies.len() <= 4, "at most 4 bodies");
+            assert!(config.bodies.len() <= MAX_BODIES, "at most {MAX_BODIES} bodies (gpu_types::MAX_BODIES)");
+            assert!(config.rough.relay == 0 || config.bodies.len() <= 4, "the relay channel test holds at most 4 bodies");
             assert!(config.body_model == BodyModel::Ball || config.rough.grain_mode == super::config::GrainMode::EdgeC, "grain modes Rigid/RigidInner need the ball model");
             assert!(config.body_model == BodyModel::Ball || config.rough.maze == super::config::MazeMode::Off, "the maze emission law needs the ball model");
+        }
+        if config.body_model == BodyModel::Absorber {
+            assert!(config.bodies.len() <= 4, "Absorber bodies: at most 4");
         }
         let grid = Grid::new(&config);
         let n_bodies = config.bodies.len();
@@ -716,7 +724,7 @@ impl DsmcEngine {
                 })
                 .collect(),
         };
-        let shells_buf = ctx.zeroed_storage_buffer::<[f32; 4]>(32, wgpu::BufferUsages::empty());
+        let shells_buf = ctx.zeroed_storage_buffer::<[f32; 4]>(MAX_BODIES * 8, wgpu::BufferUsages::empty());
         let ballkeys_buf = ctx.zeroed_storage_buffer::<[f32; 4]>(super::gpu_types::BALLKEY_LEN, wgpu::BufferUsages::empty());
 
         let inject_emit_kernel = load(ctx, true, include_str!("../../../shaders/dsmc_inject_emit.wgsl"));
@@ -994,7 +1002,7 @@ impl DsmcEngine {
         if self.shell_bodies.is_empty() {
             return;
         }
-        let mut data = vec![[0.0f32; 4]; 32];
+        let mut data = vec![[0.0f32; 4]; MAX_BODIES * 8];
         for (b, body) in self.shell_bodies.iter().enumerate() {
             for (k, f) in body.frames().iter().enumerate() {
                 data[b * 8 + 2 * k] = [f.origin.x as f32, f.origin.y as f32, f.origin.z as f32, f.radius as f32];
@@ -1010,9 +1018,10 @@ impl DsmcEngine {
     /// Doc §15/§15.8: 9 keyframes per body over this step (s * dt/8) plus the
     /// unresolved inner levels; layout in gpu_types::BALLKEY_STRIDE.
     pub fn ball_keyframes(&self) -> Vec<[f32; 4]> {
-        use super::gpu_types::{BALLKEY_COPY_BASE, BALLKEY_COPY_COUNTS, BALLKEY_LEN, BALLKEY_STRIDE, BALL_COPY_MAX};
-        let mut data = vec![[0.0f32; 4]; BALLKEY_LEN];
+        use super::gpu_types::{BALLKEY_COPY_BASE, BALLKEY_STRIDE, BALL_COPY_MAX};
         let n_copies = (self.config.rough.ball_copies as usize).clamp(1, BALL_COPY_MAX);
+        // Only the copy blocks of the bodies present are filled and uploaded.
+        let mut data = vec![[0.0f32; 4]; BALLKEY_COPY_BASE + self.shell_bodies.len() * (BALL_COPY_MAX - 1) * 36];
         for (b, body) in self.shell_bodies.iter().enumerate() {
             // Doc §15.45: copy m (1..n) is this body at time offset tau_m
             // along its own trace. The offsets are golden-ratio stratified
@@ -1020,9 +1029,6 @@ impl DsmcEngine {
             // trace's phases evenly; they are fixed, and each copy moves on
             // with the body.
             let nc = if body.lepton { 1 } else { n_copies };
-            if b < 4 {
-                data[BALLKEY_COPY_COUNTS][b] = nc as f32;
-            }
             let slowest = (0..4).map(|i| body.rate(i).abs()).filter(|r| *r > 0.0).fold(f64::INFINITY, f64::min);
             let window = if slowest.is_finite() { 4.0 * std::f64::consts::TAU / slowest } else { 0.0 };
             // The real ball (m = 0) is written by the loop below.
@@ -1072,6 +1078,8 @@ impl DsmcEngine {
                 data[base + 3] = [q.x as f32, q.y as f32, q.z as f32, q.w as f32];
                 sb.advance(self.config.dt / 8.0);
             }
+            // Doc §15.45: keyframe 1's velocity.w = the copy count.
+            data[b * BALLKEY_STRIDE + 6][3] = if body.lepton { 1.0 } else { n_copies as f32 };
             // Doc §15.92: keyframe 0's velocity.w = sprinkler speed (factor x
             // the outer spin's signed equatorial surface speed; 0 = off).
             data[b * BALLKEY_STRIDE + 2][3] = if body.lepton { 0.0 } else { (self.config.rough.maze_swirl * body.signs[3] * body.speeds[3]) as f32 };
@@ -1156,6 +1164,9 @@ impl DsmcEngine {
 
     pub fn inject_batch(&mut self, ctx: &GpuContext, n_ambient: u32, emit_counts: &[u32]) {
         let n_emit_total: u32 = emit_counts.iter().sum();
+        // Emitted photons keep their source body in the bits that widen the
+        // emitter tag past 7 (gpu_types::GpuPhoton::emit_tag).
+        assert!(n_emit_total == 0 || self.config.bodies.len() <= 4, "body emission counts need 4 bodies or fewer");
         let total = n_ambient + n_emit_total;
         if total == 0 {
             return;
@@ -1498,7 +1509,7 @@ impl DsmcEngine {
             if steps_in_block == block || steps_done == avg_steps {
                 let dt_block = steps_in_block as f64 * self.config.dt;
                 let absorbed_rate: Vec<f64> = (0..n_bodies).map(|b| block_totals.absorbed_total(b) as f64 / dt_block).collect();
-                let emitted_rate: Vec<f64> = (0..n_bodies).map(|b| block_totals.emitted[b] as f64 / dt_block).collect();
+                let emitted_rate: Vec<f64> = (0..n_bodies).map(|b| block_totals.emitted.get(b).copied().unwrap_or(0) as f64 / dt_block).collect();
                 blocks.push(SteadyBlock {
                     step: self.step,
                     live: self.n_live,

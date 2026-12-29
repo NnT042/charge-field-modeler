@@ -27,7 +27,7 @@ use super::config::{
     SpeedMode, StiffnessShed,
 };
 use super::engine::{DsmcEngine, Totals};
-use super::gpu_types::{GpuPhoton, BALLKEY_STRIDE, FLAG_ALIVE, FLAG_SPECIES_PLUS};
+use super::gpu_types::{GpuPhoton, BALLKEY_STRIDE, EMIT_TAGS, FLAG_ALIVE, FLAG_SPECIES_PLUS, MAX_BODIES, SRC_CATS};
 use super::config::{GrainMode, MazeMode};
 use crate::baryon_shells::{matter_velocity, region_of, PROTON_STATES};
 use crate::gpu::context::GpuContext;
@@ -1631,7 +1631,7 @@ fn turned_body_emits_in_its_own_frame() {
         let ph = engine.read_photons(&ctx);
         let near: Vec<DVec3> = ph
             .iter()
-            .filter(|q| q.c[0] & FLAG_ALIVE != 0 && (q.c[0] >> 17) & 7 == 1)
+            .filter(|q| q.c[0] & FLAG_ALIVE != 0 && q.emit_tag() == 1)
             .filter(|q| DVec3::new(q.a[0] as f64, q.a[1] as f64, q.a[2] as f64).length() < 1.5)
             .map(|q| DVec3::new(q.b[0] as f64, q.b[1] as f64, q.b[2] as f64))
             .collect();
@@ -2150,14 +2150,14 @@ fn spin_line(sin: &[[f64; 3]; 4], sout: &[f64; 3], a: DVec3, time: f64) -> Strin
 
 /// Doc §15.41: one body's push by source, per unit time: force and torque
 /// (about the body centre) brought in by the photons it takes in or
-/// deflects, by the 20 categories of TALLY_SRC_IN (emitter tag*4 + north
+/// deflects, by the SRC_CATS categories of TALLY_SRC_IN (emitter tag*4 + north
 /// entry*2 + crossed another body's emission), their counts, and the recoil
 /// of what it sends out.
 #[derive(Clone)]
 struct SrcTab {
-    f: [DVec3; 20],
-    t: [DVec3; 20],
-    n: [f64; 20],
+    f: [DVec3; SRC_CATS],
+    t: [DVec3; SRC_CATS],
+    n: [f64; SRC_CATS],
     fo: DVec3,
     to: DVec3,
 }
@@ -2180,7 +2180,7 @@ fn helix_radius_of(top: u8) -> f64 {
 /// Doc §15.53: channel spin rule events per body per unit time.
 fn chan_line<S: AsRef<str>>(chan: &[i64], n: usize, classes: &[S], time: f64) -> String {
     let mut parts = Vec::new();
-    for b in 0..n.min(4) {
+    for b in 0..n {
         let c = &chan[b * 4..b * 4 + 4];
         if c.iter().all(|&v| v == 0) {
             continue;
@@ -2219,21 +2219,23 @@ fn far_line(far: &[i64], time: f64) -> String {
 fn src_tab(t: &Totals, b: usize, time: f64) -> SrcTab {
     let s = super::gpu_types::TALLY_SCALE * time;
     let v = |x: &[i64]| DVec3::new(x[0] as f64, x[1] as f64, x[2] as f64) / s;
-    let mut o = SrcTab { f: [DVec3::ZERO; 20], t: [DVec3::ZERO; 20], n: [0.0; 20], fo: DVec3::ZERO, to: DVec3::ZERO };
+    let mut o = SrcTab { f: [DVec3::ZERO; SRC_CATS], t: [DVec3::ZERO; SRC_CATS], n: [0.0; SRC_CATS], fo: DVec3::ZERO, to: DVec3::ZERO };
     if t.src_in.is_empty() {
         return o;
     }
-    for c in 0..20 {
-        let i = (b * 20 + c) * 6;
+    for c in 0..SRC_CATS {
+        let i = (b * SRC_CATS + c) * 6;
         o.f[c] = v(&t.src_in[i..i + 3]);
         o.t[c] = v(&t.src_in[i + 3..i + 6]);
-        o.n[c] = t.src_n[b * 20 + c] as f64 / time;
+        o.n[c] = t.src_n[b * SRC_CATS + c] as f64 / time;
     }
     o.fo = v(&t.src_out[b * 6..b * 6 + 3]);
     o.to = v(&t.src_out[b * 6 + 3..b * 6 + 6]);
     o
 }
 
+/// Saves a lone body's table: tags 0 and 1 only, so the first 20 categories
+/// (the file layout from before MAX_BODIES) hold all of it.
 fn src_tab_save(path: &std::path::Path, s: &SrcTab) {
     let mut v: Vec<f64> = Vec::new();
     for c in 0..20 {
@@ -2249,7 +2251,7 @@ fn src_tab_load(path: &std::path::Path) -> Option<SrcTab> {
         return None;
     }
     let d = |i: usize| DVec3::new(v[i], v[i + 1], v[i + 2]);
-    let mut o = SrcTab { f: [DVec3::ZERO; 20], t: [DVec3::ZERO; 20], n: [0.0; 20], fo: d(140), to: d(143) };
+    let mut o = SrcTab { f: [DVec3::ZERO; SRC_CATS], t: [DVec3::ZERO; SRC_CATS], n: [0.0; SRC_CATS], fo: d(140), to: d(143) };
     for c in 0..20 {
         o.f[c] = d(c * 7);
         o.t[c] = d(c * 7 + 3);
@@ -2281,7 +2283,7 @@ fn src_print(b: usize, classes: &[&str], s: &SrcTab, alone: Option<&SrcTab>, q: 
     let mut tot_t = DVec3::ZERO;
     let mut tot_fa = DVec3::ZERO;
     let mut tot_ta = DVec3::ZERO;
-    for tag in 0..5 {
+    for tag in 0..=classes.len() {
         let name = if tag == 0 { "ambient (never captured)".to_string() } else if tag == b + 1 { "own emission".to_string() } else if tag - 1 < classes.len() { format!("from {}{}", &classes[tag - 1][..1], tag - 1) } else { continue };
         // The lone body: tag 0 ambient, tag 1 its own emission.
         let atag = if tag == 0 { Some(0) } else if tag == b + 1 { Some(1) } else { None };
@@ -2323,7 +2325,7 @@ fn src_print(b: usize, classes: &[&str], s: &SrcTab, alone: Option<&SrcTab>, q: 
 }
 
 /// Doc §15.56: meridional bubble map taken inside report_deuteron (same
-/// bins and JSON keys as report_flowmap, plus tags for up to 4 bodies).
+/// bins and JSON keys as report_flowmap, plus a tag share per body).
 /// Bodies must sit on the z axis (the map averages round it).
 struct BubbleMap {
     dr: f64,
@@ -2335,7 +2337,7 @@ struct BubbleMap {
     vr: Vec<f64>,
     vz: Vec<f64>,
     vp: Vec<f64>,
-    tags: Vec<[f64; 5]>,
+    tags: Vec<[f64; EMIT_TAGS]>,
     plus: Vec<f64>,
 }
 
@@ -2346,7 +2348,7 @@ impl BubbleMap {
         let nr = (r_max / dr).round() as usize;
         let nz = (2.0 * r_max / dr).round() as usize;
         let c = nr * nz;
-        BubbleMap { dr, r_max, nr, nz, snaps: 0, cnt: vec![0.0; c], vr: vec![0.0; c], vz: vec![0.0; c], vp: vec![0.0; c], tags: vec![[0.0; 5]; c], plus: vec![0.0; c] }
+        BubbleMap { dr, r_max, nr, nz, snaps: 0, cnt: vec![0.0; c], vr: vec![0.0; c], vz: vec![0.0; c], vp: vec![0.0; c], tags: vec![[0.0; EMIT_TAGS]; c], plus: vec![0.0; c] }
     }
 
     fn add(&mut self, photons: &[GpuPhoton]) {
@@ -2368,7 +2370,7 @@ impl BubbleMap {
             self.vr[i] += vr;
             self.vz[i] += vz;
             self.vp[i] += vp;
-            self.tags[i][(((p.c[0] >> 17) & 7) as usize).min(4)] += 1.0;
+            self.tags[i][p.emit_tag()] += 1.0;
             if p.c[0] & FLAG_SPECIES_PLUS != 0 {
                 self.plus[i] += 1.0;
             }
@@ -2391,7 +2393,7 @@ impl BubbleMap {
         js += &format!("\"vz\":[{}],", col(&|i| self.vz[i] / self.cnt[i].max(1.0)));
         js += &format!("\"vphi\":[{}],", col(&|i| self.vp[i] / self.cnt[i].max(1.0)));
         js += &format!("\"tag_amb\":[{}],", col(&|i| self.tags[i][0] / self.cnt[i].max(1.0)));
-        for b in 0..4 {
+        for b in 0..bodies.len().max(4) {
             js += &format!("\"tag_b{b}\":[{}],", col(&|i| self.tags[i][b + 1] / self.cnt[i].max(1.0)));
         }
         js += &format!("\"plus\":[{}]}}", col(&|i| self.plus[i] / self.cnt[i].max(1.0)));
@@ -2826,7 +2828,7 @@ fn report_deuteron() {
     // x = -+b, antiparallel (each sits under/over its own proton, as in the
     // free deuteron). CFM_D_A, CFM_D_B (2.16 each: p-n distance 3.05).
     let n = classes.len();
-    assert!(n >= 2 && n <= 4, "2-4 bodies");
+    assert!(n >= 2 && n <= MAX_BODIES, "2-{MAX_BODIES} bodies");
     let layout = env("CFM_D_LAYOUT", "chain");
     let parse_ors = |d: &str| -> Vec<GpuOrient> { env("CFM_D_ORIENTS", d).chars().map(|c| if c == 'd' { GpuOrient::PoleDown } else { GpuOrient::PoleOn }).collect() };
     // CFM_D_LAYOUT=custom (doc §15.21): CFM_D_POS "x,y,z;x,y,z;..." and
@@ -3174,12 +3176,12 @@ fn report_deuteron() {
                 l_ang[b] += jr;
                 if nalign > 0.0 && classes[b] == "neutron" && !t.src_in.is_empty() {
                     let mut sv = DVec3::ZERO;
-                    for c in 0..20 {
+                    for c in 0..(n + 1) * 4 {
                         let tag = c / 4;
                         if tag == 0 || tag == b + 1 {
                             continue;
                         }
-                        let i = (b * 20 + c) * 6;
+                        let i = (b * SRC_CATS + c) * 6;
                         let vc = DVec3::new(t.src_in[i] as f64, t.src_in[i + 1] as f64, t.src_in[i + 2] as f64);
                         sv += if nalign_src == "sum" || vc.dot(a) >= 0.0 { vc } else { -vc };
                     }
@@ -3397,7 +3399,7 @@ fn report_deuteron() {
             src_print(b, &classes, &src_tab(&src_tot, b, time), src_alone.get(classes[b]), q[b], u, q[b] * DVec3::Z);
         }
         if !src_tot.xcoll.is_empty() {
-            let xc = |i: usize, k: usize| src_tot.xcoll[i.min(k) * 5 + i.max(k)] as f64 / time;
+            let xc = |i: usize, k: usize| src_tot.xcoll[i.min(k) * EMIT_TAGS + i.max(k)] as f64 / time;
             let all: f64 = src_tot.xcoll.iter().sum::<i64>() as f64 / time;
             let mut line = format!("collisions per unit time by emitter: all {all:.0}, ambient-ambient {:.0}", xc(0, 0));
             for b in 0..n {
@@ -3772,7 +3774,7 @@ fn report_flowmap() {
             s_vr[i] += vr;
             s_vz[i] += vz;
             s_vp[i] += vp;
-            let tag = ((p.c[0] >> 17) & 7) as usize;
+            let tag = p.emit_tag();
             tags[i][tag.min(2)] += 1.0;
             if p.c[0] & FLAG_SPECIES_PLUS != 0 {
                 plus[i] += 1.0;
@@ -4367,7 +4369,7 @@ fn crowded_cells(engine: &DsmcEngine, ctx: &GpuContext) -> String {
             e[3] += 1.0;
         }
         // Came out of a body at some point (emit tag, bits 17-19).
-        if (p.c[0] >> 17) & 7 != 0 {
+        if p.emit_tag() != 0 {
             e[4] += 1.0;
         }
         // Direction toward the axis (+ = converging on it).

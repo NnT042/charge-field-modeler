@@ -30,11 +30,23 @@ pub struct GpuPhoton {
     pub g: [f32; 4],
 }
 
+/// Most bodies one run can hold (Shells and Ball models). The old Absorber model
+/// stays at 4: its photon flags and tallies are laid out for 4. Every per-body
+/// buffer, tally and shader constant follows from this number (see
+/// `body_consts_wgsl`). Hard ceiling 31: the photon's emitter tag and its
+/// "inside body" field hold 5 bits each.
+pub const MAX_BODIES: usize = 16;
+/// Emitter tags: 0 = never captured, 1 + b = last emitted by body b.
+pub const EMIT_TAGS: usize = MAX_BODIES + 1;
+/// Push-by-source categories (doc §15.41): emitter tag*4 + north entry*2 +
+/// crossed another body's emission.
+pub const SRC_CATS: usize = EMIT_TAGS * 4;
+
 pub const FLAG_ALIVE: u32 = 1 << 0;
 pub const FLAG_KIND_EMITTED: u32 = 1 << 1;
 pub const FLAG_SPECIES_PLUS: u32 = 1 << 2;
 pub const SOURCE_SHIFT: u32 = 3;
-pub const SOURCE_MASK: u32 = 0b11 << SOURCE_SHIFT; // 2 bits -> up to 4 bodies
+pub const SOURCE_MASK: u32 = 0b11 << SOURCE_SHIFT; // 2 bits -> up to 4 bodies (Absorber only; the Ball model reuses them, see emit_tag)
 pub const CROSSED_SHIFT: u32 = 5;
 pub const ARRIVED_SHIFT: u32 = 9;
 pub const FLAG_COLLIDED_SINCE_CROSS: u32 = 1 << 13;
@@ -86,6 +98,15 @@ impl GpuPhoton {
 
     pub fn source_body(&self) -> u32 {
         (self.c[0] & SOURCE_MASK) >> SOURCE_SHIFT
+    }
+
+    /// Doc §15.10: 1 + the body that last emitted this photon, 0 = never
+    /// captured. Low 3 bits at 17-19, high 2 bits at 3-4 (the Absorber model's
+    /// source index, unused by ambient photons). Mirrors WGSL `emit_tag`.
+    pub fn emit_tag(&self) -> usize {
+        let c = self.c[0];
+        let hi = if self.is_emitted() { 0 } else { (c >> 3) & 3 };
+        (((c >> 17) & 7) | (hi << 3)) as usize
     }
 
     pub fn crossed_mask(&self) -> u32 {
@@ -431,23 +452,13 @@ pub const TALLY_STACK_CAPPED: usize = 234;
 pub const TALLY_ESC_LEVEL: usize = 235;
 
 // --- Doc §14: permeable shell bodies (per body, 4 bodies max) ---
-pub const TALLY_SH_ENTRIES: usize = 240;
 /// Passages that ended after >= 1 body contact (the body's "emission").
-pub const TALLY_SH_EXITS: usize = 244;
 /// Passages entering above +60 deg and leaving below -60 deg (or vice versa).
-pub const TALLY_SH_THROUGH: usize = 248;
-pub const TALLY_SH_CONTACTS: usize = 252;
 /// Passages with no contact (straight through, untouched).
-pub const TALLY_SH_CLEAN: usize = 256;
 /// Contacted exits by body x |latitude| band (0 polar, 1 mid, 2 equatorial).
-pub const TALLY_SH_EXIT_BAND: usize = 260;
-pub const TALLY_SH_EXIT_BAND_HEL: usize = 272;
 /// Momentum delivered to the body [body*3 + axis] (fixed-point).
-pub const TALLY_SH_DP: usize = 284;
 /// Torque from delivered linear momentum, (x - center) x dp (fixed-point).
-pub const TALLY_SH_TORQUE: usize = 296;
 /// Linear energy given to photons by the driven body (fixed-point).
-pub const TALLY_SH_WORK: usize = 308;
 
 // --- Doc §15: instantaneous ball ---
 /// Push-outs: a photon found touching or inside a ball that is still closing
@@ -491,7 +502,6 @@ pub const TALLY_MAZE_AZ: usize = 1641;
 
 /// Doc §15.10: ball captures by capturing body and emitter tag (0 = never
 /// captured before, 1 + b = last emitted by body b's maze): [b*5 + tag], len 20.
-pub const TALLY_FEED: usize = 1677;
 /// Doc §15.10 two-body line flux: planes perpendicular to the body-0 ->
 /// body-1 axis at u = -LINE_U0 + j*LINE_DU from body 0, inside radius 0.5:
 /// [(j*3 + tag class)*2 + dir], tag class 0 never captured / 1 body 0 /
@@ -502,25 +512,20 @@ pub const LINE_DU: f64 = 0.25;
 pub const LINE_N: usize = 41;
 
 /// Doc §15.11 holding tank: [b*2 + (0 taken in, 1 released)], len 8.
-pub const TALLY_HOLD: usize = 1943;
 /// Doc §15.11: body-0 envelope-capture latitude (entry point on the
 /// envelope; ball captures are in TALLY_HIT_LAT), [(0 never captured before
 /// / 1 recaptured)*180 + bin], len 360.
 pub const TALLY_CAPT_LAT: usize = 1951;
 /// Doc §15.11: envelope captures per body, len 4.
-pub const TALLY_ENV_CAPT: usize = 2311;
 
 /// Doc §15.13: cell-steps whose NTC candidates ran in parallel rounds.
 pub const TALLY_PAR_CELLS: usize = 2315;
 
 /// Doc §15.24: photons passed through the through-charge hole, per body, len 4.
-pub const TALLY_HOLE_PASS: usize = 2316;
 
 /// Doc §15.40: photon spin angular momentum taken in, per body and
 /// (north entry, species plus) category, len 48; sent out, per body, len 12.
 /// Scaled by SPIN_SCALE.
-pub const TALLY_SPIN_IN: usize = 2320;
-pub const TALLY_SPIN_OUT: usize = 2368;
 pub const SPIN_SCALE: f64 = 4194304.0;
 
 /// Doc §15.41 push by source: momentum and torque brought in per body and
@@ -528,10 +533,6 @@ pub const SPIN_SCALE: f64 = 4194304.0;
 /// emission), [(b*20 + cat)*6 + component], len 480 (TALLY_SCALE); counts
 /// [b*20 + cat], len 80; emission recoil [b*6 + component], len 24;
 /// collisions by emitter-tag pair [min*5 + max], len 25.
-pub const TALLY_SRC_IN: usize = 2380;
-pub const TALLY_SRC_N: usize = 2860;
-pub const TALLY_SRC_OUT: usize = 2940;
-pub const TALLY_XCOLL: usize = 2964;
 
 /// Doc §15.48 beam-fate tally (layout in dsmc_move.wgsl), len 27, then the
 /// §15.49 near-exit counter (dsmc_collide.wgsl beam_near), 10 bins x 4 = 40.
@@ -547,8 +548,6 @@ pub const TALLY_FAR_LEN: usize = 24;
 /// Doc §15.53 channel spin rule events, per body (4) x [passes (spin-up),
 /// bounces (spin-down), co-moving skips, energy moved (spin-up positive,
 /// spin-down negative; TALLY_SCALE)].
-pub const TALLY_CHAN: usize = 3080;
-pub const TALLY_CHAN_LEN: usize = 16;
 
 /// Doc §15.59 photon mix: live census by current level [k] and birth level
 /// [k] (1 in 64 photons sampled per step), and size-xsec acceptance clamps.
@@ -561,7 +560,93 @@ pub const TALLY_SIZE_OVERFLOW: usize = 3104;
 pub const TALLY_RELAY: usize = 3108;
 pub const TALLY_RELAY_LEN: usize = 24;
 
-pub const TALLY_LEN: usize = 3132;
+/// End of the fixed part of the tally buffer. The per-body tallies of the
+/// Shells and Ball models follow, sized by MAX_BODIES. (Their old 4-body places
+/// below this offset are unused.) The shaders get these offsets from
+/// `body_consts_wgsl`, so there is nothing to keep in sync by hand.
+pub const TALLY_FIXED_LEN: usize = 3132;
+
+pub const TALLY_SH_ENTRIES: usize = TALLY_FIXED_LEN;
+/// Passages that ended after >= 1 body contact (the body's "emission").
+pub const TALLY_SH_EXITS: usize = TALLY_SH_ENTRIES + MAX_BODIES;
+/// Passages entering above +60 deg and leaving below -60 deg (or vice versa).
+pub const TALLY_SH_THROUGH: usize = TALLY_SH_EXITS + MAX_BODIES;
+pub const TALLY_SH_CONTACTS: usize = TALLY_SH_THROUGH + MAX_BODIES;
+/// Passages with no contact (straight through, untouched).
+pub const TALLY_SH_CLEAN: usize = TALLY_SH_CONTACTS + MAX_BODIES;
+/// Contacted exits by body x |latitude| band (0 polar, 1 mid, 2 equatorial).
+pub const TALLY_SH_EXIT_BAND: usize = TALLY_SH_CLEAN + MAX_BODIES;
+/// Helicity sum over the same index space (fixed-point).
+pub const TALLY_SH_EXIT_BAND_HEL: usize = TALLY_SH_EXIT_BAND + MAX_BODIES * 3;
+/// Momentum delivered to the body [body*3 + axis] (fixed-point).
+pub const TALLY_SH_DP: usize = TALLY_SH_EXIT_BAND_HEL + MAX_BODIES * 3;
+/// Torque from delivered linear momentum, (x - center) x dp (fixed-point).
+pub const TALLY_SH_TORQUE: usize = TALLY_SH_DP + MAX_BODIES * 3;
+/// Linear energy given to photons by the driven body (fixed-point).
+pub const TALLY_SH_WORK: usize = TALLY_SH_TORQUE + MAX_BODIES * 3;
+/// Doc §15.10: ball captures [body*EMIT_TAGS + emitter tag].
+pub const TALLY_FEED: usize = TALLY_SH_WORK + MAX_BODIES;
+/// Doc §15.11 holding tank: [body*2 + (0 taken in, 1 released)].
+pub const TALLY_HOLD: usize = TALLY_FEED + MAX_BODIES * EMIT_TAGS;
+/// Doc §15.11: envelope captures per body.
+pub const TALLY_ENV_CAPT: usize = TALLY_HOLD + MAX_BODIES * 2;
+/// Doc §15.24: photons passed through the through-charge hole.
+pub const TALLY_HOLE_PASS: usize = TALLY_ENV_CAPT + MAX_BODIES;
+/// Doc §15.40: photon spin angular momentum taken in, [(body*4 + (north entry)*2 + species plus)*3 + axis], scaled by SPIN_SCALE.
+pub const TALLY_SPIN_IN: usize = TALLY_HOLE_PASS + MAX_BODIES;
+/// The same, sent out: [body*3 + axis].
+pub const TALLY_SPIN_OUT: usize = TALLY_SPIN_IN + MAX_BODIES * 12;
+/// Doc §15.41: collisions by emitter-tag pair [min*EMIT_TAGS + max].
+pub const TALLY_XCOLL: usize = TALLY_SPIN_OUT + MAX_BODIES * 3;
+/// Doc §15.41 push by source: momentum and torque brought in, [(body*SRC_CATS + category)*6 + component] (TALLY_SCALE).
+pub const TALLY_SRC_IN: usize = TALLY_XCOLL + EMIT_TAGS * EMIT_TAGS;
+/// Photon counts [body*SRC_CATS + category].
+pub const TALLY_SRC_N: usize = TALLY_SRC_IN + MAX_BODIES * SRC_CATS * 6;
+/// Emission recoil [body*6 + component].
+pub const TALLY_SRC_OUT: usize = TALLY_SRC_N + MAX_BODIES * SRC_CATS;
+/// Doc §15.53 channel spin rule events, per body x [passes (spin-up), bounces (spin-down), co-moving skips, energy moved (TALLY_SCALE)].
+pub const TALLY_CHAN: usize = TALLY_SRC_OUT + MAX_BODIES * 6;
+pub const TALLY_LEN: usize = TALLY_CHAN + MAX_BODIES * 4;
+pub const TALLY_CHAN_LEN: usize = MAX_BODIES * 4;
+
+/// WGSL source of every constant that follows from MAX_BODIES; `engine::load`
+/// puts it in front of the shaders.
+pub fn body_consts_wgsl() -> String {
+    let mut s = String::from("// Generated by gpu_types::body_consts_wgsl.\n");
+    for (name, v) in [
+        ("MAX_BODIES", MAX_BODIES),
+        ("EMIT_TAGS", EMIT_TAGS),
+        ("SRC_CATS", SRC_CATS),
+        ("HIST_MAX_BODIES", HIST_MAX_BODIES),
+        ("BALLKEY_STRIDE", BALLKEY_STRIDE),
+        ("BALL_COPY_MAX", BALL_COPY_MAX),
+        ("BALLKEY_COPY_BASE", BALLKEY_COPY_BASE),
+        ("TALLY_SH_ENTRIES", TALLY_SH_ENTRIES),
+        ("TALLY_SH_EXITS", TALLY_SH_EXITS),
+        ("TALLY_SH_THROUGH", TALLY_SH_THROUGH),
+        ("TALLY_SH_CONTACTS", TALLY_SH_CONTACTS),
+        ("TALLY_SH_CLEAN", TALLY_SH_CLEAN),
+        ("TALLY_SH_EXIT_BAND", TALLY_SH_EXIT_BAND),
+        ("TALLY_SH_EXIT_BAND_HEL", TALLY_SH_EXIT_BAND_HEL),
+        ("TALLY_SH_DP", TALLY_SH_DP),
+        ("TALLY_SH_TORQUE", TALLY_SH_TORQUE),
+        ("TALLY_SH_WORK", TALLY_SH_WORK),
+        ("TALLY_FEED", TALLY_FEED),
+        ("TALLY_HOLD", TALLY_HOLD),
+        ("TALLY_ENV_CAPT", TALLY_ENV_CAPT),
+        ("TALLY_HOLE_PASS", TALLY_HOLE_PASS),
+        ("TALLY_SPIN_IN", TALLY_SPIN_IN),
+        ("TALLY_SPIN_OUT", TALLY_SPIN_OUT),
+        ("TALLY_XCOLL", TALLY_XCOLL),
+        ("TALLY_SRC_IN", TALLY_SRC_IN),
+        ("TALLY_SRC_N", TALLY_SRC_N),
+        ("TALLY_SRC_OUT", TALLY_SRC_OUT),
+        ("TALLY_CHAN", TALLY_CHAN),
+    ] {
+        s += &format!("const {name}: u32 = {v}u;\n");
+    }
+    s
+}
 
 /// Doc §15/§15.8 ball keyframe buffer, per body: 9 keyframes x 4 vec4
 /// [(centre, radius), (omega, 0), (centre velocity, 0), frame quaternion],
@@ -578,18 +663,17 @@ pub const TALLY_LEN: usize = 3132;
 /// Doc §15.54: [50] = (held helix radius in body radii, 0 = off, 0, 0, 0).
 /// Doc §15.77: [51] = (relay mode 0/1/2, reach in radii, recoil to receiver 0/1, share handed on).
 pub const BALLKEY_STRIDE: usize = 52;
-/// Doc §15.45 trace copies: after the 4 per-body blocks, one vec4 holding the
-/// copy count per body (1 = the real ball only), then for each body
-/// BALL_COPY_MAX - 1 copies of 9 keyframes x 4 vec4 (same layout as the real
+/// Doc §15.45 trace copies: a body's copy count (1 = the real ball only) sits in
+/// its keyframe 1's centre-velocity w. After the MAX_BODIES per-body blocks come,
+/// for each body, BALL_COPY_MAX - 1 copies of 9 keyframes x 4 vec4 (same layout as the real
 /// ball's), copy m being the same body seen at a fixed time offset. Keyframe
 /// 0's omega.w holds that copy's level-9 phase (the real ball's is in [36].z).
 pub const BALL_COPY_MAX: usize = 64;
-pub const BALLKEY_COPY_COUNTS: usize = 4 * BALLKEY_STRIDE;
-pub const BALLKEY_COPY_BASE: usize = BALLKEY_COPY_COUNTS + 1;
-pub const BALLKEY_LEN: usize = BALLKEY_COPY_BASE + 4 * (BALL_COPY_MAX - 1) * 36;
+pub const BALLKEY_COPY_BASE: usize = MAX_BODIES * BALLKEY_STRIDE;
+pub const BALLKEY_LEN: usize = BALLKEY_COPY_BASE + MAX_BODIES * (BALL_COPY_MAX - 1) * 36;
 
 pub const HIST_BINS: usize = 36; // 5-degree bins over [-90, 90]
-pub const HIST_MAX_BODIES: usize = 4;
+pub const HIST_MAX_BODIES: usize = MAX_BODIES;
 pub const HIST_EMISSION_BLOCK: usize = 0;
 pub const HIST_ARRIVAL_BLOCK: usize = HIST_MAX_BODIES * HIST_BINS;
 pub const HIST_LEN: usize = HIST_MAX_BODIES * HIST_BINS * 2;
