@@ -7704,16 +7704,17 @@ the balance), so the alpha still opens later, by the circle shrinking to about 1
 What Mathis says about the sideways hold: stack.html has the neutrons as posts that keep the proton disks from turning, held by their own spin, with the pair pressed together by outside pressure; oxygen.pdf has the alpha spinning as a whole; atmo2.pdf has weaker charge channels running through the neutrons' poles parallel to the main axis.
 None of these gives a sideways spring as a number.
 
-**The weaker push is worse: the circle shrinks and the alpha opens two to four times sooner** (tc103, light, k 0.16, wide, soft):
+**The weaker push is worse: the circle shrinks and the alpha opens two to four times sooner, in all four runs** (tc103, light, k 0.16, wide, soft):
 
 | run | p-p past 4.1 at, k 0.16 | same start and seed at k 0.21 | neutron circle, r near t 600 and t 1800 | together shift, rms by quarter while closed |
 |---|---|---|---|---|
 | radius 6, seed 2 (q103_1) | 1680 | 5328 | 1.30, 1.07 | 0.06 0.12 0.07 0.11 |
 | radius 6, seed 1 (q103_2) | 2064 | 7680 | 1.32, 1.11 | 0.04 0.03 0.09 0.04 |
 | radius 8, seed 2 (q103_e) | 1680 | about 3500 (slid off) | 1.34, 1.22 | 0.02 0.11 0.07 0.13 |
+| radius 8, seed 1 (q103_e) | 1680 | not in 6000 | about 1.35, about 1.1 | 0.06 0.09 0.05 0.08 |
 
-Radius 8, seed 1 was still running when this was written. At k 0.21 the circle stays between about 1.3 and 1.6 for thousands of tu. At 0.16 it goes from 1.5 to about 1.1-1.2 within 1800 tu, a neutron comes within about 1.1 of the proton axis, and the press goes: the way out written down beforehand. The together shift does
-not clearly grow in the two radius 6 runs (as expected), and grows a little at radius 8; the runs are too short to call the whirl stopped. So the push has to nearly balance the drag to keep the circle, and at that strength it also feeds the together whirl. Turning the push down is not a way to a lasting alpha.
+In the last run the opposite shift also grew first (0.04 0.11 0.12 0.20 by quarter), so there it may have been the slip together with the smaller circle. At k 0.21 the circle stays between about 1.3 and 1.6 for thousands of tu. At 0.16 it goes from 1.5 to about 1.1-1.2 within 1800 tu, a neutron comes within about 1.1 of the proton axis, and the press goes: the way out written down beforehand. The together shift does
+not clearly grow in three of the four runs (as expected), and grows a little in the fourth; the runs are too short to call the whirl stopped. So the push has to nearly balance the drag to keep the circle, and at that strength it also feeds the together whirl. Turning the push down is not a way to a lasting alpha.
 
 Test running: the same wide, soft, k 0.21 alphas with every spin axis locked upright (CFM_D_INERTIA=0, CFM_D_LSPIN=0: contacts and photon forces still act, tilting does not). In the k 0.21 runs the tilts grew along with the opposite shift (0 to about 2 deg). Expected if tilts feed the opposite slip: it stays small (under about 0.1),
 while the together shift still grows. If the opposite slip grows as before, contacts or the coupling to the other motions are left. ISABELLE queue104 (radius 6, seeds 2, 1, 12000 tu), ESTELLE tc104/q104e.sh (radius 8, seeds 2, 1, 6000 tu, after its last 0.16 run).
