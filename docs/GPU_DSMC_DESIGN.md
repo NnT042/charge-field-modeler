@@ -7726,7 +7726,17 @@ while the together shift still grows. If the opposite slip grows as before, cont
 | radius 8, seed 2 (q104_e) | about 3500 | about 2200 | opposite shift 0.14 at t 1800, 0.34 at 2184, 0.48 at 2568; together shift 0.4 to 1.1; the neutrons left, p-p 2.08 at the end |
 | radius 6, seed 2 (q104_1) | 5328 | about 8400 | opposite shift only 0.05-0.18 until 6500, then 0.23 to 0.34; together shift 0.3-0.8 from 2900 on, past 1 at 8450, 3.2 at 8976; both protons slid off the neutron pair side by side, p-p never past 4.06 |
 
-The opposite shift passes the 0.1 written down beforehand in both, so tilting is not the (only) thing that feeds it: contacts, or the coupling to the other motions, are left. One lasted longer than with free axes and one shorter, so whether locking helps at all is not known from two runs. Seed 1 is still to come at both radii.
+The opposite shift passes the 0.1 written down beforehand in both, so tilting is not the (only) thing that feeds it: contacts, or the coupling to the other motions, are left. One lasted longer than with free axes and one shorter, so whether locking helps at all is not known from two runs. Seed 1 followed the same day, below.
+
+**All four locked-axis runs: no gain from locking.**
+
+| run | free axes | axes locked | how the locked one ended |
+|---|---|---|---|
+| radius 6, seed 1 (q104_2) | 7680 | about 4700 | p-p past 4.1 at 4680, 4.5 at 5112, 5 at 5496; opposite shift 0.35 at 3600, 0.97 at 5424; together 0.2-0.5 |
+| radius 8, seed 1 (q104_e) | closed for all 6000 | about 2500 | both protons slid off the neutrons side by side: together shift 0.6 at 2328, 1.0 at 2520; p-p 2.3 at 3096 |
+
+Three of the four opened sooner with locked axes and one later. So tilting does not cause the slides, and holding the axes straight does not cure them; the slides are in the positions alone (contacts, the photon forces, the circling). The two ways of coming apart are the same as with free axes: opposite slip (protons parted) or together slip (both off the pair to one side).
+
 
 ### 15.93 More than four bodies (2026-12-29)
 
@@ -7766,6 +7776,12 @@ The alpha itself did not notice them in that time. So the long runs with electro
 - Limits: one seed; the electrons are held and several at once, so they shade each other.
 
 Next: free helium with both electrons started in the ring (58 deg): tc105/q105r.sh (seed 2, density 3400, radius 0.2, 0.1, 0.05, and one from 35 deg) and scripts/isabelle/queue105/q104_3a, 3b (seed 1, density 8000, radius 0.2 and 0.1), up to 600 tu.
+
+**First ring run (radius 0.2, seed 2, q105_r1): the ring did not hold either electron.** Both stayed against the proton at first, slid past 70 deg after about 9 and 21 tu, and were then pushed straight out at up to 0.1 c near 80 deg (tc105/ring.py); one drifted to r 2.95 at 57 deg by t 60, the other reached r 3.7 and beyond. They had 0.03-0.05 c toward the equator when they passed 70 deg.
+The push back there (about -6 over 10 deg, 0.2 in distance) can only stop about 0.03-0.04 c at this mass (1620), so the ring is too shallow. The smaller sizes and the other seed are running.
+
+**Would electrons help if something did hold them?** This can be asked without waiting: the frozen shifted alpha of tc98 (protons 0.4 off, neutrons at r 1.3, k 0.21, 600 tu, density 8000, seed 1) again, with one radius 0.2 electron held at r 1.25 on each outer pole. References without electrons: pull back +122 / +96 (opposite, x / y), +162 / +361 (together), errors 5-12, repeats at k 0 within 6 to 29.
+A clearly stronger pull back would make a holding mechanism worth looking for; no change would mean electrons of this kind do not steady the alpha. ISABELLE queue105 q104_4a-4d, after the ring runs.
 
 ## 12. Out of scope for this step
 
