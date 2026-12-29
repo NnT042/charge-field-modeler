@@ -7786,11 +7786,13 @@ The push back there (about -6 over 10 deg, 0.2 in distance) can only stop about 
 |---|---|---|---|
 | radius 0.2 (q105_r1) | 3400 | 2 | left at 9 and 21 tu, not back |
 | radius 0.2 (q104_3a) | 8000 | 1 | e4 against the proton at 65-70 deg to t 75, out to r 2.1, **back by itself at t 147 and then at r 1.2, 46-68 deg to the end (267)**; e5 out to r 2.3, back at t 111, held to t 190, then lost, which ended the run |
+| radius 0.2, started at 35 deg (q105_r4) | 3400 | 2 | rolled through the ring with 0.04-0.08 c toward the equator, both off the proton by about 27 tu; then **hung at r 3.4-4.6 near the equator for over 300 tu**, wandering, until one passed the limit at about 380 |
 | radius 0.1 (q105_r2, q104_3b) | 3400, 8000 | 2, 1 | all four left at 15-30 tu, not back |
 | radius 0.05 (q105_r3) | 3400 | 2 | left at about 25 and 60 tu, not back |
 
 - The round-the-axis push of the map is there: both electrons of q104_3a moved round the pole, mostly the same way (e4 about 160 deg in 170 tu, e5 about 70 deg in the 84 tu after it came back).
 - So "the ring does not hold" was too quick. Radius 0.2 at density 8000 differs from q105_r1 in density and in seed. Every body is scaled with the density, so the steady forces do the same and only the random knocks are smaller (about 1.5 x). If knocks throw the electrons out of a shallow ring, more photons must hold them longer.
+- The long hang in q105_r4 may be a resting distance where the push from the proton has thinned out to match the pull in (elorb.html describes such a balance), or only slow wandering near the edge of the ball (the limit is 4.8 from the centre, the ball ends at 6). Not separated here: it would need a force map at r 2-5 in a larger ball.
 - Test running: tc105/q105s.sh, radius 0.2 at density 8000 (seeds 2, 3) and 13800 (radius 5, seeds 1, 2). Knocks are the cause if the time in the ring grows clearly with density over the seeds. Note the run ends when the first electron is lost.
 
 **Would electrons help if something did hold them?** This can be asked without waiting: the frozen shifted alpha of tc98 (protons 0.4 off, neutrons at r 1.3, k 0.21, 600 tu, density 8000, seed 1) again, with one radius 0.2 electron held at r 1.25 on each outer pole. References without electrons: pull back +122 / +96 (opposite, x / y), +162 / +361 (together), errors 5-12, repeats at k 0 within 6 to 29.

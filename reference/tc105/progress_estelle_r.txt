@@ -1,0 +1,6 @@
+START Tue Dec 29 10:13:35 CST 2026
+q105_r1_he_ring58_re0.2_s2 done rc=0 Tue Dec 29 10:26:42 CST 2026
+q105_r2_he_ring58_re0.1_s2 done rc=0 Tue Dec 29 10:39:33 CST 2026
+q105_r3_he_ring58_re0.05_s2 done rc=0 Tue Dec 29 10:52:29 CST 2026
+q105_r4_he_ring35_re0.2_s2 done rc=0 Tue Dec 29 11:09:47 CST 2026
+ALL DONE Tue Dec 29 11:09:47 CST 2026
