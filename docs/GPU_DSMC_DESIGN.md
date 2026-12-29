@@ -7842,7 +7842,7 @@ Set down beforehand: the lifetimes without electrons already differ by 1.4 x, so
 - By the rule set down above, electrons already fail to count as a help: not every pair gained. One pair does not show that they harm; the other two seeds will say more.
 - **The electrons themselves stayed for as long as the helium was whole.** Up to t 1400 neither passed r 3.1, each stayed with its own proton, and they spent 50 and 57 % of the time within r 1.5. The only send-back was at 1918, with the helium already open. (Not so with seed 1, below.)
 
-**Second long run with electrons (q106_2, seed 1): also sooner, about 2000 against 7680, and the same way.** The protons slid off the neutron pair together: shift 0.10 at 888, 0.31 at 1320, 0.62 at 1752, 1.14 at 2040, 4.9 at 2616; ended at 2824. Here the electrons did not stay: they were sent back 53 times, 43 of them up to t 2523, the first at about 250. Whether they stay differs a lot from seed to seed.
+**Second long run with electrons (q106_2, seed 1): also sooner, about 2000 against 7680, and the same way.** The protons slid off the neutron pair together: shift 0.10 at 888, 0.31 at 1320, 0.62 at 1752, 1.14 at 2040, 4.9 at 2616; ended at 2824. Here the electrons did not stay: they were sent back 53 times, the first at t 276, long before it opened. Whether they stay differs a lot from seed to seed.
 
 The same stretch of all runs while the helium was whole (tc106/early.py, t 24-744):
 
