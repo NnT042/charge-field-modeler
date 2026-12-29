@@ -7670,6 +7670,37 @@ the photons alone should calm that one, yet it grew here; not explained (contact
 
 Test queued: ISABELLE queue102, frozen as tc98: protons shifted together and opposite with the spin push off, and together at r 1.6 with it on. If the push round vanishes at k 0, the spin push is what drives the whirl.
 
+**All wide circle runs together** (light, k 0.21, start r 1.5; "ends" = p-p past 4.1, or the pairs more than 1 apart sideways):
+
+| run | contacts | ends at | how |
+|---|---|---|---|
+| radius 6, seed 1 (q101_2, 12000 tu asked) | soft | 7680 (past 4.5 at 9144) | shifts grow, together 0.11 to 0.46 by quarter |
+| radius 6, seed 2 (q101_1) | soft | 5328 | opposite shift |
+| radius 6, seed 2 (q99_1) | bouncy | 5664 | bounces |
+| radius 8, seed 1 (q101_e) | soft | **not in 6000** | shifts stay 0.12 to 0.22, p-p 4.02 at the end |
+| radius 8, seed 2 (q101_e) | soft | about 3500 | the pairs slide off each other; the neutrons leave and the protons fall together |
+| radius 8, seed 1 (q101_e) | bouncy | 1728 (past 4.5 at 3696) | bounces and shifts |
+
+At radius 8 seed 1 soft contacts clearly outlast bouncy ones; at radius 6 seed 2 they do not. The wide, soft runs are the longest-lived so far, between 3500 and 7700 and one past 6000, but none is shown to hold for good. The seed matters as much as the setting. The slide off (third way out) is not caused by soft contacts alone: the bouncy
+run reached 0.58 together too.
+
+**The spin push does drive the together whirl** (ISABELLE queue102, tc102/across.py; frozen, protons shifted 0.4; per unit shift, mean of the x and y shifts; errors about 10):
+
+| shift | neutrons at r | spin push | pull back | push round | drag at the swing rate |
+|---|---|---|---|---|---|
+| together | 1.3 | 0.21 | 262 | +58 | 50 |
+| together | 1.3 | off | 244 | +19 | 48 |
+| together | 1.6 | 0.21 | 112 (x -81, y +305) | +40 | 33 |
+
+With the push off the push round is well under the drag, so the whirl should die; with it on it is a little over, so it grows slowly. That is the rotor whirl reading for the together shift. For opposite shifts, moved along x, the push round is the same with and without the spin push (+29 and +31), so it does not
+drive those, and their growth stays unexplained. New at r 1.6: a proton pair shifted towards a neutron is pushed further that way (-81), so the wide circle has less sideways hold in this direction, which fits the slide off at radius 8.
+
+Test running: the spin push at 0.16 instead of 0.21 (push round about 49 by the straight line between the two, no more than the drag), wide circle, soft contacts: ESTELLE tc103/q103e.sh (radius 8, seeds 2, 1), ISABELLE queue103 (radius 6, seeds 2, 1, 12000 tu). Expected: the together shift no longer grows, but the circle fades (0.21 was
+the balance), so the alpha still opens later, by the circle shrinking to about 1.1.
+
+What Mathis says about the sideways hold: stack.html has the neutrons as posts that keep the proton disks from turning, held by their own spin, with the pair pressed together by outside pressure; oxygen.pdf has the alpha spinning as a whole; atmo2.pdf has weaker charge channels running through the neutrons' poles parallel to the main axis.
+None of these gives a sideways spring as a number.
+
 ## 12. Out of scope for this step
 
 Moving or rotating bodies (atom-mode coupling), the Godot live view, >44M photons,
