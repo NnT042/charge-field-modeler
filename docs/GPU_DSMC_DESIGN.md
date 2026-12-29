@@ -7876,6 +7876,14 @@ After that the same helium without electrons with seeds 4 and 5 (q107_5, 6, 1200
 
 So the electron question is answered as far as this model goes: big ones do harm or at best nothing, true-size ones should not matter. Back to what drives the slide of both protons together.
 
+### 15.94 Helium visuals (2026-12-29)
+
+`visuals/helium/`: an interactive 3D page (`helium.html`, built by `build.py` from `template.html`), stills in `stills/`, and a clip made by `shoot.mjs clip` plus ffmpeg (not in git). Stills: `node shoot.mjs stills`; a check that presses every control: `node shoot.mjs check`. It needs the internet for three.js.
+
+- **Measured:** positions and tilts from q101_2 (seed 1, opens at 7680) and q106_1 (with two electrons, opens at about 1650), a record every 24 tu, smoothed between records. The charge flow and density come from a map of the photons averaged round the axis (CFM_D_MAP).
+- **Drawn:** the bodies in the washer shape used for contacts (photons see a ball of the same width); the spin ten times too slow; at the faster playback speeds spin and flow keep their normal pace. Streaks start in proportion to density times speed, their length goes with the speed, blue is toward the nearest proton and orange away from it. The flow is hidden after opening, where the map no longer applies.
+- **First version uses an older map** (tc83 q83_4b: held, neutrons at r 1, lambda 0.9, no spin push). Queued on ISABELLE: q107_5m, the first 600 tu of the free q101_2 helium with the neutrons circling. Swap it in with `python build.py` once it is in reference/tc107.
+
 ## 12. Out of scope for this step
 
 Moving or rotating bodies (atom-mode coupling), the Godot live view, >44M photons,

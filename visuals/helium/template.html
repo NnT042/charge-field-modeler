@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Helium in charge flow</title>
+<meta name="claude:search" content="An interactive 3D model of a helium nucleus built from Mathis's charge field ideas: two protons and two circling neutrons, played back from a real simulation run, with the charge flow drawn as moving streaks. Orbit the view, cut it open, scrub through time, or add two electrons. Dark plum scene with coral protons and pale neutrons.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#1b1020;--deep:#130a17;--ink:#f3eaf0;--soft:#bda9bd;--line:#4a3450;--p:#f2684c;--n:#d3dae8;--e:#f5e27a;--in:#62cbe6;--out:#ff9a76}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+#stage{position:relative;height:min(74vh,820px);min-height:420px;background:var(--deep);overflow:hidden;touch-action:none;cursor:grab}
+#stage canvas{display:block;width:100%;height:100%}
+h1{position:absolute;left:max(16px,3vw);top:14px;margin:0;font-size:clamp(24px,3.4vw,40px);line-height:1.05;font-weight:700;pointer-events:none}
+#now{position:absolute;left:max(16px,3vw);bottom:12px;margin:0;font-size:15px;color:var(--soft);pointer-events:none;max-width:70%}
+#now b{color:var(--ink);font-weight:500}
+.tag{position:absolute;left:0;top:0;font-size:14px;font-weight:500;pointer-events:none;white-space:nowrap;text-shadow:0 0 6px #130a17,0 0 2px #130a17}
+#bar{position:absolute;right:max(16px,3vw);top:18px;width:190px;font-size:13px;color:var(--soft);pointer-events:none}
+#bar i{display:block;height:10px;border-radius:5px;margin:4px 0}
+#bar span{display:flex;justify-content:space-between}
+.wrap{padding:0 max(16px,3vw);max-width:1300px;margin:auto}
+#time{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center;padding-top:14px}
+#track{position:relative;height:64px}
+#track svg{position:absolute;inset:0;width:100%;height:100%}
+#scrub{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+#track:focus-within{outline:2px solid var(--in);outline-offset:3px;border-radius:4px}
+.row{display:flex;flex-wrap:wrap;gap:8px 22px;padding:12px 0 20px}
+.set{display:flex;flex-wrap:wrap;gap:6px;border:0;padding:0;margin:0}
+button{font:500 15px Figtree,system-ui,sans-serif;color:var(--ink);background:#2c1b33;border:1px solid var(--line);border-radius:22px;min-height:44px;padding:0 16px;cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:var(--deep);border-color:var(--ink)}
+button:focus-visible{outline:2px solid var(--in);outline-offset:2px}
+#play{width:92px}
+section{background:var(--deep);padding:36px 0 48px}
+section .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:28px 44px}
+h2{font-size:21px;line-height:1.2;margin:0 0 8px}
+p{margin:0 0 10px;max-width:66ch}
+.p{color:var(--p)}.n{color:var(--n)}.e{color:var(--e)}.in{color:var(--in)}.out{color:var(--out)}
+</style></head><body>
+<div id="stage"><h1>Helium in charge flow</h1><div id="bar"></div><p id="now">Loading the 3D scene</p></div>
+<div class="wrap">
+<div id="time"><button id="play">Pause</button><div id="track"><svg id="plot" aria-hidden="true"></svg><input id="scrub" type="range" min="0" max="1000" value="0" aria-label="Time in the run"></div></div>
+<div class="row">
+<div class="set" id="runs"></div><div class="set" id="shows"></div><div class="set" id="views"></div><div class="set" id="speeds"></div>
+</div></div>
+<section><div class="wrap">
+<div><h2>What you are looking at</h2><p>Two <b class="p">protons</b> spin one above the other, with their channels in line. Two <b class="n">neutrons</b> circle between them, once in about 840 time units. One time unit is the time light takes to cross one proton radius.</p><p>Drag to turn the view, scroll or pinch to zoom.</p></div>
+<div><h2>Reading the flow</h2><p>Each streak follows the charge's net flow. Longer means faster, and more streaks mean more flow. <b class="in">Blue</b> flows toward the nearest proton, <b class="out">orange</b> away from it. Charge goes in at the poles and comes out round the sides.</p><p>The cutaway shows how crowded the charge is, compared with the open field around it.</p></div>
+<div><h2>What is measured and what is drawn</h2><p>Positions and tilts come from the simulation, one record every 24 time units, with a smooth line between records. The flow was measured in __MAPNOTE__ and averaged round the axis, so it does not show each neutron's own wake. It is hidden once the helium opens.</p><p>The bodies are drawn in the shape used when they touch. For charge arriving from outside, the simulation treats each one as a ball of the same width.</p><p>The spin is drawn ten times too slow, so you can see it. At the faster speeds, spin and flow keep their normal pace.</p></div>
+<div><h2>What this helium does not do yet</h2><p>It holds for thousands of time units and then opens. The curve under the scene shows how far the protons are out of place. The spin that carries the neutrons round is kept up by hand, and its strength was tuned.</p><p>The <b class="e">electrons</b> are drawn at the size used in the run, about 360 times wider than Mathis gives. In both seeds compared so far, the helium opened sooner with them.</p></div>
+</div></section>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+{
+const DATA=/*DATA*/;
+const $=i=>document.getElementById(i),T=THREE,stage=$('stage');
+const C={p:0xf2684c,n:0xd3dae8,e:0xf5e27a};
+const W=(x,y,z,o=new T.Vector3())=>o.set(x,z,-y); // simulation z is up
+const S={run:0,t:60,play:!matchMedia('(prefers-reduced-motion: reduce)').matches,speed:24,flow:true,cut:false,path:true,names:true,az:-.95,el:.3,dist:12.5};
+const ren=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});
+ren.localClippingEnabled=true;ren.outputEncoding=T.sRGBEncoding;stage.prepend(ren.domElement);
+const scene=new T.Scene();scene.background=new T.Color(0x130a17);
+const cam=new T.PerspectiveCamera(36,1,.1,100);
+scene.add(new T.HemisphereLight(0xffeef4,0x4a2a58,.62));
+const sun=new T.DirectionalLight(0xffffff,.8);scene.add(sun);
+const clip=new T.Plane(new T.Vector3(0,0,-1),0);
+
+// bodies: the rounded washer the simulation uses for contacts
+const B=DATA.shape;
+const prof=[];{const {r_in:a,r_out:b,half_h:h,round:q}=B;
+ for(const [cx,cy,s] of [[b-q,-h+q,-90],[b-q,h-q,0],[a+q,h-q,90],[a+q,-h+q,180]])for(let i=0;i<=8;i++){const g=(s+i*90/8)*Math.PI/180;prof.push(new T.Vector2(cx+q*Math.cos(g),cy+q*Math.sin(g)))}prof.push(prof[0].clone())}
+const lathe=new T.LatheGeometry(prof,72);
+const stripes=c=>{const k=document.createElement('canvas');k.width=512;k.height=128;const g=k.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,512,128);g.fillStyle=c;for(let i=-1;i<5;i++){const x=i*128;g.beginPath();g.moveTo(x,0);g.lineTo(x+40,0);g.lineTo(x+40,128);g.lineTo(x,128);g.fill()}const t=new T.CanvasTexture(k);t.wrapS=T.RepeatWrapping;t.encoding=T.sRGBEncoding;t.anisotropy=4;return t};
+const lin=c=>new T.Color(c).convertSRGBToLinear();
+const mats={p:new T.MeshStandardMaterial({color:lin(C.p),map:stripes('#d9b3aa'),roughness:.55,side:T.DoubleSide}),n:new T.MeshStandardMaterial({color:lin(C.n),map:stripes('#a9b0c4'),roughness:.55,side:T.DoubleSide}),e:new T.MeshStandardMaterial({color:lin(C.e),emissive:0x2a2004,roughness:.4})};
+const ball=new T.SphereGeometry(DATA.re,28,18);
+const group=new T.Group();scene.add(group);let bodies=[];
+const tags=[];
+
+// flow map
+const F=DATA.flow,NR=F.nr,NZ=F.nz,DR=F.dr,RM=F.r_max;
+const samp=(r,z,o)=>{let a=r/DR-.5,b=(z+RM)/DR-.5;a=Math.max(0,Math.min(NR-1.001,a));b=Math.max(0,Math.min(NZ-1.001,b));const i=a|0,j=b|0,u=a-i,v=b-j,k=i*NZ+j,w0=(1-u)*(1-v),w1=(1-u)*v,w2=u*(1-v),w3=u*v;
+ const f=A=>A[k]*w0+A[k+1]*w1+A[k+NZ]*w2+A[k+NZ+1]*w3;o.r=f(F.vr)/1000;o.z=f(F.vz)/1000;o.p=f(F.vp)/1000*Math.min(1,r/.15);o.s=f(F.own)/100;o.d=f(F.dens)/100;return o};
+const cum=new Float64Array(NR*NZ);{let s=0;for(let i=0;i<NR;i++)for(let j=0;j<NZ;j++){const k=i*NZ+j,v=Math.hypot(F.vr[k],F.vz[k])/1000;s+=v>.012&&Math.hypot((i+.5)*DR,(j+.5)*DR-RM)<RM-.3?F.dens[k]*(i+.5)*v:0;cum[k]=s}}
+let seed=7;const rnd=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296};
+const N=5200,tr=[];
+const born=(q,old)=>{const x=rnd()*cum[NR*NZ-1];let a=0,b=NR*NZ-1;while(a<b){const m=(a+b)>>1;cum[m]<x?a=m+1:b=m}const r=((a/NZ|0)+rnd())*DR,g=rnd()*2*Math.PI;q.x=r*Math.cos(g);q.y=r*Math.sin(g);q.z=(a%NZ+rnd())*DR-RM;q.life=18+rnd()*26;q.age=old?rnd()*q.life:0};
+for(let i=0;i<N;i++){const q={};born(q,true);tr.push(q)}
+const fp=new Float32Array(N*6),fc=new Float32Array(N*8),fg=new T.BufferGeometry();
+fg.setAttribute('position',new T.BufferAttribute(fp,3));fg.setAttribute('color',new T.BufferAttribute(fc,4));
+const flow=new T.LineSegments(fg,new T.LineBasicMaterial({vertexColors:true,transparent:true,depthWrite:false}));flow.frustumCulled=false;scene.add(flow);
+const cIn=[.1,.62,.95],cOut=[1,.36,.2],o={};
+const rin2=B.r_in**2,v3=new T.Vector3(),inv=new T.Quaternion();
+const hit=(x,y,z)=>{for(const b of bodies){if(b.k==='e')continue;v3.set(x,z,-y).sub(b.m.position);if(v3.lengthSq()>2.1)continue;v3.applyQuaternion(b.iq);if(Math.abs(v3.y)<B.half_h&&v3.x**2+v3.z**2<1&&v3.x**2+v3.z**2>rin2)return true}return false};
+const stepFlow=(dt,fade)=>{flow.visible=S.flow&&fade>.01;if(!flow.visible)return;const n=Math.max(1,Math.ceil(dt/.6)),h=dt/n;
+ const cp=cam.position,cn=clip.normal;
+ for(let i=0;i<N;i++){const q=tr[i];let dead=false;q.age+=dt;if(q.age>q.life){born(q);}
+  for(let s=0;s<n&&!dead;s++){const r=Math.hypot(q.x,q.y)||1e-6;samp(r,q.z,o);q.x+=(o.r*q.x-o.p*q.y)/r*h;q.y+=(o.r*q.y+o.p*q.x)/r*h;q.z+=o.z*h}
+  let r=Math.hypot(q.x,q.y)||1e-6;if(Math.hypot(r,q.z)>RM-.2||!S.cut&&hit(q.x,q.y,q.z)){born(q);r=Math.hypot(q.x,q.y)||1e-6}
+  samp(r,q.z,o);const L=7,vx=(o.r*q.x-o.p*q.y)/r,vy=(o.r*q.y+o.p*q.x)/r,v=Math.hypot(o.r,o.z,o.p),j=i*6,c=i*8;
+  fp[j]=q.x;fp[j+1]=q.z;fp[j+2]=-q.y;fp[j+3]=q.x-vx*L;fp[j+4]=q.z-o.z*L;fp[j+5]=-(q.y-vy*L);
+  let a=fade*Math.min(1,v/.07)*Math.min(1,q.age/5,(q.life-q.age)/6);if(S.cut){const g=i&1?1:-1,rx=-cn.z*g,rz=cn.x*g,r2=Math.abs(r-o.r*L);fp[j]=rx*r-cn.x*.03;fp[j+2]=rz*r-cn.z*.03;fp[j+3]=rx*r2-cn.x*.03;fp[j+5]=rz*r2-cn.z*.03}else if(hit(q.x,q.y,q.z))a=0;
+  const zp=q.z>0?2:-2,to=(o.r*r+o.z*(q.z-zp))/(v*Math.hypot(r,q.z-zp)+1e-9),m=Math.min(1,Math.max(0,to*2+.5));for(let k=0;k<3;k++){fc[c+k]=fc[c+4+k]=cIn[k]+(cOut[k]-cIn[k])*m}fc[c+3]=Math.max(0,a);fc[c+7]=0}
+ fg.attributes.position.needsUpdate=fg.attributes.color.needsUpdate=true};
+
+// cutaway: density against the surroundings, always facing the viewer
+const ramp=d=>{const s=[[0,[13,7,16]],[.5,[38,22,50]],[1,[88,52,98]],[1.3,[176,92,104]],[1.7,[255,226,176]]];for(let i=1;i<s.length;i++)if(d<=s[i][0]){const [a,A]=s[i-1],[b,Z]=s[i],u=(d-a)/(b-a);return A.map((x,k)=>x+(Z[k]-x)*u)}return s[4][1]};
+const ck=document.createElement('canvas');ck.width=2*NR;ck.height=NZ;{const g=ck.getContext('2d'),im=g.createImageData(2*NR,NZ);for(let i=0;i<NR;i++)for(let j=0;j<NZ;j++){const c=ramp(F.dens[i*NZ+j]/100);for(const x of[NR+i,NR-1-i]){const k=((NZ-1-j)*2*NR+x)*4;im.data[k]=c[0];im.data[k+1]=c[1];im.data[k+2]=c[2];im.data[k+3]=255}}g.putImageData(im,0,0)}
+const ct=new T.CanvasTexture(ck);ct.encoding=T.sRGBEncoding;ct.minFilter=T.LinearFilter;ct.generateMipmaps=false;
+const slab=new T.Mesh(new T.CircleGeometry(RM-.1,96),new T.MeshBasicMaterial({map:ct,side:T.DoubleSide}));slab.renderOrder=-2;flow.renderOrder=2;scene.add(slab);
+{const u=slab.geometry.attributes.uv,p=slab.geometry.attributes.position;for(let i=0;i<u.count;i++)u.setXY(i,p.getX(i)/(2*RM)+.5,p.getY(i)/(2*RM)+.5)}
+$('bar').innerHTML='Charge density<i style="background:linear-gradient(90deg,'+[0,.25,.5,.75,1,1.15,1.3,1.5,1.7].map(d=>`rgb(${ramp(d).map(Math.round)}) ${d/1.7*100}%`).join(',')+')"></i><span><span>none</span><span>1.7 × surroundings</span></span>';
+
+const sec=[0,1].map(()=>{const g=new T.Group();for(const s of[1,-1]){const sh=new T.Shape(prof.map(q=>new T.Vector2(q.x*s,q.y)));g.add(new T.Mesh(new T.ShapeGeometry(sh),new T.MeshBasicMaterial({color:C.p,transparent:true,opacity:.3,side:T.DoubleSide,depthWrite:false})));for(const w of[0,.012,.024]){const l=new T.LineLoop(new T.BufferGeometry().setFromPoints(prof.map(q=>new T.Vector3((q.x-.63)*(1-w)*s+.63*s,q.y*(1-w),.01))),new T.LineBasicMaterial({color:C.p}));g.add(l)}}g.traverse(m=>{m.renderOrder=1});scene.add(g);return g});
+// run data
+let R;const at=(t,b,out)=>{const n=R.t.length;let i=1;{let a=0,z=n-1;while(a<z){const m=(a+z+1)>>1;R.t[m]<=t?a=m:z=m-1}i=Math.min(a,n-2)}
+ const t0=R.t[i],t1=R.t[i+1],u=Math.max(0,Math.min(1,(t-t0)/(t1-t0))),X=j=>R.x[Math.max(0,Math.min(n-1,j))];
+ for(let k=0;k<3;k++){const q=b*3+k,a=X(i-1)[q],p=X(i)[q],c=X(i+1)[q],d=X(i+2)[q];out[k]=p+.5*u*(c-a+u*(2*a-5*p+4*c-d+u*(3*(p-c)+d-a)))}
+ const A=R.a[i],Z=R.a[i+1];for(let k=0;k<2;k++)out[3+k]=(A[b*2+k]+(Z[b*2+k]-A[b*2+k])*u);return out};
+const setRun=i=>{S.run=i;R=DATA.runs[i];group.clear();tags.splice(0).forEach(e=>e.remove());
+ bodies=[...R.kinds].map((k,j)=>{const m=k==='e'?new T.Mesh(ball,mats.e):new T.Mesh(lathe,mats[k]);group.add(m);const L=k==='e'?60:90,g=new T.BufferGeometry(),pa=new Float32Array(L*3),ca=new Float32Array(L*4);g.setAttribute('position',new T.BufferAttribute(pa,3));g.setAttribute('color',new T.BufferAttribute(ca,4));
+  const line=new T.Line(g,new T.LineBasicMaterial({vertexColors:true,transparent:true,depthWrite:false}));line.frustumCulled=false;line.visible=k!=='p';group.add(line);
+  const e=document.createElement('span');e.className='tag '+k;e.textContent={p:'Proton',n:'Neutron',e:'Electron'}[k];stage.append(e);tags.push(e);
+  return{k,m,line,L,sg:R.sg[j],iq:new T.Quaternion(),phase:j*.7}});plot()};
+let spin=0;const up=new T.Vector3(0,1,0),ax=new T.Vector3(),buf=[0,0,0,0,0],qs=new T.Quaternion();
+const place=()=>{bodies.forEach((b,j)=>{at(S.t,j,buf);W(buf[0],buf[1],buf[2],b.m.position);
+  if(b.k!=='e'){W(buf[3],buf[4],b.sg*Math.sqrt(Math.max(0,1-buf[3]**2-buf[4]**2)),ax);b.m.quaternion.setFromUnitVectors(b.sg<0?up.set(0,-1,0):up.set(0,1,0),ax);up.set(0,1,0);b.m.quaternion.multiply(qs.setFromAxisAngle(up,b.sg*(spin+b.phase)));b.iq.copy(b.m.quaternion).invert()}
+  if(b.k!=='p'){b.line.visible=S.path;if(S.path){const P=b.line.geometry.attributes.position,Q=b.line.geometry.attributes.color,span=b.k==='e'?120:420,c=new T.Color(C[b.k]).convertSRGBToLinear();for(let i=0;i<b.L;i++){at(Math.max(0,S.t-span*i/(b.L-1)),j,buf);P.setXYZ(i,buf[0],buf[2],-buf[1]);Q.setXYZW(i,c.r,c.g,c.b,.9*(1-i/(b.L-1)))}P.needsUpdate=Q.needsUpdate=true}}})};
+const shiftAt=t=>{let i=0;while(i<R.t.length-1&&R.t[i+1]<=t)i++;return R.off[i]};
+const view=()=>{const a=S.az,e=S.el;cam.position.set(S.dist*Math.cos(e)*Math.sin(a),S.dist*Math.sin(e),S.dist*Math.cos(e)*Math.cos(a));cam.lookAt(0,0,0);cam.updateMatrixWorld();sun.position.copy(cam.position).add(v3.set(4*Math.cos(a)-2,6,-4*Math.sin(a)));
+ clip.normal.set(-Math.sin(a),0,-Math.cos(a));for(const k of['p','n'])mats[k].clippingPlanes=S.cut&&S.fade>=.05?[clip]:[];slab.visible=S.cut&&S.fade>.01;slab.rotation.y=a;slab.position.set(-Math.sin(a)*.02,0,-Math.cos(a)*.02);$('bar').hidden=!S.cut;group.visible=!S.cut||S.fade<.05;sec.forEach((g,i)=>{const m=bodies[i?3:0].m.position;g.visible=S.cut&&S.fade>=.05;const d=m.x*Math.cos(a)-m.z*Math.sin(a);g.position.set(d*Math.cos(a)+Math.sin(a)*.01,m.y,-d*Math.sin(a)+Math.cos(a)*.01);g.rotation.y=a})};
+const names=()=>{const w=stage.clientWidth,h=stage.clientHeight;tags.forEach((e,j)=>{const b=bodies[j];e.hidden=!S.names||S.cut&&S.fade>=.05&&b.k!=='p';if(e.hidden)return;v3.copy(b.m.position);const r=b.k==='e'?.32:1.12,d=v3.x*Math.cos(S.az)-v3.z*Math.sin(S.az);v3.x+=r*Math.cos(S.az)*(d<-.3?-1:1);v3.z-=r*Math.sin(S.az)*(d<-.3?-1:1);v3.project(cam);const x=(v3.x+1)/2*w,y=(1-v3.y)/2*h;e.style.transform=`translate(${x}px,${y}px) translate(${d<-.3?'-100%':'0'},-50%)`})};
+const say=()=>{const s=shiftAt(S.t),whole=S.t<R.open;$('now').innerHTML=`Time <b>${Math.round(S.t)}</b> of ${Math.round(R.t[R.t.length-1])}. ${whole?`Whole: the protons are <b>${s.toFixed(2)}</b> proton radii out of place.`:'<b>Opening.</b> The protons are leaving their places.'}${S.cut&&whole?' The dark band across the middle is the two neutrons, averaged round their circle.':''}`;$('scrub').value=S.t/R.t[R.t.length-1]*1000;const c=$('cur');if(c){const x=S.t/R.t[R.t.length-1]*$('track').clientWidth;c.setAttribute('x1',x);c.setAttribute('x2',x)}};
+const plot=()=>{const w=$('track').clientWidth,h=64,M=1.5,end=R.t[R.t.length-1],X=t=>t/end*w,Y=v=>h-16-Math.min(v,M)/M*(h-22);$('plot').setAttribute('viewBox',`0 0 ${w} ${h}`);
+ $('plot').innerHTML=`<rect x="${X(R.open)}" y="0" width="${w-X(R.open)}" height="${h-16}" fill="#f2684c" opacity=".22"/><line x1="0" x2="${w}" y1="${Y(0)}" y2="${Y(0)}" stroke="#4a3450"/><path d="M${R.t.map((t,i)=>X(t).toFixed(1)+' '+Y(R.off[i]).toFixed(1)).join('L')}" fill="none" stroke="#f3eaf0" stroke-width="1.5"/><text x="0" y="${h-1}" fill="#bda9bd" font-size="13">Protons out of place</text><text x="${Math.min(X(R.open),w-4)}" y="${h-1}" fill="#ffb08e" font-size="13" text-anchor="${X(R.open)>w*.6?'end':'start'}">opens</text><line id="cur" y1="0" y2="${h-14}" stroke="#62cbe6" stroke-width="2"/>`;say()};
+const draw=dt=>{const f=Math.min(dt,24/60*2);spin+=f*.1;const s=shiftAt(S.t),whole=S.t<R.open?Math.max(0,Math.min(1,(.95-s)/.25)):0;S.fade=whole;place();view();stepFlow(f,whole);slab.material.transparent=true;slab.material.opacity=whole;names();say();ren.render(scene,cam)};
+const size=()=>{const w=stage.clientWidth,h=stage.clientHeight;ren.setPixelRatio(Math.min(devicePixelRatio,2));ren.setSize(w,h,false);cam.aspect=w/h;cam.fov=w/h<1?50:36;cam.updateProjectionMatrix();plot()};
+
+// controls
+const group2=(id,items,cur,go)=>{const el=$(id);el.innerHTML=items.map((x,i)=>`<button id="${id}-${i}" aria-pressed="${!!cur(i)}">${x}</button>`).join('');el.onclick=e=>{const b=e.target.closest('button');if(!b)return;go(+b.id.split('-')[1]);[...el.children].forEach((c,i)=>c.setAttribute('aria-pressed',!!cur(i)))}};
+group2('runs',DATA.runs.map(r=>r.name),i=>S.run===i,i=>{setRun(i);S.t=60});
+const keys=['flow','cut','path','names'];group2('shows',['Charge flow','Cutaway','Paths','Names'],i=>S[keys[i]],i=>{S[keys[i]]=!S[keys[i]]});
+const V=[[-.95,.3,12.5],[0,.02,12.5],[0,1.5,12.5]];group2('views',['Angled','Side','Top'],i=>Math.abs(S.el-V[i][1])<.01,i=>{[S.az,S.el,S.dist]=V[i]});
+const sp=[6,24,120,600];group2('speeds',['Slow','Normal','Fast','Fastest'],i=>S.speed===sp[i],i=>{S.speed=sp[i]});
+const label=()=>{$('play').textContent=S.play?'Pause':'Play'};$('play').onclick=()=>{S.play=!S.play;if(S.play&&S.t>=R.t[R.t.length-1])S.t=0;label()};label();
+$('scrub').oninput=e=>{S.t=e.target.value/1000*R.t[R.t.length-1]};
+const pt=new Map();let pinch=0;stage.onpointerdown=e=>{pt.set(e.pointerId,[e.clientX,e.clientY]);stage.setPointerCapture(e.pointerId)};stage.onpointerup=stage.onpointercancel=e=>{pt.delete(e.pointerId);pinch=0};
+stage.onpointermove=e=>{const q=pt.get(e.pointerId);if(!q)return;const x=e.clientX,y=e.clientY;if(pt.size===1){S.az-=(x-q[0])*.007;S.el=Math.max(-1.5,Math.min(1.5,S.el+(y-q[1])*.007))}pt.set(e.pointerId,[x,y]);if(pt.size===2){const[a,b]=[...pt.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(pinch)S.dist=Math.max(5,Math.min(30,S.dist*pinch/d));pinch=d}};
+stage.addEventListener('wheel',e=>{e.preventDefault();S.dist=Math.max(5,Math.min(30,S.dist*Math.exp(e.deltaY*.001)))},{passive:false});
+setRun(0);const ro=new ResizeObserver(size);ro.observe(stage);size();
+let last=0,manual=false;const loop=n=>{if(manual)return;const d=Math.min(.05,(n-last)/1000);last=n;const dt=S.play?d*S.speed:0;S.t+=dt;const end=R.t[R.t.length-1];if(S.t>=end){S.t=end;if(S.play){S.play=false;label()}}draw(S.play?dt:d*0);requestAnimationFrame(loop)};requestAnimationFrame(loop);
+// for making stills and clips: helium.shot({t,run,cut,...}, warm-up steps)
+window.helium={S,shot(s,n=0){manual=true;if(s.run!=null&&s.run!==S.run)setRun(s.run);Object.assign(S,s);for(let i=0;i<n;i++)stepFlow(.4,1);draw(s.dt||0)}};
+}
+</script></body></html>
