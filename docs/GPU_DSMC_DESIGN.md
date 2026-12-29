@@ -7778,7 +7778,20 @@ The alpha itself did not notice them in that time. So the long runs with electro
 Next: free helium with both electrons started in the ring (58 deg): tc105/q105r.sh (seed 2, density 3400, radius 0.2, 0.1, 0.05, and one from 35 deg) and scripts/isabelle/queue105/q104_3a, 3b (seed 1, density 8000, radius 0.2 and 0.1), up to 600 tu.
 
 **First ring run (radius 0.2, seed 2, q105_r1): the ring did not hold either electron.** Both stayed against the proton at first, slid past 70 deg after about 9 and 21 tu, and were then pushed straight out at up to 0.1 c near 80 deg (tc105/ring.py); one drifted to r 2.95 at 57 deg by t 60, the other reached r 3.7 and beyond. They had 0.03-0.05 c toward the equator when they passed 70 deg.
-The push back there (about -6 over 10 deg, 0.2 in distance) can only stop about 0.03-0.04 c at this mass (1620), so the ring is too shallow. Radius 0.1, seed 2 (q105_r2): the same, both past 70 deg by t 15-27 and thrown out near 80 deg. Radius 0.05 and the other seed are still to be read.
+The push back there (about -6 over 10 deg, 0.2 in distance) can only stop about 0.03-0.04 c at this mass (1620), so the ring is too shallow. Radius 0.1, seed 2 (q105_r2): the same, both past 70 deg by t 15-27 and thrown out near 80 deg. 
+
+**The other ring runs (2026-12-29): the ring holds loosely, for one size, in the denser field.**
+
+| run | density | seed | what the electrons did |
+|---|---|---|---|
+| radius 0.2 (q105_r1) | 3400 | 2 | left at 9 and 21 tu, not back |
+| radius 0.2 (q104_3a) | 8000 | 1 | e4 against the proton at 65-70 deg to t 75, out to r 2.1, **back by itself at t 147 and then at r 1.2, 46-68 deg to the end (267)**; e5 out to r 2.3, back at t 111, held to t 190, then lost, which ended the run |
+| radius 0.1 (q105_r2, q104_3b) | 3400, 8000 | 2, 1 | all four left at 15-30 tu, not back |
+| radius 0.05 (q105_r3) | 3400 | 2 | left at about 25 and 60 tu, not back |
+
+- The round-the-axis push of the map is there: both electrons of q104_3a moved round the pole, mostly the same way (e4 about 160 deg in 170 tu, e5 about 70 deg in the 84 tu after it came back).
+- So "the ring does not hold" was too quick. Radius 0.2 at density 8000 differs from q105_r1 in density and in seed. Every body is scaled with the density, so the steady forces do the same and only the random knocks are smaller (about 1.5 x). If knocks throw the electrons out of a shallow ring, more photons must hold them longer.
+- Test running: tc105/q105s.sh, radius 0.2 at density 8000 (seeds 2, 3) and 13800 (radius 5, seeds 1, 2). Knocks are the cause if the time in the ring grows clearly with density over the seeds. Note the run ends when the first electron is lost.
 
 **Would electrons help if something did hold them?** This can be asked without waiting: the frozen shifted alpha of tc98 (protons 0.4 off, neutrons at r 1.3, k 0.21, 600 tu, density 8000, seed 1) again, with one radius 0.2 electron held at r 1.25 on each outer pole. References without electrons: pull back +122 / +96 (opposite, x / y), +162 / +361 (together), errors 5-12, repeats at k 0 within 6 to 29.
 A clearly stronger pull back would make a holding mechanism worth looking for; no change would mean electrons of this kind do not steady the alpha. ISABELLE queue105 q104_4a-4d, after the ring runs.
