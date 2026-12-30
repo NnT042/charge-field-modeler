@@ -7822,7 +7822,7 @@ So at density 8000 the first electron was lost at 267, not within 600, and 106 t
 |---|---|---|
 | 2 | 5328 (q101_1) | about 1650 (q106_1) |
 | 1 | 7680 (q101_2) | about 2000 (q106_2) |
-| 3 | still closed at 3840, running (q106_e2) | about 2050 (q106_e1) |
+| 3 | about 8300 (q106_e2; added later) | about 2050 (q106_e1) |
 
 Set down beforehand: the lifetimes without electrons already differ by 1.4 x, so only a clear gain in all three pairs would count as help. From the held test no gain is expected.
 
@@ -7878,6 +7878,11 @@ So the electron question is answered as far as this model goes: big ones do harm
 
 **Without electrons, seed 4 (q107_5): opens at 6168** (p-p past 4.1; 4.5 at 6504, 5 at 6648), protons slipping opposite ways while p-p grows. So this helium has opened at 5328, 6168 and 7680 (seeds 2, 4, 1), and seed 3 is still closed at 3840. With electrons it was 1650, 2000 and 2050. The two sets do not overlap: large electrons do harm it.
 
+**Without electrons, seed 3 (q106_e2): opens at about 8300, the longest of the four.** The together shift crept up (rms 0.15 near 2700, 0.4 near 6300, 0.95 from 7200 on; past 1 for a while at 7272, back under it at 7488). At about 7950 one neutron then left the plane: r 1.8 to 2.3 by 8184 and to 3.2 by 8424, while dropping 0.6 below the middle.
+The together shift passed 1 for good at 8304; ended at 8736. The distance between the protons along the axis stayed under 4.1 to the end, so here too the shift gives the time. The axes never tilted by as much as 1 deg.
+
+All four without electrons: 5328, 6168, 7680, about 8300 (seeds 2, 4, 1, 3). All three with: 1650, 2000, 2050. Seed 5 without is running (q107_6). In all four the sideways shifts grew slowly for thousands of tu first; which one wins (opposite or together) differs by seed.
+
 ### 15.94 Helium visuals (2026-12-29)
 
 `visuals/helium/`: an interactive 3D page (`helium.html`, built by `build.py` from `template.html`), stills in `stills/`, and a clip made by `shoot.mjs clip` plus ffmpeg (not in git). Stills: `node shoot.mjs stills`; a check that presses every control: `node shoot.mjs check`. It needs the internet for three.js.
@@ -7897,6 +7902,23 @@ Net flow in the new map (photon-weighted means, c = 1), old map in brackets:
 | farther out (r 2.5-3.5), round the axis | 0.003 |
 
 - The spin push shows as a swirl right beside the protons and is almost gone one radius farther out. At the neutrons the medium turns at 0.006 on average, about half their own speed (43 deg per 100 tu at r 1.48 = 0.011). The average includes the neutrons' shadows, so this is not a clean measure of the push on them.
+
+### 15.95 Two alphas stacked (2026-12-29)
+
+What has been tried against the slow slides of the lone alpha: softer contacts, a wider circle, a weaker spin push, locked axes, electrons, more photons, 30 degree saucers. None gives a lasting hold. Not tried: a neighbour. Mathis's larger nuclei are stacks of alphas, all spinning the same way, three at most (oxygen.pdf), tied together by the charge streams along their poles (graphene.pdf).
+The bigger body limit (§15.93) makes this testable, and it is needed for larger elements in any case.
+
+**First question: do two alphas on one axis draw together at all?** Everything held, radius 8, density 3400 (forces 0.425 x those at density 8000), seed 1, neutrons at r 1.5, push 0.21, 300 tu settled + 600 measured (tc108/q108e.sh, ESTELLE). d = distance between the two facing protons; they touch at 2.
+
+| run | what |
+|---|---|
+| q108_1 | one alpha alone, centred at z -3.15: the reference, off-centre in the ball like the lower one of the pair |
+| q108_2 | two alphas, d 2.3, neutron pairs lined up |
+| q108_3 | the same, upper neutron pair turned 90 deg |
+| q108_4 | two alphas, d 3.0 |
+
+Read: the force along the axis on each alpha as a whole (sum over its four bodies) minus the reference, and the push in on each proton. Written down beforehand: every proton throws charge out sideways and takes it in at the poles, and two facing protons share one inflow, so the space between them should be thinner and the alphas should draw together. The risk is the other way round: the narrow outward jet found on the axis (§15.93) could hit the neighbour and push it off.
+If they attract, the next test shifts one alpha's protons sideways, to see whether the neighbour makes the sideways hold stiffer. If they repel, a stack needs something this model lacks. One seed, and the outer protons are 2.85 from the edge of the ball (2.5 for q108_4, which has no reference of its own).
 
 ## 12. Out of scope for this step
 
