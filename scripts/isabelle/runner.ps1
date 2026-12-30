@@ -9,7 +9,8 @@
 # sleeps in place while someone is at the desk, and gives way (exit 75, stays
 # queued, runs again) when a listed program opens. Engines before cfm96 do not
 # know these rules, so jobs that name one are put aside in C:\cfm\refused.
-param([string]$root = 'C:\cfm')
+# -NotBefore 'yyyy-MM-dd HH:mm' (local time): start no job until then.
+param([string]$root = 'C:\cfm', [string]$NotBefore = '')
 $oldest = 96
 $mutex = $null
 try { $mutex = New-Object System.Threading.Mutex($false, 'Global\cfm_runner') } catch { $mutex = New-Object System.Threading.Mutex($false, 'cfm_runner') }
@@ -18,6 +19,14 @@ function Log($m) { Add-Content "$root\runner.log" ("{0}  {1}" -f (Get-Date -Form
 $env:CFM_PAUSE_FILE = "$root\pause\cfm_pause"
 New-Item -ItemType Directory -Force "$root\queue", "$root\done", "$root\out", "$root\refused" | Out-Null
 Log "runner started"
+if ($NotBefore) {
+    $from = [datetime]::ParseExact($NotBefore, 'yyyy-MM-dd HH:mm', [Globalization.CultureInfo]::InvariantCulture)
+    if ((Get-Date) -lt $from) {
+        Log "nothing starts before $NotBefore"
+        while (($left = ($from - (Get-Date)).TotalSeconds) -gt 0) { Start-Sleep -Seconds ([math]::Min(30, [math]::Ceiling($left))) }
+        Log "it is $NotBefore, going on"
+    }
+}
 $waiting = $null
 while ($true) {
     $job = Get-ChildItem "$root\queue\*.cmd" | Sort-Object Name | Select-Object -First 1

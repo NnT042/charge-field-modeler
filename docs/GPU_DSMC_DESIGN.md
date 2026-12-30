@@ -7936,6 +7936,21 @@ The bigger body limit (§15.93) makes this testable, and it is needed for larger
 Read: the force along the axis on each alpha as a whole (sum over its four bodies) minus the reference, and the push in on each proton. Written down beforehand: every proton throws charge out sideways and takes it in at the poles, and two facing protons share one inflow, so the space between them should be thinner and the alphas should draw together. The risk is the other way round: the narrow outward jet found on the axis (§15.93) could hit the neighbour and push it off.
 If they attract, the next test shifts one alpha's protons sideways, to see whether the neighbour makes the sideways hold stiffer. If they repel, a stack needs something this model lacks. One seed, and the outer protons are 2.85 from the edge of the ball (2.5 for q108_4, which has no reference of its own).
 
+**First two results, only a hint.** Force along the axis (seed 1, density 3400), + = up:
+
+| body | alone (q108_1) | lower alpha (q108_2) | upper alpha (q108_2) |
+|---|---|---|---|
+| outer proton | +48 | +42 | -30 |
+| neutrons | +1, +3 | +15, +17 | -18, -9 |
+| facing proton | -29 | +20 | -12 |
+| sum | +23 | **+94** | **-69** |
+
+The two alphas are pushed towards each other, about 80 each, and most of it is the facing protons, which are no longer pushed in towards their own neutrons but towards the neighbour. So the alphas seem to draw together, as hoped, while the inner half of each alpha loses its press. Not yet safe to say: one seed, and **the lone alpha was not where it was meant to be**. The code moves the centre of all bodies to the middle of the ball by default (CFM_D_FIXCOM=1), also when they are held, so q108_1 was measured at the centre and is no reference for an off-centre alpha. Its own sum of +23, which should be zero, shows the size of the noise. q108_3 was cut off by the restart, q108_4 did not run.
+
+**Set to start at midnight, 2026-12-31 00:00.** ESTELLE, held (tc109/q109e.sh, FIXCOM=0): the lone alpha really at z -3.15 (seeds 1, 2) and at -3.5; the crossed stack; d 3.0; d 2.3 seed 2; and both protons of the lower alpha moved 0.3 sideways, with and without a neighbour. ISABELLE, free (queue109, radius 8, neutrons circling, contacts at half, 6000 tu): two stacked alphas, seeds 2, 1, 3; the lone alpha at the same settings, seed 3 (seeds 1 and 2 exist as q101_e: closed for 6000, open at about 3500); and seed 5 of the lone alpha at radius 6 (§15.93).
+
+Written down beforehand: if the draw is real, the off-centre reference sums to about zero and both seeds give 50 or more towards the neighbour. In the free runs the pair should then stay at a facing distance near 2 instead of drifting apart. The neighbour helps only if the stacks outlast the lone alpha at the same seed (3500 for seed 2) and the sideways push on the shifted protons is less outward, or more inward, than without it. It could also harm: the facing protons have lost their press, so the stack may open from the inside.
+
 ## 12. Out of scope for this step
 
 Moving or rotating bodies (atom-mode coupling), the Godot live view, >44M photons,
