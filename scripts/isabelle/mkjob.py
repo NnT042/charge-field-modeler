@@ -11,8 +11,9 @@ for kv in sys.argv[4:]:
     k, v = kv.split('=', 1)
     assert not any(c in v for c in '&%|<>^"'), v
     lines.append(f'set {k}={v}')
-# CFM_EXE (env) picks the binary in C:\cfm, e.g. a per-campaign build (default cfm.exe).
-exe = os.environ.get('CFM_EXE', 'cfm.exe')
+# CFM_EXE (env) picks the binary in C:\cfm, e.g. a per-campaign build ; the runner
+# refuses engines before cfm96, which do not stand down for people at the desk.
+exe = os.environ.get('CFM_EXE', 'cfm96.exe')
 lines.append(f'C:\\cfm\\{exe} {test} --ignored --nocapture > C:\\cfm\\out\\{name}.txt 2>&1')
 lines.append('exit /b %ERRORLEVEL%')
 with open(os.path.join(here, 'queue', name + '.cmd'), 'w', newline='') as f:

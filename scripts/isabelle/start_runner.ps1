@@ -5,7 +5,7 @@ param([switch]$Restart, [switch]$Force)
 $cmd = 'powershell -NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File C:\cfm\runner.ps1'
 $old = Get-CimInstance Win32_Process | Where-Object { $_.Name -eq 'powershell.exe' -and $_.CommandLine -like '*-File C:\cfm\runner.ps1*' }
 if ($old -and $Restart) {
-    $busy = Get-Process cfm -ErrorAction SilentlyContinue
+    $busy = Get-Process cfm* -ErrorAction SilentlyContinue
     if ($busy -and -not $Force) { "a job is running; runner left alone"; exit 1 }
     $old | ForEach-Object { Stop-Process -Id $_.ProcessId -Force }
     Start-Sleep -Seconds 1

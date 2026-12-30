@@ -44,5 +44,5 @@ set CFM_D_VEL=0,0,0;0,0.0107,0;0,-0.0107,0;0,0,0
 set CFM_D_STEPS=200000
 set CFM_D_SWIRL=0.21
 set CFM_D_BOUNCE=0.5
-C:\cfm\cfm95.exe --exact gpu::dsmc::shell_gates::report_deuteron --ignored --nocapture > C:\cfm\out\q107_6_wide_bounce0.5_light_s5.txt 2>&1
+C:\cfm\cfm96.exe --exact gpu::dsmc::shell_gates::report_deuteron --ignored --nocapture > C:\cfm\out\q107_6_wide_bounce0.5_light_s5.txt 2>&1
 exit /b %ERRORLEVEL%

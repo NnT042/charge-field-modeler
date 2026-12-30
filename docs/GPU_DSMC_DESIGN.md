@@ -4021,6 +4021,22 @@ GPU with exit code 75 or pauses; built in for ISABELLE: Mon-Fri
 job, requeues a run that gave way, and never starts one that would cross
 into the guarded hours).
 
+**Standing down for people at the desk (2026-12-30).** On 12-29 a run gave
+way to Genshin within seconds, but was started again as soon as the game
+closed, and was still at full load when Final Fantasy XIV's updater was
+opened an hour later, which the rules did not know. New built-in rules on ISABELLE, from
+engine cfm96 on: (1) any mouse or keyboard input, or the screen coming on,
+makes the run sleep in place before its next step, until there have been 30
+minutes without input and the screen is off; no progress is lost, the GPU
+memory stays taken; (2) Genshin and its launcher, FF XIV and its launchers,
+and the Second Life viewers make the run exit and free the memory, and it
+starts again only 30 minutes after they were last seen; (3) the runner
+refuses engines older than cfm96. Only the time of the last input is read
+(a system-wide counter Windows shows every process, which also works from
+the runner's session), not what was typed or where. Not covered: a gamepad
+in a program that is not listed, while the screen is off. Tested without a
+GPU run by `guard_watch`, which calls the per-step check on its own.
+
 ### 15.43 Controls: isotropic emission and inert spheres (2026-11-15)
 
 A review of §15.35-15.42 raised two controls that had never been run on
