@@ -7879,7 +7879,7 @@ So the electron question is answered as far as this model goes: big ones do harm
 **Without electrons, seed 4 (q107_5): opens at 6168** (p-p past 4.1; 4.5 at 6504, 5 at 6648), protons slipping opposite ways while p-p grows. So this helium has opened at 5328, 6168 and 7680 (seeds 2, 4, 1), and seed 3 is still closed at 3840. With electrons it was 1650, 2000 and 2050. The two sets do not overlap: large electrons do harm it.
 
 **Without electrons, seed 3 (q106_e2): opens at about 8300, the longest of the four.** The together shift crept up (rms 0.15 near 2700, 0.4 near 6300, 0.95 from 7200 on; past 1 for a while at 7272, back under it at 7488). At about 7950 one neutron then left the plane: r 1.8 to 2.3 by 8184 and to 3.2 by 8424, while dropping 0.6 below the middle.
-The together shift passed 1 for good at 8304; ended at 8736. The distance between the protons along the axis stayed under 4.1 to the end, so here too the shift gives the time. The axes never tilted by as much as 1 deg.
+The together shift passed 1 for good at 8304; ended at 8736. The distance between the protons along the axis stayed under 4.1 to the end, so here too the shift gives the time. The axes stayed nearly upright: largest tilt 2.9 deg before it opened (one neutron), 2.4 deg for a proton.
 
 All four without electrons: 5328, 6168, 7680, about 8300 (seeds 2, 4, 1, 3). All three with: 1650, 2000, 2050. Seed 5 without is running (q107_6). In all four the sideways shifts grew slowly for thousands of tu first; which one wins (opposite or together) differs by seed.
 
