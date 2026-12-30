@@ -2,7 +2,7 @@
 import json, math, re, sys, os
 here = os.path.dirname(os.path.abspath(__file__)); ref = os.path.join(here, '..', '..', 'reference')
 mp = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ref, 'tc107', 'q107_5m_map.json')
-note = 'this same helium over its first 600 time units, with the neutrons circling,' if 'q107_5m' in mp else 'an earlier run, with the helium held still and the neutrons closer in,'
+note = 'the helium without electrons, over its first 600 time units with the neutrons circling,' if 'q107_5m' in mp else 'an earlier run, with the helium held still and the neutrons closer in,'
 def run(name, f, kinds, start, open_t):
     v = lambda q: [tuple(map(float, x.split(','))) for x in re.findall(r'\(([^)]*)\)', q)]
     n = len(kinds); T, X, A, O, sg = [0], [[c for p in start for c in p]], [[0] * 2 * n], [0], None

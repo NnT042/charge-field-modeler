@@ -7822,7 +7822,7 @@ So at density 8000 the first electron was lost at 267, not within 600, and 106 t
 |---|---|---|
 | 2 | 5328 (q101_1) | about 1650 (q106_1) |
 | 1 | 7680 (q101_2) | about 2000 (q106_2) |
-| 3 | q106_e2, ESTELLE, running | about 2050 (q106_e1) |
+| 3 | still closed at 3840, running (q106_e2) | about 2050 (q106_e1) |
 
 Set down beforehand: the lifetimes without electrons already differ by 1.4 x, so only a clear gain in all three pairs would count as help. From the held test no gain is expected.
 
@@ -7876,13 +7876,27 @@ After that the same helium without electrons with seeds 4 and 5 (q107_5, 6, 1200
 
 So the electron question is answered as far as this model goes: big ones do harm or at best nothing, true-size ones should not matter. Back to what drives the slide of both protons together.
 
+**Without electrons, seed 4 (q107_5): opens at 6168** (p-p past 4.1; 4.5 at 6504, 5 at 6648), protons slipping opposite ways while p-p grows. So this helium has opened at 5328, 6168 and 7680 (seeds 2, 4, 1), and seed 3 is still closed at 3840. With electrons it was 1650, 2000 and 2050. The two sets do not overlap: large electrons do harm it.
+
 ### 15.94 Helium visuals (2026-12-29)
 
 `visuals/helium/`: an interactive 3D page (`helium.html`, built by `build.py` from `template.html`), stills in `stills/`, and a clip made by `shoot.mjs clip` plus ffmpeg (not in git). Stills: `node shoot.mjs stills`; a check that presses every control: `node shoot.mjs check`. It needs the internet for three.js.
 
 - **Measured:** positions and tilts from q101_2 (seed 1, opens at 7680) and q106_1 (with two electrons, opens at about 1650), a record every 24 tu, smoothed between records. The charge flow and density come from a map of the photons averaged round the axis (CFM_D_MAP).
 - **Drawn:** the bodies in the washer shape used for contacts (photons see a ball of the same width); the spin ten times too slow; at the faster playback speeds spin and flow keep their normal pace. Streaks start in proportion to density times speed, their length goes with the speed, blue is toward the nearest proton and orange away from it. The flow is hidden after opening, where the map no longer applies.
-- **First version uses an older map** (tc83 q83_4b: held, neutrons at r 1, lambda 0.9, no spin push). Queued on ISABELLE: q107_5m, the first 600 tu of the free q101_2 helium with the neutrons circling. Swap it in with `python build.py` once it is in reference/tc107.
+- **The flow map is q107_5m** (ISABELLE, reference/tc107/q107_5m_map.json): the first 600 tu of the free q101_2 helium (seed 1), neutrons circling, 250 snapshots. The first version used tc83 q83_4b (held, neutrons at r 1, lambda 0.9, no spin push).
+
+Net flow in the new map (photon-weighted means, c = 1), old map in brackets:
+
+| where | flow |
+|---|---|
+| beside the protons (r 1.1-1.6), outward | 0.093 (0.139) |
+| same place, round the axis | 0.031 with the protons' spin (0) |
+| outer poles (r < 0.6, 3.1-3.6 from the middle), inward | 0.029 (0.030) |
+| at the neutrons (r 1-2, within 1 of the middle), round the axis | 0.006 |
+| farther out (r 2.5-3.5), round the axis | 0.003 |
+
+- The spin push shows as a swirl right beside the protons and is almost gone one radius farther out. At the neutrons the medium turns at 0.006 on average, about half their own speed (43 deg per 100 tu at r 1.48 = 0.011). The average includes the neutrons' shadows, so this is not a clean measure of the push on them.
 
 ## 12. Out of scope for this step
 
