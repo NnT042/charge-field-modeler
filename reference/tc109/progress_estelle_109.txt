@@ -1,0 +1,12 @@
+WAITING until 2026-12-31 00:00, set Wed Dec 30 14:59:41 CST 2026
+START Thu Dec 31 00:00:19 CST 2026
+runner already going (pid 10372)
+q109_e1_single_z-3.15 done rc=0 Thu Dec 31 00:30:19 CST 2026
+q109_e2_stack_d2.3_crossed done rc=0 Thu Dec 31 01:02:38 CST 2026
+q109_e3_stack_d2.3_lower_shift_y0.3 done rc=0 Thu Dec 31 01:37:43 CST 2026
+q109_e4_single_z-3.15_shift_y0.3 done rc=0 Thu Dec 31 02:07:41 CST 2026
+q109_e5_stack_d2.3_s2 done rc=0 Thu Dec 31 02:42:39 CST 2026
+q109_e6_single_z-3.15_s2 done rc=0 Thu Dec 31 03:13:00 CST 2026
+q109_e7_stack_d3.0 done rc=0 Thu Dec 31 03:48:09 CST 2026
+q109_e8_single_z-3.5 done rc=0 Thu Dec 31 04:18:30 CST 2026
+ALL DONE Thu Dec 31 04:18:30 CST 2026

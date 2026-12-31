@@ -7951,6 +7951,41 @@ The two alphas are pushed towards each other, about 80 each, and most of it is t
 
 Written down beforehand: if the draw is real, the off-centre reference sums to about zero and both seeds give 50 or more towards the neighbour. In the free runs the pair should then stay at a facing distance near 2 instead of drifting apart. The neighbour helps only if the stacks outlast the lone alpha at the same seed (3500 for seed 2) and the sideways push on the shifted protons is less outward, or more inward, than without it. It could also harm: the facing protons have lost their press, so the stack may open from the inside.
 
+**Results of the held runs (2026-12-31, ESTELLE): the draw is real.** Force along the axis on a whole alpha, + = up:
+
+| run | lower alpha | upper alpha |
+|---|---|---|
+| alone at z -3.15, seeds 1, 2 | +13, +11 | |
+| alone at z -3.5 | +22 | |
+| stack d 2.3, seeds 1, 2 | +94, +96 | -69, -70 |
+| stack d 2.3, upper neutrons turned 90 deg | +94 | -81 |
+| stack d 3.0 | +64 | -33 |
+
+The lone references are not exactly zero (+11 to +23), but the stacks give 60 to 95 towards the neighbour in every case, as predicted. Taking the reference off, the draw is about 80 to 90 at d 2.3 and about 45 to 55 at d 3.0. How the neutron pairs are turned makes no clear difference.
+Sideways: with both protons of the lower alpha 0.3 out of line, the push back on them is -33 in the stack and -25 alone. The difference is no larger than the scatter (protons that are not shifted read up to 11), so the neighbour does not clearly stiffen the sideways hold.
+
+**Results of the free runs (ISABELLE, push 0.21): the pair holds, but each alpha opens sooner than alone.** tc109/stack.py, tc109/drive.py.
+
+| seed | lone alpha (q101_e) | stack | how |
+|---|---|---|---|
+| 2 | about 3500 | about 1500 to 1750 | upper alpha: protons slide opposite ways past 1 at about 1460, its neutrons leave; the lower one opens at 1752 |
+| 1 | over 6000 | about 2000 to 2400 | both: the neutron circle widens, the protons close in on each other (p-p under 3.9 from about 1900 to 2040), then the neutrons leave |
+
+The facing protons went from 2.3 to 2.0 within about 300 tu and stayed there, never 1 or more out of line, up to the end. So two free alphas do bind to each other. The prediction that the neighbour would help the alphas last failed: both stacks opened well before the lone alpha of the same seed. A stack has two alphas that can fail, but that alone does not explain it, since both alphas in both runs were gone by 2400.
+
+**What goes wrong is that the neutrons speed up.** Angular momentum per mass of the circling neutrons (x 1e-3) and radius of their circle, 300 tu means:
+
+| t | lone s1 | lone s2 | stack s1, lower / upper | stack s2, lower / upper |
+|---|---|---|---|---|
+| 0 | 15.7, r 1.46 | 16.5, r 1.48 | 16.1, 1.43 / 16.2, 1.44 | 16.5, 1.45 / 16.1, 1.42 |
+| 900 | 15.6, r 1.43 | 15.7, r 1.46 | 18.3, 1.66 / 17.9, 1.56 | 16.6, 1.46 / 18.1, 1.66 |
+| 1500 | 15.7, r 1.49 | 15.8, r 1.50 | 17.8, 1.62 / 20.0, 1.66 | 18.0, 1.63 / opening |
+| 2100 | 15.0, r 1.40 | 17.0, r 1.55 | opening / 23.8, 2.22 | |
+
+In all four stacked alphas it climbs to 18 or more before they open; the lone seed 1 never passes 16 and lasts. Lone seed 2 also reached 17.3 with r 1.67 at 2700, shortly before it opened. Past about 1.65 the neutrons are probably too far out to keep the protons apart, which would explain why these then close in on each other (not tested). The push of 0.21 was tuned on the lone alpha, where it balances the drag; in a stack it is too much. Why is not settled: the push along the circle on held neutrons is 44.1 +- 1.1 in the stacks against 42.2 +- 0.8 alone, only a hint, and the drag on moving neutrons may also be smaller next to a second whirl.
+
+**Running (tc110/q110e.sh, ESTELLE, from 04:30 on 12-31):** the same stacks, seeds 2 and 1, with push 0.19. Written down beforehand: if the speeding up is the cause, the angular momentum stays between about 14 and 17 and both stacks outlast their 0.21 runs. If the circle shrinks instead and they open that way, 0.19 is too weak (the lone alpha opened early at 0.16). If they open just as early with the speed in range, the cause is something else. Whatever comes out, a push that has to be retuned for every size of stack is a weakness of the model: a real mechanism should limit itself, for example by fading once the neutrons keep up with the outflow. Still to come on ISABELLE: stack seed 3 and lone seed 3, both at 0.21.
+
 ## 12. Out of scope for this step
 
 Moving or rotating bodies (atom-mode coupling), the Godot live view, >44M photons,

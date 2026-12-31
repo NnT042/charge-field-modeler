@@ -1,0 +1,96 @@
+
+running 1 test
+=== deuteron: pnnppnnp axial, sep0 3, mass 2.975e6, damp 0, fixed centre true, lambda 1.5, n_a 3400, h 0.25, dt 0.06, phi 0.667, r_d 8 ===
+intake Ball, neutron intake Some(PolarDeflect { aperture: 0.465 }), through hole 0, maze speed EjectSurface, pipe 'p' within 90 deg, mouth 0.2222222222, lane 1, swirl 0 deg, channel spin rule 0 eta 0 quantum 0 edge 0, held helix level 0 (radius 0.0000)
+photon mix norm MassPath: mean birth mass 3.750, hit-box factor 17.656, mass scale 0.2667, sigma scale 0.0566
+self-force neutron: (+0.0, +0.0, +0.0) per unit time (given)
+self-torque neutron: (+0.0, +0.0, +0.0) per unit time (given)
+self-force proton : (+0.0, +0.0, +0.0) per unit time (given)
+self-torque proton : (+0.0, +0.0, +0.0) per unit time (given)
+rotation: inertia 1.19e6, L_spin 3.719e5, damp 0, neutron align 0 over 10 tu, source stream, mode turn
+layout custom: orients [PoleOn, PoleOn, PoleOn, PoleOn, PoleOn, PoleOn, PoleOn, PoleOn], start [(0.0, 0.0, -5.15), (1.5, 0.0, -3.15), (-1.5, 0.0, -3.15), (0.0, 0.0, -1.15), (0.0, 0.0, 1.15), (1.5, 0.0, 3.15), (-1.5, 0.0, 3.15), (0.0, 0.0, 5.15)]
+start velocities [DVec3(0.0, 0.0, 0.0), DVec3(0.0, 0.0107, 0.0), DVec3(0.0, -0.0107, 0.0), DVec3(0.0, 0.0, 0.0), DVec3(0.0, 0.0, 0.0), DVec3(0.0, 0.0107, 0.0), DVec3(0.0, -0.0107, 0.0), DVec3(0.0, 0.0, 0.0)]
+sprinkler: escapes carry 0.21 x the outer surface velocity
+pipe focus Some(1.0) edge Some(-1.0)
+contact shape: trace washer Washer { r_in: 0.27243725849371414, r_out: 1.0, half_h: 1.0, round: 0.15370935794436974 } from TraceExtent { c_rmin: 0.3465522709036315, c_rmax: 0.6882230963142778, c_zmax: 0.3750000000000001, ball_r: 0.125 }
+contact bounce 0.5
+test gpu::dsmc::shell_gates::report_deuteron has been running for over 60 seconds
+t   24.00: gaps 2.4938 2.4982 4.0014 6.2954 8.4302 8.4299 10.2969 2.9855 2.4940 4.5475 6.2963 6.9684 8.4297 2.4989 4.5466 6.9705 6.2951 8.4297 2.2941 4.5477 4.5485 6.2955 2.5007 2.4967 4.0015 2.9937 2.4989 2.4986 | interaction (x,z): p (+18,+38) n (-306,+14) n (+286,+20) p (+28,+23) p (-20,-10) n (-251,-7) n (+283,-5) p (+7,-25) | max lateral y 0.258 | pos (+0.00,+0.00,-5.15) (+1.47,+0.26,-3.15) (-1.47,-0.26,-3.15) (+0.00,+0.00,-1.15) (-0.00,+0.00,+1.15) (+1.48,+0.26,+3.15) (-1.47,-0.26,+3.15) (-0.00,+0.00,+5.15) | axes (-0.00,+0.00,+1.00) (-0.00,+0.00,+1.00) (+0.00,+0.00,-1.00) (-0.00,+0.00,+1.00) (+0.00,-0.00,+1.00) (-0.00,-0.00,+1.00) (+0.00,-0.00,-1.00) (+0.00,-0.00,+1.00) | net torque 7 8 5 4 3 5 11 3 | tilt split deg R A 0.1 -2 -7 0.1 -4 -7 0.0 +1 -5 0.0 +2 -4 0.0 -3 +1 0.0 +3 -4 0.0 -3 -10 0.0 -3 +0 | contact R A -2 -8 +1 -10 +1 +0 -1 -1 +3 -1 -5 -3 +2 -3 +5 -3 | orbital torque z +0 +3 +22 -0 +0 -31 +62 -0 | contact steps 51 | captures/time 3106 1149 1144 3073 3041 1140 1147 3088
+t   48.00: gaps 2.4824 2.4917 4.0050 6.2858 8.4192 8.4186 10.2877 2.9527 2.4807 4.5310 6.2855 6.9432 8.4150 2.4969 4.5322 6.9521 6.2860 8.4184 2.2808 4.5307 4.5329 6.2827 2.4964 2.4858 4.0019 2.9666 2.4914 2.4894 | interaction (x,z): p (+11,+29) n (-285,+3) n (+253,-12) p (-1,+21) p (+7,-26) n (-265,+5) n (+274,-36) p (-8,-37) | max lateral y 0.508 | pos (+0.00,+0.00,-5.14) (+1.38,+0.51,-3.14) (-1.39,-0.51,-3.14) (+0.01,+0.00,-1.14) (-0.01,+0.00,+1.14) (+1.40,+0.50,+3.14) (-1.39,-0.51,+3.14) (-0.00,+0.00,+5.14) | axes (+0.00,+0.00,+1.00) (-0.00,+0.00,+1.00) (+0.00,-0.00,-1.00) (-0.00,+0.00,+1.00) (+0.00,+0.00,+1.00) (-0.00,-0.00,+1.00) (+0.00,+0.00,-1.00) (+0.00,-0.00,+1.00) | net torque 4 9 4 2 4 1 3 3 | tilt split deg R A 0.1 -3 +2 0.1 -7 +6 0.1 -4 +2 0.0 -1 +2 0.1 +2 -4 0.1 -0 +1 0.0 -1 +3 0.1 -1 +3 | contact R A +16 +4 -0 -4 +1 -17 +0 -0 +0 -0 +4 -13 -7 +2 +5 -7 | orbital torque z -0 +41 +34 -0 +0 +1 +8 +0 from motion -0 +49 +25 -0 -0 +9 -0 +0 | contact steps 77 | captures/time 3096 1140 1135 3081 3055 1146 1149 3102
+t   72.00: gaps 2.4639 2.4883 4.0083 6.2693 8.4025 8.4002 10.2749 2.9115 2.4648 4.5077 6.2722 6.9087 8.3973 2.4916 4.5081 6.9247 6.2674 8.4010 2.2611 4.5082 4.5096 6.2666 2.4917 2.4721 4.0056 2.9299 2.4810 2.4809 | interaction (x,z): p (-7,+31) n (-241,+18) n (+232,+17) p (+9,+8) p (-10,-9) n (-249,-1) n (+267,-16) p (+14,-32) | max lateral y 0.744 | pos (+0.01,+0.01,-5.14) (+1.24,+0.74,-3.13) (-1.26,-0.74,-3.14) (+0.01,+0.00,-1.13) (-0.01,-0.00,+1.13) (+1.27,+0.73,+3.14) (-1.26,-0.74,+3.13) (-0.00,+0.00,+5.14) | axes (-0.00,+0.00,+1.00) (-0.00,-0.00,+1.00) (+0.00,-0.00,-1.00) (+0.00,+0.00,+1.00) (-0.00,-0.00,+1.00) (-0.00,-0.00,+1.00) (+0.00,-0.00,-1.00) (+0.00,-0.00,+1.00) | net torque 9 10 8 6 5 2 6 7 | tilt split deg R A 0.1 -8 -5 0.0 +9 +4 0.1 +4 +7 0.1 +5 -3 0.1 -5 -2 0.0 +2 -0 0.1 -6 -2 0.1 -4 -6 | contact R A +0 -0 +0 -0 +0 +0 +0 -0 +6 +3 -1 -8 -5 -4 +8 -5 | orbital torque z +0 -18 +31 +0 +0 +19 +40 -0 from motion +0 -7 +21 +0 +0 +30 +29 -0 | contact steps 82 | captures/time 3104 1136 1150 3044 3064 1135 1136 3083
+distance 0-1 (proton-neutron): range 2.464 .. 2.500; last quarter mean 2.471
+distance 0-2 (proton-neutron): range 2.488 .. 2.500; last quarter mean 2.490
+distance 0-3 (proton-proton): range 4.000 .. 4.008; last quarter mean 4.008
+distance 0-4 (proton-proton): range 6.269 .. 6.300; last quarter mean 6.276
+distance 0-5 (proton-neutron): range 8.402 .. 8.434; last quarter mean 8.410
+distance 0-6 (proton-neutron): range 8.400 .. 8.434; last quarter mean 8.408
+distance 0-7 (proton-proton): range 10.275 .. 10.300; last quarter mean 10.281
+distance 1-2 (neutron-neutron): range 2.912 .. 3.000; last quarter mean 2.927
+distance 1-3 (neutron-proton): range 2.465 .. 2.500; last quarter mean 2.471
+distance 1-4 (neutron-proton): range 4.508 .. 4.554; last quarter mean 4.517
+distance 1-5 (neutron-neutron): range 6.272 .. 6.300; last quarter mean 6.278
+distance 1-6 (neutron-neutron): range 6.909 .. 6.978; last quarter mean 6.922
+distance 1-7 (neutron-proton): range 8.397 .. 8.435; last quarter mean 8.405
+distance 2-3 (neutron-proton): range 2.492 .. 2.500; last quarter mean 2.494
+distance 2-4 (neutron-proton): range 4.508 .. 4.554; last quarter mean 4.518
+distance 2-5 (neutron-neutron): range 6.925 .. 6.978; last quarter mean 6.936
+distance 2-6 (neutron-neutron): range 6.267 .. 6.300; last quarter mean 6.275
+distance 2-7 (neutron-proton): range 8.401 .. 8.434; last quarter mean 8.408
+distance 3-4 (proton-proton): range 2.261 .. 2.300; last quarter mean 2.269
+distance 3-5 (proton-neutron): range 4.508 .. 4.554; last quarter mean 4.517
+distance 3-6 (proton-neutron): range 4.510 .. 4.554; last quarter mean 4.519
+distance 3-7 (proton-proton): range 6.267 .. 6.300; last quarter mean 6.273
+distance 4-5 (proton-neutron): range 2.492 .. 2.501; last quarter mean 2.494
+distance 4-6 (proton-neutron): range 2.472 .. 2.500; last quarter mean 2.478
+distance 4-7 (proton-proton): range 4.000 .. 4.006; last quarter mean 4.004
+distance 5-6 (neutron-neutron): range 2.930 .. 3.000; last quarter mean 2.945
+distance 5-7 (neutron-proton): range 2.481 .. 2.500; last quarter mean 2.486
+distance 6-7 (neutron-proton): range 2.481 .. 2.500; last quarter mean 2.485
+drift of the stack centre -0.000
+body 0 release latitude, 5 degree bands from: -20:0.054 -15:0.114 -10:0.148 -5:0.176 +0:0.181 +5:0.154 +10:0.118 +15:0.056
+screen body 0 proton  at (+0.01,+0.01,-5.14) axis (-0.00,+0.00,+1.00): force (+8,+0,+33) |34| inward +33 | toward neighbours n1:+31 n2:+22 | tilt torque 0 (+0,+0,+0), axis pushed toward (+0,-0,+0)
+screen body 1 neutron at (+1.24,+0.74,-3.13) axis (-0.00,-0.00,+1.00): force (-277,-66,+12) |285| inward +124 | toward neighbours p0:+149 n2:+272 p3:+167 | tilt torque 0 (+0,+0,+0), axis pushed toward (+0,-0,+0)
+screen body 2 neutron at (-1.26,-0.74,-3.14) axis (+0.00,-0.00,-1.00): force (+257,+45,+9) |261| inward +111 | toward neighbours p0:+138 n1:+244 p3:+152 | tilt torque 0 (+0,+0,+0), axis pushed toward (+0,+0,-0)
+screen body 3 proton  at (+0.01,+0.00,-1.13) axis (+0.00,+0.00,+1.00): force (+12,-3,+18) |21| inward +17 | toward neighbours n1:-9 n2:-19 p4:+17 | tilt torque 0 (+0,+0,+0), axis pushed toward (+0,+0,+0)
+screen body 4 proton  at (-0.01,-0.00,+1.13) axis (-0.00,-0.00,+1.00): force (-8,-12,-15) |21| inward +15 | toward neighbours p3:+15 n5:-20 n6:-4 | tilt torque 0 (+0,+0,+0), axis pushed toward (+0,-0,+0)
+screen body 5 neutron at (+1.27,+0.73,+3.14) axis (-0.00,-0.00,+1.00): force (-255,-70,-1) |265| inward +109 | toward neighbours p4:+153 n6:+256 p7:+151 | tilt torque 0 (+0,+0,+0), axis pushed toward (+0,-0,+0)
+screen body 6 neutron at (-1.26,-0.74,+3.13) axis (+0.00,-0.00,-1.00): force (+274,+49,-19) |279| inward +128 | toward neighbours p4:+169 n5:+262 p7:+138 | tilt torque 0 (+0,+0,+0), axis pushed toward (+0,+0,-0)
+screen body 7 proton  at (-0.00,+0.00,+5.14) axis (+0.00,-0.00,+1.00): force (+4,-4,-31) |32| inward +31 | toward neighbours n5:+26 n6:+24 | tilt torque 0 (+0,+0,+0), axis pushed toward (+0,+0,-0)
+crowded cells, pair run end: 0 cells over 2048 (mean occupied cell 50)
+    axis column (bodies at |z| <= 5.14), z bin: per cell | outward | beam | level 3 | from a body | toward axis | hits so far
+      z -8.00..-7.50: 48 | 0.53 | 0.01 | 1.00 | 0.02 | +0.016 | 24
+      z -7.50..-7.00: 55 | 0.49 | 0.01 | 1.00 | 0.05 | -0.032 | 36
+      z -7.00..-6.50: 60 | 0.52 | 0.03 | 1.00 | 0.09 | -0.003 | 52
+      z -6.50..-6.00: 51 | 0.50 | 0.02 | 1.00 | 0.11 | +0.028 | 67
+      z -6.00..-5.50: 48 | 0.39 | 0.04 | 1.00 | 0.13 | +0.050 | 76
+      z -5.50..-5.00: 41 | 0.46 | 0.05 | 1.00 | 0.17 | -0.098 | 85
+      z -5.00..-4.50: 42 | 0.65 | 0.03 | 1.00 | 0.13 | -0.020 | 94
+      z -4.50..-4.00: 49 | 0.51 | 0.05 | 1.00 | 0.17 | +0.057 | 100
+      z -4.00..-3.50: 51 | 0.48 | 0.06 | 1.00 | 0.16 | +0.015 | 108
+      z -3.50..-3.00: 48 | 0.47 | 0.05 | 1.00 | 0.17 | -0.037 | 118
+      z -3.00..-2.50: 49 | 0.51 | 0.07 | 1.00 | 0.21 | +0.039 | 117
+      z -2.50..-2.00: 49 | 0.54 | 0.06 | 1.00 | 0.24 | +0.061 | 137
+      z -2.00..-1.50: 56 | 0.47 | 0.06 | 1.00 | 0.26 | +0.019 | 135
+      z -1.50..-1.00: 43 | 0.43 | 0.08 | 1.00 | 0.25 | -0.022 | 136
+      z -1.00..-0.50: 49 | 0.61 | 0.08 | 1.00 | 0.28 | -0.019 | 142
+      z -0.50..+0.00: 53 | 0.53 | 0.07 | 1.00 | 0.25 | +0.090 | 142
+      z +0.00..+0.50: 52 | 0.57 | 0.08 | 1.00 | 0.27 | +0.002 | 134
+      z +0.50..+1.00: 47 | 0.61 | 0.06 | 1.00 | 0.24 | -0.033 | 142
+      z +1.00..+1.50: 45 | 0.51 | 0.07 | 1.00 | 0.23 | -0.049 | 141
+      z +1.50..+2.00: 53 | 0.44 | 0.05 | 1.00 | 0.24 | +0.021 | 133
+      z +2.00..+2.50: 53 | 0.52 | 0.06 | 1.00 | 0.22 | +0.020 | 131
+      z +2.50..+3.00: 52 | 0.55 | 0.06 | 1.00 | 0.18 | +0.020 | 128
+      z +3.00..+3.50: 50 | 0.49 | 0.05 | 1.00 | 0.19 | +0.010 | 120
+      z +3.50..+4.00: 50 | 0.52 | 0.06 | 1.00 | 0.19 | -0.005 | 111
+      z +4.00..+4.50: 52 | 0.53 | 0.05 | 1.00 | 0.18 | +0.075 | 104
+      z +4.50..+5.00: 44 | 0.58 | 0.06 | 1.00 | 0.17 | +0.013 | 99
+      z +5.00..+5.50: 45 | 0.38 | 0.02 | 1.00 | 0.13 | -0.045 | 82
+      z +5.50..+6.00: 48 | 0.40 | 0.03 | 1.00 | 0.16 | +0.015 | 77
+      z +6.00..+6.50: 55 | 0.51 | 0.02 | 1.00 | 0.12 | +0.043 | 70
+      z +6.50..+7.00: 55 | 0.54 | 0.03 | 1.00 | 0.08 | +0.027 | 55
+      z +7.00..+7.50: 50 | 0.50 | 0.01 | 1.00 | 0.05 | -0.010 | 35
+      z +7.50..+8.00: 51 | 0.51 | 0.01 | 1.00 | 0.04 | +0.001 | 28
+test gpu::dsmc::shell_gates::report_deuteron ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 320 filtered out; finished in 131.20s
+
