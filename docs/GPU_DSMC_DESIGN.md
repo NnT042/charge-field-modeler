@@ -7984,7 +7984,19 @@ The facing protons went from 2.3 to 2.0 within about 300 tu and stayed there, ne
 
 In all four stacked alphas it climbs to 18 or more before they open; the lone seed 1 never passes 16 and lasts. Lone seed 2 also reached 17.3 with r 1.67 at 2700, shortly before it opened. Past about 1.65 the neutrons are probably too far out to keep the protons apart, which would explain why these then close in on each other (not tested). The push of 0.21 was tuned on the lone alpha, where it balances the drag; in a stack it is too much. Why is not settled: the push along the circle on held neutrons is 44.1 +- 1.1 in the stacks against 42.2 +- 0.8 alone, only a hint, and the drag on moving neutrons may also be smaller next to a second whirl.
 
-**Running (tc110/q110e.sh, ESTELLE, from 04:30 on 12-31):** the same stacks, seeds 2 and 1, with push 0.19. Written down beforehand: if the speeding up is the cause, the angular momentum stays between about 14 and 17 and both stacks outlast their 0.21 runs. If the circle shrinks instead and they open that way, 0.19 is too weak (the lone alpha opened early at 0.16). If they open just as early with the speed in range, the cause is something else. Whatever comes out, a push that has to be retuned for every size of stack is a weakness of the model: a real mechanism should limit itself, for example by fading once the neutrons keep up with the outflow. Still to come on ISABELLE: stack seed 3 and lone seed 3, both at 0.21.
+**Running (tc110/q110e.sh, ESTELLE, from 04:20 on 12-31):** the same stacks, seeds 2 and 1, with push 0.19. Written down beforehand: if the speeding up is the cause, the angular momentum stays between about 14 and 17 and both stacks outlast their 0.21 runs. If the circle shrinks instead and they open that way, 0.19 is too weak (the lone alpha opened early at 0.16). If they open just as early with the speed in range, the cause is something else. Whatever comes out, a push that has to be retuned for every size of stack is a weakness of the model: a real mechanism should limit itself, for example by fading once the neutrons keep up with the outflow. Still to come on ISABELLE: stack seed 3 and lone seed 3, both at 0.21.
+
+**Later on 12-31: seed 3, and the first run with the weaker push.** Seed 3 at 0.21 goes the other way: the stack opened at about 3200 to 3300 (upper alpha: both protons slide past 1 at 3216; lower: p-p past 4.1 at 3312), the lone alpha already at 1944. So "a stack opens sooner than a lone alpha" holds at seeds 1 and 2 but not at 3:
+
+| seed | lone, 0.21 | stack, 0.21 | stack, 0.19 |
+|---|---|---|---|
+| 1 | over 6000 | 2000 to 2400 | on ISABELLE (q110_1) |
+| 2 | about 3500 | 1500 to 1750 | still together at 3792, then stopped by hand (reboot) |
+| 3 | 1944 | 3200 to 3300 | on ISABELLE (q110_2) |
+
+With lives this scattered, three seeds do not show whether a neighbour harms or helps. In the seed 3 stack the angular momentum climbed less (17.9 in the lower alpha at 2400 to 3000, 16.2 at most in the upper before it opened), so speeding up is one way to open, not the only one.
+Push 0.19, seed 2 (tc110/q110_e1): the angular momentum stayed at 13.0 to 15.7 in both alphas, as predicted, and the stack was together more than twice as long as at 0.21. It was not perfectly tight: p-p went just past 4.1 for short spells (2064 to 2136, 3336 to 3552, at most 4.13) and came back to 4.06, and the lower circle was down to r 1.19 at the end, so it may have been heading for the other failure, the shrinking circle. The run cannot be resumed; ISABELLE repeats it from the start as q110_3.
+The lone alpha at radius 6, seed 5 (§15.93), opened at 6456, so the five seeds there are 5328, 6168, 6456, 7680 and about 8300.
 
 ## 12. Out of scope for this step
 
