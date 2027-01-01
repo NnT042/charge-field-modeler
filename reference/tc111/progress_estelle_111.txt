@@ -1,0 +1,15 @@
+WAITING for this PC to be idle, set Thu Dec 31 22:21:09 CST 2026, first start 2027-01-01 02:00, last start 2027-01-01 14:00
+START Fri Jan  1 02:00:25 CST 2027
+q111_h1_r1.5_v0.0107 done rc=0 Fri Jan  1 02:19:47 CST 2027
+q111_h2_r1.5_v0.05 done rc=0 Fri Jan  1 02:39:16 CST 2027
+q111_m1_lone_p_l1.5 done rc=0 Fri Jan  1 03:05:37 CST 2027
+q111_m2_lone_p_l0.75 done rc=0 Fri Jan  1 03:41:34 CST 2027
+q111_m3_lone_p_l3 done rc=0 Fri Jan  1 04:00:25 CST 2027
+q111_g1_gap_z2.15 done rc=0 Fri Jan  1 04:19:46 CST 2027
+q111_g2_gap_z2.3 done rc=0 Fri Jan  1 04:39:07 CST 2027
+q111_g3_gap_z2.6 done rc=0 Fri Jan  1 04:58:31 CST 2027
+q111_h3_r1.1_v0.0107 done rc=0 Fri Jan  1 05:17:53 CST 2027
+q111_h4_r1.9_v0.0107 done rc=0 Fri Jan  1 05:37:14 CST 2027
+q111_s1_free_alpha_fan1_s2 done rc=0 Fri Jan  1 09:15:41 CST 2027
+q111_s2_free_alpha_fan1_s3 done rc=0 Fri Jan  1 12:56:21 CST 2027
+ALL DONE Fri Jan  1 12:56:21 CST 2027
