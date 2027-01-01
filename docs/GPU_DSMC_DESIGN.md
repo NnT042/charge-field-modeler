@@ -8097,6 +8097,45 @@ So the disc fades into the background, with no dense shell: the crowding is 6 % 
 - q111_s1, s2: free lone alphas with the earned spin, seeds 2 and 3, to compare with the stacks.
 - Each new kind ran 60 steps without errors; those numbers are noise.
 
+### 15.98 Real spin shapes: no wall at radius 1; what size an electron should be (2027-01-01)
+
+**User:** build the real shapes, but ideally the bodies are "free to move as close or far as the forces allow and the inward and outward photons mixing at every distance". And the true-size electron looks like the old resolution problem: how to do better without days of running?
+
+**First, the gap runs of §15.97 (q111, walls on, held, seed 1).** Inward push on a proton (mean of the two): 42 at height 2.0, 30 at 2.15, 22 at 2.3, 3 at 2.6. It fades and never turns outward, so there is no gap held by charge outside the wall.
+
+**Reach of a lone proton's disc (q111_m1-m3).** Outflow on the equator at 2.25: 0.035, 0.040, 0.038 and at 3.05: 0.014, 0.018, 0.017 (density x c) for free paths 1.5, 0.75, 3. A factor 4 in the free path does nothing visible, so the reach is the proton's own (the second branch of the §15.97 prediction).
+
+**Free lone alphas with the earned spin (q111_s1, s2, walls on).** Seed 2 stays closed for all 6000 tu (3336 with the fixed 0.21). Seed 3 is closed at 4848 and still running (1896 with the fixed 0.21). The earned spin sits at 0.204-0.207. Not permanent by itself: in seed 2 the neutrons' circling still fades (radius 1.46 to 1.25, angular momentum 15.8 to 12.1, in 1e-3) and the pairs slide together by 0.47 at the end.
+
+**Circling checks (q111_h1-h4, held, protons at 2.0).** At the free speed 0.0107 the field neither drives nor brakes the neutrons (sideways -6 to +8 at radius 1.1, 1.5, 1.9); at 0.05 it brakes them with 131. The inward pull on a neutron is about 240 at 1.1 and 1.5, and 188 at 1.9. The protons are pressed in by 21 at neutron radius 1.1 and about 40 at 1.5 and 1.9: neutrons close to the axis weaken the press.
+
+**The real skin (cfm98, off by default).** `CFM_D_SKIN=trace` + `CFM_D_SHAPE=real`:
+- What a proton or neutron sends out starts at the edge of the trace itself (reach 0.813 across, 0.5 along the axis, edges rounded by the ball radius 0.125), along the same exit direction as before.
+- A neutron takes in and bats off photons at that same skin; its opening stays 0.465 wide, on the flat faces. Its skin turns with surface speed c x the outer spin at the rim.
+- A proton still takes photons in at the swept ball, as before. The pole lane starts at the skin's mouth, and its aim points move to the skin's height.
+- Bodies touch only where the traces would: 1.0 apart stacked (was 2), 1.626 side by side (was 2). An electron meets the washer, hole and all, so it can sit in the hole.
+- The fan's lever arm (§15.96) becomes 0.813. Spin inertia and the gyro part are left alone.
+So the space between trace and radius 1 now has incoming and outgoing photons colliding in it like anywhere else. What is left of the contact is solid against solid. Limits: the skin closes the hole's mouth for outgoing photons and the neutron (a flat face), and cells are 0.25, so a gap below about 0.25 is resolved only in flight, not in collisions.
+
+Checks: `real_skin_fills_the_gap_and_balances` (traces 0.2 apart: momentum balances to 0.08 of 341, nothing inside the neutron, 162 outgoing photons beside the proton against at least 132 expected, 31 with the ball) and `real_trace_touches_only_where_the_traces_do`. A trial showed held bodies still went through the old ball contact and were moved (1.10 became 1.19); fixed before any real run.
+
+**Running: q112 (ESTELLE, `reference/tc112/q112e.sh`), the alpha held closer and closer,** seed 1, neutrons at r 1.5: z 2.0 (compare 42 with the wall), 1.7, 1.5, 1.3 (with a flow map), 1.1; neutrons closer in: r 1.25, 1.0, 0.85 at z 1.1, r 1.0 at z 1.3. If charge holds a gap, the push on the protons turns outward somewhere between 2.0 and 1.1. My guess is that it stays inward: a proton's own output is only about 9 % of the photons right beside it in the gate. An outward push at any z would prove me wrong and set the gap.
+
+**Electron size.** Finer resolution is not what is missing. The engine already hits a ball of any size exactly (the cells matter only for photon-photon collisions). Brute force fails on counting: at 1/1821 of the proton's radius an electron meets one of our photons every 310 tu, so the force needs 130 000 times as many photons for what r 0.2 has now. But such an electron does not change the flow either, so it can be followed afterwards through a measured flow map, in seconds (`reference/tc112/tracer.py`, `stream.py`).
+
+Mathis gives the electron three sizes, and our 0.2 is none of them:
+| what | size (proton = 1) | source |
+|---|---|---|
+| body | 0.00055 | 1/1821 |
+| charge it takes in | 0.0132 (ours, from 1/1822 of our proton's 3373 photons per tu) | "determined by its mass" (charge3.html); 1/1822 (fermi.pdf) |
+| charge it can block at a pole | 0.133 (ours, 0.6 x our mouth 0.222) | up to 658/1821 = 36 %, by its fast spin (per4.pdf) |
+
+With the bare body, the electron would be pushed 1821 times less per mass than a proton, because push goes with area. With the intake set by mass, both respond alike.
+
+**A small electron has nowhere to rest.** In a steady flow as much charge goes into any empty region as comes out (measured: net within 0.04 through cylinders 1.5 to 3 around the lone proton, against 0.3-0.5 through the sides). A ball too small to change the flow is pushed along it, and a flow with no sink cannot press it back from all sides at once. Tracer, lone proton q111_m1, 25 starts at rest, catch radius 0.0132 and 0.0234 alike: 20 end on the trace, 5 are carried off, none stays at the pole. Not modelled there: the trace batting the electron back, the electron's own output, circling starts. So whatever holds the pole electron has to come from what the electron itself does to the stream, which is what per4.pdf describes (a "little charge blender").
+
+**Then: q112f (`reference/tc112/q112f.sh`, cfm99),** a free electron let go 0.2 above the mouth of a real-shaped proton (1.5 electron radii, per4.pdf), mass 1/1821: size 0.133 sending its intake out as a disc (30 deg, as in §15.32; seeds 1, 2), 0.133 just batting photons, and 0.0132. Expected from the tracer: the small one falls in. The 0.133 ones are the real question.
+
 ## 12. Out of scope for this step
 
 Moving or rotating bodies (atom-mode coupling), the Godot live view, >44M photons,

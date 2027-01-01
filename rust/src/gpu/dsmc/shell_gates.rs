@@ -2335,6 +2335,85 @@ fn src_print(b: usize, classes: &[&str], s: &SrcTab, alone: Option<&SrcTab>, q: 
     );
 }
 
+/// Doc §15.98: the proton's trace washer at its own size.
+fn real_washer() -> crate::contact_shape::Washer {
+    crate::contact_shape::Washer::real_trace(crate::contact_shape::trace_extent(PROTON_STATES[0], 20000))
+}
+
+/// Doc §15.98 gate for the real skin: a proton and a neutron close together
+/// (trace to trace 0.2, their unit balls overlapping). Output fills the space
+/// between the trace and the unit ball (empty of output with the ball skin), nothing
+/// gets inside the neutron, and what the bodies are given is what the photons lose.
+#[test]
+fn real_skin_fills_the_gap_and_balances() {
+    let ctx = GpuContext::new().expect("GPU");
+    let w = real_washer();
+    for real in [false, true] {
+        let sep = if real { 1.2 } else { 2.2 };
+        let centers = [DVec3::new(0.0, 0.0, -0.5 * sep), DVec3::new(0.0, 0.0, 0.5 * sep)];
+        let mut c = two_body_config(&centers, &["proton", "neutron"], 2000.0, 1.5, 2_000_000, 0x5C1, 0.05);
+        c.rough.maze_speed = super::config::MazeSpeed::EjectSurface;
+        c.rough.intake_neutron = Some(super::config::Intake::PolarDeflect { aperture: 0.465 });
+        c.rough.polar_release_through = true;
+        c.rough.polar_beam = 0.222;
+        c.rough.ball_copies = 16;
+        c.rough.skin = real.then_some([w.r_out, w.half_h, w.round]);
+        c.boundary = Boundary::PeriodicBox { half_extent: 3.0 };
+        let n: u32 = 200_000;
+        let mut engine = DsmcEngine::new(&ctx, c);
+        let mut rng = Lcg(0x5C1);
+        let photons: Vec<GpuPhoton> = (0..n)
+            .map(|id| {
+                let mut pos;
+                loop {
+                    pos = DVec3::new(rng.f(), rng.f(), rng.f()) * 6.0 - DVec3::splat(3.0);
+                    if centers.iter().all(|c| (pos - *c).length() > 1.0) {
+                        break;
+                    }
+                }
+                let d = rng.unit();
+                make_photon(id, pos, d, d * if id % 2 == 0 { 1.0 } else { -1.0 }, if id % 2 == 0 { 1.0 } else { -1.0 })
+            })
+            .collect();
+        engine.write_photons_for_test(&ctx, &photons);
+        let mom = |p: &[GpuPhoton]| p.iter().filter(|p| p.c[0] & FLAG_ALIVE != 0).map(|p| DVec3::new(p.b[0] as f64, p.b[1] as f64, p.b[2] as f64) * p.d[3] as f64).sum::<DVec3>();
+        let p0 = mom(&engine.read_photons(&ctx));
+        let mut t = Totals::default();
+        for _ in 0..200 {
+            engine.step_collide(&ctx, &mut t);
+        }
+        let ph = engine.read_photons(&ctx);
+        let dp: DVec3 = (0..2).map(|b| DVec3::new(t.sh_dp[b][0], t.sh_dp[b][1], t.sh_dp[b][2])).sum();
+        let miss = (mom(&ph) - p0 + dp).length();
+        let (mut in_n, mut gap_out, mut gap_all) = (0, 0, 0);
+        for p in ph.iter().filter(|p| p.c[0] & FLAG_ALIVE != 0) {
+            let x = DVec3::new(p.a[0] as f64, p.a[1] as f64, p.a[2] as f64);
+            let (rp, rn) = (x - centers[0], x - centers[1]);
+            if if real { w.skin_sdf(rn) < -0.07 } else { rn.length() < 0.93 } {
+                in_n += 1;
+            }
+            // Between the proton's trace and its unit ball, clear of the neutron.
+            if rp.length() < 1.0 && w.skin_sdf(rp) > 0.0 && w.skin_sdf(rn) > 0.0 {
+                gap_all += 1;
+                if p.emit_tag() == 1 && p.b[0] as f64 * rp.x + p.b[1] as f64 * rp.y + p.b[2] as f64 * rp.z > 0.0 {
+                    gap_out += 1;
+                }
+            }
+        }
+        println!("real skin {real}: contacts {:?}, momentum miss {miss:.2} of |dp| {:.1} (photons {n}) | inside neutron {in_n}, by the proton {gap_all}, of them its own going out {gap_out}", &t.sh_contacts[..2], dp.length());
+        assert!(t.sh_contacts[0] > 5_000 && t.env_capt[1] > 200, "{} {}", t.sh_contacts[0], t.env_capt[1]);
+        assert!(miss < 3.0, "momentum is not balanced");
+        assert!(in_n <= 2, "photons inside the neutron");
+        if real {
+            // Each photon sent out crosses at least the 1 - 0.813 between the
+            // trace's edge and the unit ball, at c.
+            let expect = t.sh_contacts[0] as f64 / (200.0 * 0.05) * (1.0 - w.r_out);
+            println!("   expected at least about {expect:.0}");
+            assert!(gap_out as f64 > 0.8 * expect && (gap_out as f64) < 2.0 * expect, "output next to the proton: {gap_out}, expected about {expect:.0}");
+        }
+    }
+}
+
 /// Doc §15.56: meridional bubble map taken inside report_deuteron (same
 /// bins and JSON keys as report_flowmap, plus a tag share per body).
 /// Bodies must sit on the z axis (the map averages round it).
@@ -2553,6 +2632,17 @@ fn report_deuteron() {
         if config.rough.maze_swirl != 0.0 {
             println!("sprinkler: escapes carry {} x the outer surface velocity", config.rough.maze_swirl);
         }
+        // CFM_D_SKIN=trace (doc §15.98, off by default): output starts at the
+        // trace's own edge and neutrons meet photons there, not at radius 1.
+        config.rough.skin = match env("CFM_D_SKIN", "ball").as_str() {
+            "ball" => None,
+            "trace" => {
+                assert!(d_speed == MazeSpeed::EjectSurface && env("CFM_D_RELAY", "off") == "off", "CFM_D_SKIN=trace needs SPEED=surface, RELAY=off");
+                let w = real_washer();
+                Some([w.r_out, w.half_h, w.round])
+            }
+            o => panic!("CFM_D_SKIN {o}"),
+        };
         // CFM_D_POLAR=normal (doc §15.30): trapped releases leave along the
         // surface normal over the polar opening.
         // CFM_D_COPIES (doc §15.45): trace copies per body (1 = real ball only).
@@ -3005,8 +3095,25 @@ fn report_deuteron() {
             println!("contact shape: trace washer {w:?} from {t:?}");
             Some(w)
         }
-        _ => None,
+        // Doc §15.98: the trace at its own size, so bodies meet only where
+        // their traces would (1.0 stacked, 1.626 side by side).
+        "real" => {
+            let w = real_washer();
+            println!("contact shape: trace at its own size {w:?}");
+            Some(w)
+        }
+        "sphere" => None,
+        o => panic!("CFM_D_SHAPE {o}"),
     };
+    let real_shape = env("CFM_D_SHAPE", "sphere") == "real";
+    if let Some(sk) = engine.config.rough.skin {
+        assert!(freeze || real_shape, "CFM_D_SKIN=trace needs CFM_D_SHAPE=real in a free run");
+        println!("photon skin: the trace's own edge, reach {:.3} across, {:.3} along the axis", sk[0], sk[1]);
+    } else {
+        assert!(!real_shape || freeze, "CFM_D_SHAPE=real lets the unit balls overlap: needs CFM_D_SKIN=trace");
+    }
+    // The fan's lever arm: the outer edge the charge leaves from.
+    let fan_r = engine.config.rough.skin.map_or(1.0, |sk| sk[0]);
     // CFM_D_BOUNCE = e (doc §15.90): how much of the closing speed a washer contact
     // gives back: 1 (default) perfectly bouncy, 0 no bounce. Neither is sourced.
     let bounce: f64 = env("CFM_D_BOUNCE", "1").parse().unwrap();
@@ -3122,7 +3229,7 @@ fn report_deuteron() {
                 fan_w[b] += w;
                 fan_t[b] += tq;
                 if fan > 0.0 && is_p[b] {
-                    spin_s[b] = (spin_s[b] + (fan * w + tq) / fan_i).clamp(0.0, 1.0);
+                    spin_s[b] = (spin_s[b] + (fan * fan_r * w + tq) / fan_i).clamp(0.0, 1.0);
                     engine.swirl_scale[b] = spin_s[b];
                 }
                 if drive != 0.0 && is_n[b] {
@@ -3146,6 +3253,11 @@ fn report_deuteron() {
             let mut contacts_now = 0;
             for i in 0..n {
                 for k in i + 1..n {
+                    // Doc §15.98: held bodies stay where they are put, or the
+                    // old ball contact below would push them apart.
+                    if freeze && real_shape {
+                        continue;
+                    }
                     if let Some(w) = shape.as_ref().filter(|_| !freeze && !is_e[i] && !is_e[k]) {
                         // Doc §15.75: washer contact. The impulse acts at the
                         // contact point, so it turns both bodies (tumble part
@@ -3209,12 +3321,24 @@ fn report_deuteron() {
                         continue;
                     }
                     let d = x[k] - x[i];
-                    let r = d.length();
-                    let c_ik = rad[i] + rad[k];
+                    let mut r = d.length();
+                    let mut c_ik = rad[i] + rad[k];
+                    let mut nrm = d / r.max(1e-9);
+                    // Doc §15.98: an electron meets the trace itself, hole and all.
+                    if let Some(w) = shape.as_ref().filter(|_| real_shape && is_e[i] != is_e[k]) {
+                        let (e, b) = if is_e[i] { (i, k) } else { (k, i) };
+                        match crate::contact_shape::ball_contact(w, x[e], r_e, x[b], q[b]) {
+                            Some(c) => {
+                                nrm = if e == i { c.normal } else { -c.normal };
+                                c_ik = c.depth + 1.0;
+                                r = 1.0;
+                            }
+                            None => continue,
+                        }
+                    }
                     if r < c_ik && r > 1e-9 {
                         // Elastic, mass-weighted (equal masses: the old
                         // half-and-half push and normal-velocity swap).
-                        let nrm = d / r;
                         let (wi, wk) = (m_b[k] / (m_b[i] + m_b[k]), m_b[i] / (m_b[i] + m_b[k]));
                         x[i] -= nrm * (c_ik - r) * wi;
                         x[k] += nrm * (c_ik - r) * wk;

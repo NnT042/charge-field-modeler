@@ -85,6 +85,36 @@ impl Washer {
         Washer { r_in, r_out: envelope, half_h: envelope, round }
     }
 
+    /// Doc §15.98: the trace washer at its own size (reach 0.813 across, 0.5
+    /// along the axis), not stretched to the envelope.
+    pub fn real_trace(t: TraceExtent) -> Self {
+        Washer { r_in: (t.c_rmin - t.ball_r).max(0.0), r_out: t.c_rmax + t.ball_r, half_h: t.c_zmax + t.ball_r, round: t.ball_r }
+    }
+
+    /// Doc §15.98: signed distance to the washer with its hole closed by the
+    /// flat faces: the skin photons meet (mirrors dsmc_move.wgsl `skin_sdf`).
+    pub fn skin_sdf(&self, p: DVec3) -> f64 {
+        let q = DVec2::new(p.x.hypot(p.y) - (self.r_out - self.round), p.z.abs() - (self.half_h - self.round));
+        q.max(DVec2::ZERO).length() + q.x.max(q.y).min(0.0) - self.round
+    }
+
+    /// Distance from the centre to the skin along unit `u` (dsmc_move.wgsl
+    /// `skin_reach`).
+    pub fn skin_reach(&self, u: DVec3) -> f64 {
+        let (c, s) = (u.z.abs(), u.x.hypot(u.y));
+        let (r0, h0) = (self.r_out - self.round, self.half_h - self.round);
+        let ts = self.r_out / s.max(1e-12);
+        if ts * c <= h0 {
+            return ts;
+        }
+        let tf = self.half_h / c.max(1e-12);
+        if tf * s <= r0 {
+            return tf;
+        }
+        let p = s * r0 + c * h0;
+        p + (p * p - (r0 * r0 + h0 * h0 - self.round * self.round)).max(0.0).sqrt()
+    }
+
     /// Signed distance to the core (the unrounded-by-`round` rectangle of
     /// revolution); the washer's own surface is at core distance `round`.
     pub fn core_sdf(&self, p: DVec3) -> f64 {
@@ -176,9 +206,44 @@ pub fn contact(w: &Washer, xi: DVec3, qi: DQuat, xk: DVec3, qk: DQuat) -> Option
     }
 }
 
+/// Doc §15.98: a ball (an electron) of radius `r` at `xe` against a washer at
+/// (xk, qk). Normal from the ball toward the washer. The hole is open, so a
+/// small ball can sit in it.
+pub fn ball_contact(w: &Washer, xe: DVec3, r: f64, xk: DVec3, qk: DQuat) -> Option<Contact> {
+    let d = world_sdf(w, xk, qk, xe) - w.round;
+    if d >= r {
+        return None;
+    }
+    let n = -world_grad(w, xk, qk, xe);
+    Some(Contact { point: xe + n * d, normal: n, depth: r - d })
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn real_trace_touches_only_where_the_traces_do() {
+        let w = Washer::real_trace(trace_extent(crate::baryon_shells::PROTON_STATES[0], 20000));
+        let q = DQuat::IDENTITY;
+        println!("{w:?}");
+        // Stacked: free down to 1.0 (two half heights); side by side: to 1.626.
+        assert!(contact(&w, DVec3::ZERO, q, DVec3::Z * 1.02, q).is_none());
+        assert!(contact(&w, DVec3::ZERO, q, DVec3::Z * 0.97, q).is_some());
+        assert!(contact(&w, DVec3::ZERO, q, DVec3::X * 1.65, q).is_none());
+        assert!(contact(&w, DVec3::ZERO, q, DVec3::X * 1.6, q).is_some());
+        // The skin's reach along any direction lands on the skin.
+        for i in 0..200 {
+            let th = (i as f64 + 0.5) / 200.0 * std::f64::consts::PI;
+            let u = DVec3::new(th.sin(), 0.0, th.cos());
+            assert!(w.skin_sdf(u * w.skin_reach(u)).abs() < 1e-9, "{th}");
+        }
+        assert!((w.skin_reach(DVec3::Z) - w.half_h).abs() < 1e-12 && (w.skin_reach(DVec3::X) - w.r_out).abs() < 1e-12);
+        // A small electron sits in the hole untouched; pressed on the rim it is pushed out.
+        assert!(ball_contact(&w, DVec3::ZERO, 0.05, DVec3::ZERO, q).is_none());
+        let c = ball_contact(&w, DVec3::X * 0.84, 0.05, DVec3::ZERO, q).unwrap();
+        assert!(c.normal.dot(-DVec3::X) > 0.999 && (c.depth - (0.05 - (0.84 - w.r_out))).abs() < 1e-6, "{c:?}");
+    }
 
     fn trace_washer() -> Washer {
         let t = trace_extent(crate::baryon_shells::PROTON_STATES[0], 20000);

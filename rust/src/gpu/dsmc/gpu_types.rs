@@ -656,6 +656,8 @@ pub fn body_consts_wgsl() -> String {
 /// (doc §15.9 swept maze). Keyframe 0's centre-velocity w holds the sprinkler
 /// speed (doc §15.92, 0 = off). Then the body `orient` quaternion and the body's
 /// (a, x, y, z) signs.
+/// Doc §15.98: keyframes 2, 3, 4's centre-velocity w hold the real skin's reach
+/// across, half height and edge rounding (0 = off, the unit ball).
 /// Doc §15.11: [47] = (intake open 1/0, hold steps, intake parameter,
 /// intake mode 0 ball / 1 envelope / 2 polar).
 /// Doc §15.24: [48] = (through-charge hole radius, 0, 0, 0).

@@ -1087,6 +1087,12 @@ impl DsmcEngine {
             // Doc §15.92: keyframe 0's velocity.w = sprinkler speed (factor x
             // the outer spin's signed equatorial surface speed; 0 = off).
             data[b * BALLKEY_STRIDE + 2][3] = if body.lepton { 0.0 } else { (self.config.rough.maze_swirl * self.swirl_scale.get(b).copied().unwrap_or(1.0) * body.signs[3] * body.speeds[3]) as f32 };
+            // Doc §15.98: keyframes 2-4's velocity.w = the real skin (0 = off).
+            if let (Some(sk), false) = (self.config.rough.skin, body.lepton) {
+                for (i, v) in sk.iter().enumerate() {
+                    data[b * BALLKEY_STRIDE + 10 + 4 * i][3] = *v as f32;
+                }
+            }
             let lv = body.unresolved_levels();
             let th9 = body.angles[0].rem_euclid(std::f64::consts::TAU);
             data[b * BALLKEY_STRIDE + 36] = [lv.len() as f32, body.photon_radius() as f32, th9 as f32, body.rate(0) as f32];

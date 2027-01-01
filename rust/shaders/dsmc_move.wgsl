@@ -195,13 +195,64 @@ fn shell_velocity(b: u32, k: u32, x: vec3<f32>) -> vec3<f32> {
     return v;
 }
 
+// Doc §15.98 real skin: body b's trace extent (reach across, half height, edge
+// rounding) from its keyframes' spare slots; x = 0 when off (the old unit
+// ball). The skin is the washer the trace fills, with the hole's mouth closed
+// by its flat faces. Mirrors contact_shape::Washer::{skin_sdf, skin_reach}.
+fn skin(b: u32) -> vec3<f32> {
+    return vec3<f32>(bk(b, 2u, 2u).w, bk(b, 3u, 2u).w, bk(b, 4u, 2u).w);
+}
+
+fn skin_sdf(sk: vec3<f32>, rho: f32, z: f32) -> f32 {
+    let q = vec2<f32>(rho - (sk.x - sk.z), abs(z) - (sk.y - sk.z));
+    return length(max(q, vec2<f32>(0.0))) + min(max(q.x, q.y), 0.0) - sk.z;
+}
+
+// Distance from the centre to the skin along unit u (axis ax).
+fn skin_reach(sk: vec3<f32>, ax: vec3<f32>, u: vec3<f32>) -> f32 {
+    let c = abs(dot(u, ax));
+    let s = sqrt(max(1.0 - c * c, 0.0));
+    let r0 = sk.x - sk.z;
+    let h0 = sk.y - sk.z;
+    let ts = sk.x / max(s, 1e-6);
+    if (ts * c <= h0) { return ts; }
+    let tf = sk.y / max(c, 1e-6);
+    if (tf * s <= r0) { return tf; }
+    let p = s * r0 + c * h0;
+    return p + sqrt(max(p * p - (r0 * r0 + h0 * h0 - sk.z * sk.z), 0.0));
+}
+
+// Outward normal at a point rel (from the centre) just inside the skin.
+fn skin_normal(sk: vec3<f32>, ax: vec3<f32>, rel: vec3<f32>) -> vec3<f32> {
+    let z = dot(rel, ax);
+    let perp = rel - z * ax;
+    let rho = length(perp);
+    let er = select(ax, perp / max(rho, 1e-9), rho > 1e-9);
+    let ez = ax * select(-1.0, 1.0, z >= 0.0);
+    let q = vec2<f32>(rho - (sk.x - sk.z), abs(z) - (sk.y - sk.z));
+    if (q.x > 0.0 && q.y > 0.0) { return normalize(er * q.x + ez * q.y); }
+    if (q.x > q.y) { return er; }
+    return ez;
+}
+
+fn in_skin(b: u32, sk: vec3<f32>, x: vec3<f32>) -> bool {
+    let d = x - bodies[b].center.xyz;
+    let z = dot(d, bodies[b].axis.xyz);
+    return skin_sdf(sk, sqrt(max(dot(d, d) - z * z, 0.0)), z) <= 0.0;
+}
+
 fn body_of(x: vec3<f32>) -> u32 {
     for (var i = 0u; i < params.n_bodies; i = i + 1u) {
         if (params.body_model == 2u) {
             // Ball mode: the envelope (level-12 ghost) only does bookkeeping.
             let d = x - bodies[i].center.xyz;
             if (dot(d, d) <= bodies[i].center.w * bodies[i].center.w) {
-                return i;
+                // Doc §15.98: with the real skin on, the ball is only a
+                // quick first check.
+                let sk = skin(i);
+                if (sk.x == 0.0 || in_skin(i, sk, x)) {
+                    return i;
+                }
             }
         } else if (shell_region(i, x) < 4u) {
             return i;
@@ -485,7 +536,12 @@ fn maze_contact(p: ptr<function, GpuPhoton>, b: u32, xh: vec3<f32>, ch: vec3<f32
     // Doc §15.29: bit 10 = MazeSpeed::EjectSurface, at c from the envelope
     // (center.w = envelope radius) along the exit direction.
     if (((params.maze_mode >> 10u) & 1u) != 0u) {
+        let sk = skin(b);
         xe = bodies[b].center.xyz + out_w * bodies[b].center.w * (1.0 + 1e-3);
+        if (sk.x > 0.0) {
+            // Doc §15.98: from the trace's own edge, not the unit ball.
+            xe = bodies[b].center.xyz + out_w * skin_reach(sk, bodies[b].axis.xyz, out_w) * (1.0 + 1e-3);
+        }
         v_out = out_w;
         // Doc §15.92: the sprinkler. An escaped photon also carries the outer
         // surface's velocity at its exit point (0 = off).
@@ -512,6 +568,9 @@ fn maze_contact(p: ptr<function, GpuPhoton>, b: u32, xh: vec3<f32>, ch: vec3<f32
             let R = bodies[b].center.w;
             let nrm = off + ax * sqrt(max(1.0 - rr * rr, 0.0));
             xe = bodies[b].center.xyz + nrm * R * (1.0 + 1e-3);
+            if (sk.x > 0.0) {
+                xe = bodies[b].center.xyz + off + ax * sk.y * (1.0 + 1e-3);
+            }
             // Doc §15.30: bit 11 = leave along the surface normal there (a
             // cone of half-angle asin(1/3) = 19.5 deg) instead of parallel
             // to the axis.
@@ -1335,7 +1394,15 @@ fn main(@builtin(workgroup_id) wid: vec3<u32>, @builtin(local_invocation_id) lid
             // inward within the pipe angle of the axis is turned onto the axis
             // (down the trace's clear hole). The body takes the sideways
             // momentum of the turn, attributed to the photon's source.
-            if (!relayed && params.body_model == 2u && now_inside != 0u && prev_inside == 0u) {
+            // Doc §15.98: with real skins two bodies can sit close enough for a
+            // photon to go from one into the other within a step, so entry
+            // does not need a step outside both.
+            // (An electron in a proton's hole takes photons in; one it sends
+            // back into the hole has not entered the proton anew.)
+            let pv = max(prev_inside, 1u) - 1u;
+            let skins = skin(max(now_inside, 1u) - 1u).x > 0.0 || skin(pv).x > 0.0;
+            let entered = now_inside != 0u && (prev_inside == 0u || (skins && bodies[pv].center.w >= 1.0));
+            if (!relayed && params.body_model == 2u && entered) {
                 let b = now_inside - 1u;
                 let pk = ballkeys[b * BALLKEY_STRIDE + 49u];
                 if (pk.x > 0.5) {
@@ -1364,7 +1431,9 @@ fn main(@builtin(workgroup_id) wid: vec3<u32>, @builtin(local_invocation_id) lid
                             // the axis to [50].w at the mouth's edge.
                             var fo = fk.z;
                             if (fk.y > 1.5) { fo = fk.z + (fk.w - fk.z) * min(pl / (pk.z * rr), 1.0); }
-                            let dv = ce + ax * sign(ca) * fo * rr - pos;
+                            // Doc §15.98: the poles are at the skin's height.
+                            let sk = skin(b);
+                            let dv = ce + ax * sign(ca) * fo * select(rr, sk.y, sk.x > 0.0) - pos;
                             if (dot(dv, dv) > 1e-8) { nd = normalize(dv); }
                         }
                         let dpp = (ph.b.xyz - nd) * ph.d.w * m;
@@ -1384,7 +1453,7 @@ fn main(@builtin(workgroup_id) wid: vec3<u32>, @builtin(local_invocation_id) lid
             // envelope is taken in (envelope mode: with probability p
             // anywhere; polar mode: within `aperture` of the axis) and
             // funnelled to the core.
-            if (!relayed && params.body_model == 2u && (params.maze_mode & 255u) != 0u && now_inside != 0u && prev_inside == 0u) {
+            if (!relayed && params.body_model == 2u && (params.maze_mode & 255u) != 0u && entered) {
                 let b = now_inside - 1u;
                 let ik = ballkeys[b * BALLKEY_STRIDE + 47u];
                 var take = false;
@@ -1451,17 +1520,32 @@ fn main(@builtin(workgroup_id) wid: vec3<u32>, @builtin(local_invocation_id) lid
                     let rel = pos - ce;
                     let ax = bodies[b].axis.xyz;
                     let perp = rel - dot(rel, ax) * ax;
-                    if (ik.x > 0.5 && dot(perp, perp) <= ik.z * ik.z * rr * rr) {
+                    // Doc §15.98: the opening is on the flat faces only.
+                    let sk = skin(b);
+                    let skn = sk.x > 0.0;
+                    let on_face = !skn || abs(dot(rel, ax)) - (sk.y - sk.z) >= length(perp) - (sk.x - sk.z);
+                    if (ik.x > 0.5 && on_face && dot(perp, perp) <= ik.z * ik.z * rr * rr) {
                         take = true;
                     } else {
-                        let n = -normalize(rel);
-                        let om_env = ax * (lk.w / rr);
+                        var n = -normalize(rel);
+                        // Equatorial surface speed lk.w at the outer edge.
+                        let om_env = ax * (lk.w / select(rr, sk.x, skn));
+                        var gv_s = vec3<f32>(0.0);
+                        var sw_s = om_env * rr;
+                        if (skn) {
+                            n = -skin_normal(sk, ax, rel);
+                            gv_s = cross(om_env, rel);
+                            sw_s = vec3<f32>(0.0);
+                        }
                         let tw = om_env * ballkeys[b * BALLKEY_STRIDE + 36u].y;
                         tally_spin(TALLY_SPIN_IN + (b * 4u + spin_cat(b, pos, &ph)) * 3u, photon_spin_am(&ph));
                         let scat_d = src_cat(b, pos, &ph);
-                        let dpd = wall_contact_general(&ph, vec3<f32>(0.0), om_env * rr, tw, n);
+                        let dpd = wall_contact_general(&ph, gv_s, sw_s, tw, n);
                         tally_spin(TALLY_SPIN_OUT + b * 3u, photon_spin_am(&ph));
                         pos = ce + normalize(rel) * rr * (1.0 + 1e-3);
+                        if (skn) {
+                            pos = ce + rel - n * (1e-3 - skin_sdf(sk, length(perp), dot(rel, ax)));
+                        }
                         ph.c[2] = 0u;
                         let tqd = cross(pos - ce, dpd);
                         tally_src_in(b, scat_d, dpd, tqd);

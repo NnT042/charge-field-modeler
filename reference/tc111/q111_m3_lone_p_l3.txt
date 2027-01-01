@@ -1,0 +1,97 @@
+
+running 1 test
+=== deuteron: pe axial, sep0 3, mass 2.975e6, damp 0, fixed centre false, lambda 3, n_a 3400, h 0.25, dt 0.06, phi 0.667, r_d 8 ===
+intake Ball, neutron intake Some(PolarDeflect { aperture: 0.465 }), through hole 0, maze speed EjectSurface, pipe 'p' within 90 deg, mouth 0.2222222222, lane 1, swirl 0 deg, channel spin rule 0 eta 0 quantum 0 edge 0, held helix level 0 (radius 0.0000)
+photon mix norm MassPath: mean birth mass 3.750, hit-box factor 17.656, mass scale 0.2667, sigma scale 0.0566
+self-force proton : (+0.0, +0.0, +0.0) per unit time (given)
+self-torque proton : (+0.0, +0.0, +0.0) per unit time (given)
+self-force electron: (+0.0, +0.0, +0.0) per unit time (given)
+self-torque electron: (+0.0, +0.0, +0.0) per unit time (given)
+rotation: inertia 1.19e6, L_spin 3.719e5, damp 0, neutron align 0 over 10 tu, source stream, mode turn
+layout custom: orients [PoleOn, PoleOn], start [(0.0, 0.0, 0.0), (6.5, 0.0, 0.0)]
+sprinkler: escapes carry 0.21 x the outer surface velocity
+pipe focus Some(1.0) edge Some(-1.0)
+test gpu::dsmc::shell_gates::report_deuteron has been running for over 60 seconds
+contact shape: trace washer Washer { r_in: 0.27243725849371414, r_out: 1.0, half_h: 1.0, round: 0.15370935794436974 } from TraceExtent { c_rmin: 0.3465522709036315, c_rmax: 0.6882230963142778, c_zmax: 0.3750000000000001, ball_r: 0.125 }
+contact bounce 0.5
+t   49.98: gaps 6.5000 | interaction (x,z): p (-16,-4) e (+2,+0) | max lateral y 0.000 | pos (+0.00,+0.00,+0.00) (+6.50,+0.00,+0.00) | axes (+0.00,+0.00,+1.00) (+0.00,+0.00,+1.00) | net torque 0 0 | tilt split deg R A 90.0 +0 -0 90.0 +0 -0 | contact R A +0 -0 +0 -0 | e1 on p0: r 6.50 lat +0 | orbital torque z -0 -1 | contact steps 0 | captures/time 3168 0
+t   99.96: gaps 6.5000 | interaction (x,z): p (-6,+3) e (+1,+0) | max lateral y 0.000 | pos (+0.00,+0.00,+0.00) (+6.50,+0.00,+0.00) | axes (+0.00,+0.00,+1.00) (+0.00,+0.00,+1.00) | net torque 0 0 | tilt split deg R A 90.0 +0 -0 90.0 +0 -0 | contact R A +0 -0 +0 -0 | e1 on p0: r 6.50 lat +0 | orbital torque z -24 +1 | contact steps 0 | captures/time 3172 0
+t  149.94: gaps 6.5000 | interaction (x,z): p (-8,+7) e (-1,+0) | max lateral y 0.000 | pos (+0.00,+0.00,+0.00) (+6.50,+0.00,+0.00) | axes (+0.00,+0.00,+1.00) (+0.00,+0.00,+1.00) | net torque 0 0 | tilt split deg R A 90.0 +0 -0 90.0 +0 -0 | contact R A +0 -0 +0 -0 | e1 on p0: r 6.50 lat +0 | orbital torque z +3 +1 | contact steps 0 | captures/time 3172 0
+t  199.92: gaps 6.5000 | interaction (x,z): p (+13,+6) e (-1,+1) | max lateral y 0.000 | pos (+0.00,+0.00,+0.00) (+6.50,+0.00,+0.00) | axes (+0.00,+0.00,+1.00) (+0.00,+0.00,+1.00) | net torque 0 0 | tilt split deg R A 90.0 +0 -0 90.0 +0 -0 | contact R A +0 -0 +0 -0 | e1 on p0: r 6.50 lat +0 | orbital torque z -13 +1 | contact steps 0 | captures/time 3178 0
+t  249.90: gaps 6.5000 | interaction (x,z): p (+16,+0) e (-0,+1) | max lateral y 0.000 | pos (+0.00,+0.00,+0.00) (+6.50,+0.00,+0.00) | axes (+0.00,+0.00,+1.00) (+0.00,+0.00,+1.00) | net torque 0 0 | tilt split deg R A 90.0 +0 -0 90.0 +0 -0 | contact R A +0 -0 +0 -0 | e1 on p0: r 6.50 lat +0 | orbital torque z +17 +3 | contact steps 0 | captures/time 3160 0
+t  299.88: gaps 6.5000 | interaction (x,z): p (-2,+2) e (-0,-1) | max lateral y 0.000 | pos (+0.00,+0.00,+0.00) (+6.50,+0.00,+0.00) | axes (+0.00,+0.00,+1.00) (+0.00,+0.00,+1.00) | net torque 0 0 | tilt split deg R A 90.0 +0 -0 90.0 +0 -0 | contact R A +0 -0 +0 -0 | e1 on p0: r 6.50 lat +0 | orbital torque z +32 -1 | contact steps 0 | captures/time 3177 0
+distance 0-1 (proton-electron): range 6.500 .. 6.500; last quarter mean 6.500
+drift of the stack centre +0.000
+bubble map: wrote ../reference/tc111/q111_m3_lone_p_l3_map.json (250 snapshots, 50 x 100 cells, index = iR * nz + iz)
+bubble map axis (0.1,-4.0) dens 1.023 vR -0.017 vz +0.005 amb 0.99
+bubble map axis (0.1,-3.0) dens 0.996 vR +0.000 vz -0.014 amb 0.98
+bubble map axis (0.1,-2.5) dens 1.008 vR -0.002 vz -0.006 amb 0.98
+bubble map axis (0.1,-2.0) dens 1.062 vR +0.010 vz -0.025 amb 0.97
+bubble map axis (0.1,-1.5) dens 1.126 vR -0.001 vz -0.101 amb 0.96
+bubble map axis (0.1,+0.0) dens 2.017 vR +0.040 vz -0.063 amb 0.97
+bubble map axis (0.1,+1.5) dens 1.096 vR +0.010 vz +0.085 amb 0.96
+bubble map axis (0.1,+2.0) dens 1.040 vR -0.004 vz +0.006 amb 0.97
+bubble map axis (0.1,+2.5) dens 1.043 vR -0.001 vz +0.013 amb 0.98
+bubble map axis (0.1,+3.0) dens 1.011 vR -0.000 vz +0.016 amb 0.98
+bubble map axis (0.1,+4.0) dens 0.985 vR +0.008 vz -0.011 amb 0.99
+bubble map side (1.5,+0.0) dens 1.093 vR +0.088 vz +0.006 amb 0.84 | (1.5,+1.0) dens 0.980 vR -0.018 vz -0.014 amb 0.95
+bubble map side (2.0,+0.0) dens 1.045 vR +0.049 vz -0.001 amb 0.90 | (2.0,+1.0) dens 0.995 vR -0.005 vz -0.001 amb 0.96
+bubble map side (2.5,+0.0) dens 1.028 vR +0.027 vz +0.000 amb 0.94 | (2.5,+1.0) dens 1.006 vR +0.001 vz +0.003 amb 0.96
+bubble map side (3.0,+0.0) dens 1.020 vR +0.018 vz +0.000 amb 0.96 | (3.0,+1.0) dens 1.005 vR +0.005 vz +0.006 amb 0.97
+bubble map side (4.0,+0.0) dens 1.009 vR +0.008 vz +0.001 amb 0.98 | (4.0,+1.0) dens 1.005 vR -0.001 vz +0.002 amb 0.98
+body 0 release latitude, 5 degree bands from: -20:0.055 -15:0.116 -10:0.151 -5:0.178 +0:0.179 +5:0.151 +10:0.115 +15:0.055
+spin torque about each body's own axis (+ = spins it up along its axis): p0 -654, e1 +0
+cluster torque about z: orbital +3, bodies' own -654, total -651
+body 0 proton  photon spin torque: net along axis +0.01, across 0.02 | in along axis: S- +0.01 S+ +0.00 N- -0.00 N+ +0.01 | out along axis +0.01 | selective in (S+ and N-) -0.00
+body 1 electron photon spin torque: net along axis +0.00, across 0.00 | in along axis: S- +0.00 S+ +0.00 N- +0.00 N+ +0.00 | out along axis +0.00 | selective in (S+ and N-) +0.00
+push by source, body 0 proton (pole facing the centre: neither); per unit time: photons | force toward the centre, pair / alone / difference | torque across the axis (size), pair / alone / difference
+  ambient (never captured) N entry:    1629 /       0 |      +0.6 /      +0.0 /     +0.6 |     +0.4 /     +0.0 /     +0.4 | crossed part:      0 photons, force +0.0, torque +0.0
+  ambient (never captured) S entry:    1632 /       0 |      +2.6 /      +0.0 /     +2.6 |     +0.2 /     +0.0 /     +0.2 | crossed part:      0 photons, force +0.0, torque +0.0
+  own emission             N entry:      97 /       0 |      -0.1 /      +0.0 /     -0.1 |     +0.1 /     +0.0 /     +0.1 | crossed part:      0 photons, force +0.0, torque +0.0
+  own emission             S entry:      96 /       0 |      -0.5 /      +0.0 /     -0.5 |     +0.0 /     +0.0 /     +0.0 | crossed part:      0 photons, force +0.0, torque +0.0
+  recoil of what it sends out      :                   |      -3.2 /      +0.0 /     -3.2 |     +0.1 /     +0.0 /     +0.1
+  total                            :                   |      -0.6 /      +0.0 /     -0.6 |     +0.5 /     +0.0 /     +0.5
+push by source, body 1 electron (pole facing the centre: neither); per unit time: photons | force toward the centre, pair / alone / difference | torque across the axis (size), pair / alone / difference
+  recoil of what it sends out      :                   |      +0.0 /      +0.0 /     +0.0 |     +0.0 /     +0.0 /     +0.0
+  total                            :                   |      +0.0 /      +0.0 /     +0.0 |     +0.0 /     +0.0 /     +0.0
+collisions per unit time by emitter: all 5807519, ambient-ambient 5696816, ambient-p0 109176, p0-p0 1526, ambient-e1 0, e1-e1 0, CROSS p0-e1 0
+pair: collisions near body 0's poles (s<1, within 45 deg; per unit time, s<0.5 in brackets): | N total 11121 a-a 10257 (3332) a-o 847 (309) a-x 0 (0) o-o 17 (7) o-x 0 (0) x-x 0 (0) | S total 11119 a-a 10255 (3331) a-o 847 (311) a-x 0 (0) o-o 17 (7) o-x 0 (0) x-x 0 (0)
+pipe: photons turned onto the axis per unit time: p0 282, e1 0
+screen body 0 proton  at (+0.00,+0.00,+0.00) axis (+0.00,+0.00,+1.00): force (-1,-1,+2) |3| inward -1 | toward neighbours | tilt torque 1 (-0,-0,+0), axis pushed toward (-0,+0,+0)
+screen body 1 electron at (+6.50,+0.00,+0.00) axis (+0.00,+0.00,+1.00): force (+0.02,+0.24,+0.30) |0| inward -0 | toward neighbours | tilt torque 0 (+0,+0,+0), axis pushed toward (+0,+0,+0)
+crowded cells, pair run end: 0 cells over 2048 (mean occupied cell 51)
+    axis column (bodies at |z| <= 0.00), z bin: per cell | outward | beam | level 3 | from a body | toward axis | hits so far
+      z -7.50..-7.00: 32 | 0.51 | 0.00 | 1.00 | 0.00 | +0.013 | 10
+      z -7.00..-6.50: 49 | 0.46 | 0.00 | 1.00 | 0.01 | -0.059 | 11
+      z -6.50..-6.00: 53 | 0.43 | 0.00 | 1.00 | 0.00 | -0.037 | 16
+      z -6.00..-5.50: 53 | 0.50 | 0.00 | 1.00 | 0.00 | -0.009 | 22
+      z -5.50..-5.00: 57 | 0.50 | 0.00 | 1.00 | 0.00 | -0.019 | 24
+      z -5.00..-4.50: 53 | 0.44 | 0.00 | 1.00 | 0.00 | -0.049 | 25
+      z -4.50..-4.00: 52 | 0.46 | 0.00 | 1.00 | 0.01 | -0.015 | 30
+      z -4.00..-3.50: 53 | 0.48 | 0.00 | 1.00 | 0.01 | -0.003 | 34
+      z -3.50..-3.00: 54 | 0.48 | 0.00 | 1.00 | 0.02 | +0.036 | 36
+      z -3.00..-2.50: 50 | 0.48 | 0.00 | 1.00 | 0.02 | -0.009 | 36
+      z -2.50..-2.00: 55 | 0.53 | 0.00 | 1.00 | 0.03 | +0.003 | 42
+      z -2.00..-1.50: 54 | 0.51 | 0.00 | 1.00 | 0.04 | +0.015 | 40
+      z -1.50..-1.00: 52 | 0.51 | 0.00 | 1.00 | 0.04 | -0.037 | 42
+      z -1.00..-0.50: 48 | 0.47 | 0.00 | 1.00 | 0.03 | +0.032 | 41
+      z -0.50..+0.00: 46 | 0.39 | 0.00 | 1.00 | 0.04 | -0.014 | 39
+      z +0.00..+0.50: 43 | 0.39 | 0.00 | 1.00 | 0.07 | -0.065 | 42
+      z +0.50..+1.00: 53 | 0.49 | 0.00 | 1.00 | 0.05 | +0.050 | 39
+      z +1.00..+1.50: 51 | 0.53 | 0.00 | 1.00 | 0.06 | +0.021 | 41
+      z +1.50..+2.00: 52 | 0.50 | 0.00 | 1.00 | 0.05 | -0.008 | 40
+      z +2.00..+2.50: 54 | 0.51 | 0.00 | 1.00 | 0.04 | +0.032 | 40
+      z +2.50..+3.00: 55 | 0.48 | 0.00 | 1.00 | 0.04 | -0.003 | 39
+      z +3.00..+3.50: 51 | 0.52 | 0.00 | 1.00 | 0.01 | +0.003 | 36
+      z +3.50..+4.00: 54 | 0.48 | 0.00 | 1.00 | 0.02 | -0.045 | 31
+      z +4.00..+4.50: 60 | 0.48 | 0.00 | 1.00 | 0.02 | +0.021 | 32
+      z +4.50..+5.00: 50 | 0.46 | 0.00 | 1.00 | 0.01 | -0.028 | 27
+      z +5.00..+5.50: 57 | 0.53 | 0.00 | 1.00 | 0.01 | +0.005 | 23
+      z +5.50..+6.00: 50 | 0.52 | 0.00 | 1.00 | 0.00 | +0.044 | 19
+      z +6.00..+6.50: 51 | 0.50 | 0.00 | 1.00 | 0.00 | -0.032 | 19
+      z +6.50..+7.00: 54 | 0.48 | 0.00 | 1.00 | 0.00 | +0.021 | 11
+      z +7.00..+7.50: 33 | 0.47 | 0.00 | 1.00 | 0.00 | +0.050 | 8
+test gpu::dsmc::shell_gates::report_deuteron ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 320 filtered out; finished in 1129.59s
+
