@@ -7904,7 +7904,7 @@ All four without electrons: 5328, 6168, 7680, about 8300 (seeds 2, 4, 1, 3). All
 `visuals/helium/`: an interactive 3D page (`helium.html`, built by `build.py` from `template.html`), stills in `stills/`, and a clip made by `shoot.mjs clip` plus ffmpeg (not in git). Stills: `node shoot.mjs stills`; a check that presses every control: `node shoot.mjs check`. It needs the internet for three.js.
 
 - **Measured:** positions and tilts from q101_2 (seed 1, opens at 7680) and q106_1 (with two electrons, opens at about 1650), a record every 24 tu, smoothed between records. The charge flow and density come from a map of the photons averaged round the axis (CFM_D_MAP).
-- **Drawn:** the bodies in the washer shape used for contacts (photons see a ball of the same width); the spin ten times too slow; at the faster playback speeds spin and flow keep their normal pace. Streaks start in proportion to density times speed, their length goes with the speed, blue is toward the nearest proton and orange away from it. The flow is hidden after opening, where the map no longer applies.
+- **Drawn:** the bodies in the washer shape used for contacts (wrong for protons, see §15.97: incoming photons hit the proton's trace; the page text needs the same correction); the spin ten times too slow; at the faster playback speeds spin and flow keep their normal pace. Streaks start in proportion to density times speed, their length goes with the speed, blue is toward the nearest proton and orange away from it. The flow is hidden after opening, where the map no longer applies.
 - **The flow map is q107_5m** (ISABELLE, reference/tc107/q107_5m_map.json): the first 600 tu of the free q101_2 helium (seed 1), neutrons circling, 250 snapshots. The first version used tc83 q83_4b (held, neutrons at r 1, lambda 0.9, no spin push).
 
 Net flow in the new map (photon-weighted means, c = 1), old map in brackets:
@@ -8074,7 +8074,22 @@ The user looked at the page of §15.94 and asked about proportions, neutron spin
 
 So the disc fades into the background, with no dense shell: the crowding is 6 % at its edge and gone by about 2.5, the flow falls about 3 times per radius beyond 2. The free path (1.5) is our setting, not a Mathis number, and may set this reach.
 
-**Electrons: the odd path is real in the run and does not match Mathis.** In q106_1 (before opening) they sit on average 1.56 off the axis and 0.77 above the proton's centre, so beside the shoulder and below the drawn upper face at 1.0. The run treats the proton as a ball for photons, so the drawn cylinder makes it look odder still. Mathis has the electron in the pole eddy, about 1.5 electron radii out (per4.pdf). Ours are radius 0.2 against 1/1821 = 0.00055, 364 times too wide and nearly as wide as the channel mouth (0.222). One open problem: our mouth is about 400 true electron radii wide, so a true-size electron could fall straight in, while Mathis's pole lets photons in and electrons not (bohr3.pdf). A rule for that is missing.
+**Electrons: the odd path is real in the run and does not match Mathis.** In q106_1 (before opening) they sit on average 1.56 off the axis and 0.77 above the proton's centre, so beside the shoulder and below the drawn upper face at 1.0. (An earlier version said photons see the proton as a ball; they do not, see "What touching means" below.) Mathis has the electron in the pole eddy, about 1.5 electron radii out (per4.pdf). Ours are radius 0.2 against 1/1821 = 0.00055, 364 times too wide and nearly as wide as the channel mouth (0.222). One open problem: our mouth is about 400 true electron radii wide, so a true-size electron could fall straight in, while Mathis's pole lets photons in and electrons not (bohr3.pdf). A rule for that is missing.
+
+**What "touching" means (user question, same evening).** The traces never touch. Three different surfaces are in use:
+
+| | true trace (half-height 0.50, r 0.813) | ball of radius 1 round it |
+|---|---|---|
+| photons arriving at a proton | hit this | pass through it |
+| photons leaving a proton | - | start here, along the exit direction |
+| photons at a neutron (deflect rule) | - | taken in at the polar opening here, or batted off it |
+| body against body | - | stop here (flat faces, stretched washer) |
+
+- So the contact is a wall we put round each body, because the photon rules need the radius 1 balls not to overlap. In the free helium (q101_2, up to t 7000) proton and neutron centres stay 1.96 to 2.05 apart in height, which leaves the traces about 1.0 apart. There is a contact in 9 % of the steps.
+- At that distance charge does NOT hold them apart. It presses each proton inward in every record (78 and 92 on average), and the wall carries the load. The two neutrons do not touch each other (2.69 to 3.17 apart); their circling holds them out.
+- Whether charge would stop them closer in cannot be seen now: a proton's own output skips the space between its trace and its ball, just where a cushion would form.
+- Mathis, for the alpha: the protons' charge leaves to the side, so they do not repel (nuc2.pdf); charge presses from outside (grav4.pdf); the neutrons are posts that work "by mechanical means" (stack.html). No passage found that says a charge cushion keeps alpha nucleons apart; none that rules it out.
+- **Test that would settle it (not built):** let output start at the trace, give neutrons the trace's shape for photons, put the contact at the trace too (touching at 1.0). Then hold the alpha at heights from 2.0 down to 1.0. A push that turns outward somewhere = a gap held by charge. The q111 gap runs only look farther out than 2.
 
 **Tests (ESTELLE, reference/tc111/q111e.sh; the three free stacks of §15.96 moved to ISABELLE, scripts/isabelle/queue111):**
 - q111_m1-m3: one held proton and its flow map at free path 1.5, 0.75 and 3. Expected: no dense shell at any; the reach grows with the free path. If it does not grow, the reach is the proton's own.
