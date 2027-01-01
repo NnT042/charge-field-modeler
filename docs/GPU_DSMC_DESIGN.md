@@ -7998,6 +7998,24 @@ With lives this scattered, three seeds do not show whether a neighbour harms or 
 Push 0.19, seed 2 (tc110/q110_e1): the angular momentum stayed at 13.0 to 15.7 in both alphas, as predicted, and the stack was together more than twice as long as at 0.21. It was not perfectly tight: p-p went just past 4.1 for short spells (2064 to 2136, 3336 to 3552, at most 4.13) and came back to 4.06, and the lower circle was down to r 1.19 at the end, so it may have been heading for the other failure, the shrinking circle. The run cannot be resumed; ISABELLE repeats it from the start as q110_3.
 The lone alpha at radius 6, seed 5 (§15.93), opened at 6456, so the five seeds there are 5328, 6168, 6456, 7680 and about 8300.
 
+**All three stacks with the weaker push are in (queue110, ISABELLE, 12-31): they last longer, but all open, now the other way.** One rule for every run (tc110/lives.py): an alpha is open from the moment it is never again closed (p-p 3.9 to 4.15, both slides under 1); the life of a run is its first alpha to open. L = angular momentum per mass of that alpha's neutrons over the last 300 tu (x 1e-3), r = the radius of their circle then.
+
+| seed | lone, 0.21 | stack, 0.21 | L, r at the end | stack, 0.19 | L, r at the end |
+|---|---|---|---|---|---|
+| 1 | over 6000 | 1896 | 20.3, 1.68 | 2736 | 12.0, 1.17 |
+| 2 | 3336 | 1032 | 17.8, 1.56 | 3480 | 13.6, 1.28 |
+| 2, ESTELLE | | | | over 3792, stopped by hand | 13.1, 1.24 |
+| 3 | 1896 | 3192 | 14.3, 1.42 | 3744 | 11.4, 1.15 |
+
+(These replace the rougher times given above, which were read off by eye with different rules.)
+- At 0.19 each seed beats its own 0.21 run, by 840, 2450 and 550 tu. Three pairs, all the same way: likely better, not proven.
+- **The failure has changed sides.** At 0.21 the neutrons mostly speed up and circle too wide. At 0.19 the first alpha to open has in every case lost circling speed, its circle has shrunk to r 1.15 to 1.28, and its protons drift apart. Meanwhile the other alpha of the same stack keeps its speed (L 14 to 16) or gains some. So no single push suits both alphas of one stack: 0.19 lies at the balance, and they wander off it either way.
+- Why the balance is so touchy: speed settles where push = drag, and the inward hold hardly changes with distance, so r goes as v squared and L as v cubed. 10 % in the push is about 30 % in L. Between 0.19 and 0.21 lies the whole range from too tight to too wide.
+- The same settings and seed gave different histories on the two PCs (3480 and over 3792). One run is one draw; differences of several hundred tu mean nothing on their own.
+- In all six stacks the facing protons stayed touching (2.0 to 2.3) for as long as both alphas were whole. The bond between alphas is not the weak spot, the circling is.
+
+**Conclusion.** More tuning of k will not give a lasting alpha or stack; the push or the hold has to correct itself. Two candidates: (1) a proton spin that is earned instead of fixed by hand (§15.92: intake against output, for which Mathis describes a balance but gives no number). That would set the strength without tuning, but by itself it does not react to how fast the neutrons go, unless the charge a proton takes in carries their whirl back to it; this can be measured first on held bodies, by making the neutrons circle at different set speeds and reading the spin that reaches the protons. (2) An inward hold that grows as the neutrons move out. Nothing in the held maps shows one between r 1.5 and 2.
+
 ## 12. Out of scope for this step
 
 Moving or rotating bodies (atom-mode coupling), the Godot live view, >44M photons,
