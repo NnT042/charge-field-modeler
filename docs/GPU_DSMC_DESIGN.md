@@ -8050,6 +8050,38 @@ That is the 0.18 to 0.24 that §15.92 found by hand as the window in which an al
 - Spin of the protons in the free stacks: about 0.207 outside, 0.200 for the facing ones, steady within 0.01 while the alphas are whole.
 - Lives between 1500 and 4500 tu like the fixed pushes of 0.19 to 0.21, so no lasting hold. If two of the three stay whole for 6000 tu, this is wrong and the small correction is enough.
 
+### 15.97 User's notes on the helium page, and two tests from them (2026-12-31)
+
+The user looked at the page of §15.94 and asked about proportions, neutron spin, gaps, the reach of the disc and the electrons' path.
+
+**Too tall: right.** The trace (§15.75) is a flat washer: 1.63 wide, 1.00 tall (r to 0.813, |z| to 0.50), height 0.61 of the width. The contact washer, which the page draws, is that shape stretched to fill the radius 1 ball: 2 wide, 2 tall. The stretch keeps the contact distances at 2 and is our choice, not trace data. Mathis (ionic.pdf) takes protons as roughly spherical and draws disks to show spin and emission.
+
+**No gap: a result of the same stretch.** With proton centres at z +-2 and neutrons at 0 the stretched faces touch. The trace's own faces would be 1.0 radius apart in height. But the model does not hold them there by the field: the field presses inward and the contact stops it at 2.
+
+**Opposite neutrons: from Mathis.** deut.pdf has the two He4 neutrons reversed, one upside down to the other, each carrying one of the two charge directions. Protons alike: oxygen.pdf.
+
+**Small balls for neutrons: a drawing convenience** by his own word (per4.pdf). stack.html gives the neutron a z-spin radius equal to the proton's.
+
+**Reach of the disc, from the map we have (q107_5m, band |z| 1.5-2.5 beside the alpha's protons, lambda 1.5):**
+
+| distance from the axis | density (open field 1) | outward flow (c) | share of photons last sent out by the alpha |
+|---|---|---|---|
+| 1.0-1.5 | 1.056 | 0.066 | 0.31 |
+| 1.5-2.0 | 1.037 | 0.048 | 0.22 |
+| 2.0-2.5 | 1.008 | 0.025 | 0.14 |
+| 3.0-3.5 | 1.002 | 0.006 | 0.07 |
+| 4.0-4.5 | 1.004 | 0.002 | 0.03 |
+
+So the disc fades into the background, with no dense shell: the crowding is 6 % at its edge and gone by about 2.5, the flow falls about 3 times per radius beyond 2. The free path (1.5) is our setting, not a Mathis number, and may set this reach.
+
+**Electrons: the odd path is real in the run and does not match Mathis.** In q106_1 (before opening) they sit on average 1.56 off the axis and 0.77 above the proton's centre, so beside the shoulder and below the drawn upper face at 1.0. The run treats the proton as a ball for photons, so the drawn cylinder makes it look odder still. Mathis has the electron in the pole eddy, about 1.5 electron radii out (per4.pdf). Ours are radius 0.2 against 1/1821 = 0.00055, 364 times too wide and nearly as wide as the channel mouth (0.222). One open problem: our mouth is about 400 true electron radii wide, so a true-size electron could fall straight in, while Mathis's pole lets photons in and electrons not (bohr3.pdf). A rule for that is missing.
+
+**Tests (ESTELLE, reference/tc111/q111e.sh; the three free stacks of §15.96 moved to ISABELLE, scripts/isabelle/queue111):**
+- q111_m1-m3: one held proton and its flow map at free path 1.5, 0.75 and 3. Expected: no dense shell at any; the reach grows with the free path. If it does not grow, the reach is the proton's own.
+- q111_g1-g3: held alpha with the protons at z 2.15, 2.3, 2.6 (q111_h1 is the touching one, 2.0). A field-held gap would show as a push apart that turns into a pull together farther out. Expected: a pull together at every distance, so no such gap.
+- q111_s1, s2: free lone alphas with the earned spin, seeds 2 and 3, to compare with the stacks.
+- Each new kind ran 60 steps without errors; those numbers are noise.
+
 ## 12. Out of scope for this step
 
 Moving or rotating bodies (atom-mode coupling), the Godot live view, >44M photons,

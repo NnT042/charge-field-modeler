@@ -1,5 +1,5 @@
 #!/bin/bash
-# Doc 15.96 (ESTELLE): the earned proton spin (CFM_D_FAN=1), held checks and free stacks. cfm97.
+# Doc 15.96 (ESTELLE): the earned proton spin (CFM_D_FAN=1), held checks, a lone proton's reach, alphas with a gap, free lone alphas. cfm97.
 # Starts at $2 at the earliest, once this PC is left alone: no input for 45 min and the graphics card idle for 10 min. Holds in place on any input until 20 quiet minutes (CFM_GUARD_QUIET_MIN) and for the cfm_pause file.
 # Starts no new run after the time given as $1 ('yyyy-mm-dd HH:MM'), nor if Windows logged a storage error in the last 15 min.
 export PATH=/usr/bin:/bin:$PATH
@@ -64,13 +64,23 @@ go() {
 }
 A="0,0,1;0,0,1;0,0,-1;0,0,1"
 held() { n=$1; r=$2; v=$3; shift 3; go $n CFM_C_SEED=1 CFM_D_FREEZE=1 CFM_D_LOG=833 CFM_D_STEPS=5000 CFM_F_PAIR=pnnp "CFM_D_AXES=$A" "CFM_D_POS=0,0,-2;$r,0,0;-$r,0,0;0,0,2" CFM_D_SWIRL=0.21 CFM_D_DRIVE=$v "$@"; }
-stack() { n=$1; sd=$2; shift 2; go $n CFM_C_SEED=$sd CFM_D_FREEZE=0 CFM_D_LOG=400 CFM_D_STEPS=100000 CFM_F_PAIR=pnnppnnp "CFM_D_AXES=$A;$A" "CFM_D_POS=0,0,-5.15;1.5,0,-3.15;-1.5,0,-3.15;0,0,-1.15;0,0,1.15;1.5,0,3.15;-1.5,0,3.15;0,0,5.15" "CFM_D_VEL=0,0,0;0,0.0107,0;0,-0.0107,0;0,0,0;0,0,0;0,0.0107,0;0,-0.0107,0;0,0,0" CFM_D_SWIRL=1 CFM_D_FAN=1 CFM_D_FAN_S0=0.21 "$@"; }
+# The free stacks run on ISABELLE (scripts/isabelle/queue111). Free lone alphas with the same earned spin, for comparison.
+lone() { n=$1; sd=$2; shift 2; go $n CFM_C_SEED=$sd CFM_D_FREEZE=0 CFM_D_LOG=400 CFM_D_STEPS=100000 CFM_F_PAIR=pnnp "CFM_D_AXES=$A" "CFM_D_POS=0,0,-2;1.5,0,0;-1.5,0,0;0,0,2" "CFM_D_VEL=0,0,0;0,0.0107,0;0,-0.0107,0;0,0,0" CFM_D_SWIRL=1 CFM_D_FAN=1 CFM_D_FAN_S0=0.21 "$@"; }
+# User 2026-12-31: how far does one proton's disc reach? A held proton and its flow map at three free paths (1.5 is ours, not sourced). The harness needs two bodies, so a tiny electron stands outside the map.
+reach() { n=$1; l=$2; shift 2; go $n CFM_C_SEED=1 CFM_D_FREEZE=1 CFM_D_FIXCOM=0 CFM_D_LOG=833 CFM_D_STEPS=5000 CFM_F_PAIR=pe "CFM_D_AXES=0,0,1;0,0,1" "CFM_D_POS=0,0,0;6.5,0,0" CFM_D_RE=0.05 CFM_D_SWIRL=0.21 CFM_C_LAMBDA=$l "CFM_D_FSELF=proton:0,0,0,0,0,0;electron:0,0,0,0,0,0" CFM_D_MAP=$O/${n}_map.json "$@"; }
+# User 2026-12-31: would the field hold the protons at a gap? The alpha with the protons moved out; h1 is the touching one.
+gap() { n=$1; z=$2; shift 2; held $n 1.5 0.0107 "CFM_D_POS=0,0,-$z;1.5,0,0;-1.5,0,0;0,0,$z" "$@"; }
 # Does what the neutrons do reach the protons' spin? Speed (0.0107 is the free one, 0.05 exaggerated), then distance.
 held q111_h1_r1.5_v0.0107 1.5 0.0107
 held q111_h2_r1.5_v0.05 1.5 0.05
-stack q111_e1_free_stack_fan1_s2 2
+reach q111_m1_lone_p_l1.5 1.5
+reach q111_m2_lone_p_l0.75 0.75
+reach q111_m3_lone_p_l3 3
+gap q111_g1_gap_z2.15 2.15
+gap q111_g2_gap_z2.3 2.3
+gap q111_g3_gap_z2.6 2.6
 held q111_h3_r1.1_v0.0107 1.1 0.0107
 held q111_h4_r1.9_v0.0107 1.9 0.0107
-stack q111_e2_free_stack_fan1_s1 1
-stack q111_e3_free_stack_fan1_s3 3
+lone q111_s1_free_alpha_fan1_s2 2
+lone q111_s2_free_alpha_fan1_s3 3
 echo "ALL DONE $(date)" >> $P
