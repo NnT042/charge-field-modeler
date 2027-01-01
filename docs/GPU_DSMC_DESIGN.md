@@ -8016,6 +8016,40 @@ The lone alpha at radius 6, seed 5 (§15.93), opened at 6456, so the five seeds 
 
 **Conclusion.** More tuning of k will not give a lasting alpha or stack; the push or the hold has to correct itself. Two candidates: (1) a proton spin that is earned instead of fixed by hand (§15.92: intake against output, for which Mathis describes a balance but gives no number). That would set the strength without tuning, but by itself it does not react to how fast the neutrons go, unless the charge a proton takes in carries their whirl back to it; this can be measured first on held bodies, by making the neutrons circle at different set speeds and reading the spin that reaches the protons. (2) An inward hold that grows as the neutrons move out. Nothing in the held maps shows one between r 1.5 and 2.
 
+### 15.96 A proton spin that is earned (2026-12-31)
+
+**Why.** The sprinkler push was a number picked by hand (k 0.21), and §15.95 shows that no single number holds both alphas of a stack. Here the push comes from the proton's own spin, and the spin from what goes in and out.
+
+**What pays for the spin.** Looked up in runs already made (tc110/wind.py, held alphas):
+- What the protons throw out sideways costs 7060 to 7150 of spin per tu at k 1, density 8000 (about 640 at k 0.21, density 3400).
+- The photons' own spin brings in nothing measurable (0.00 to 0.03). Our photons are so small against the proton that even perfectly sorted ones could not bring more than a few units. The neighbour's whirl gives back 2 % at most.
+- So with angular momentum alone the proton would stop, and the sprinkler with it. The supply has to come from the stream itself. Mathis: charge blown through a nucleus turns it like wind turns a fan, "the incoming charge (current) is the cause of the spin" (solidlight.pdf); in a weak field the nucleus spins down (pauli.pdf); the feedback runs up to a maximum and stabilizes (pole.pdf). He gives no number.
+
+**Rule** (`CFM_D_FAN=g`, default 0 = off; harness only, `DsmcEngine::swirl_scale` carries the spin to the shader). Each proton has a spin s (equatorial surface speed in c) that sets its own sprinkler, k = s:
+
+I ds/dt = g R W + T,   I = 2/5 M R^2
+
+W = the axial momentum per tu that the incoming photons bring through its two halves, each half counted toward the body; T = the measured axial torque (what the thrown-out photons take away, and any whirl that comes back in). s stays within 0 to 1. Answer time I / 3070 = about 390 tu for light bodies at density 3400.
+
+**The size comes out by itself.** With g = 1, all of the stream's momentum turned sideways at the rim, the most a fan can do, the held runs give these balance pushes:
+
+| held run | push kept up (mean of the protons) |
+|---|---|
+| lone alpha, density 8000, neutrons at r 1.0 / 1.5 / 2.0 / 3.0 | 0.216 / 0.210 / 0.214 / 0.214 |
+| lone alpha, density 3400 (4 protons, 2 runs) | 0.207 |
+| stack d 2.3: outer protons / facing protons | 0.207 / 0.201 |
+
+That is the 0.18 to 0.24 that §15.92 found by hand as the window in which an alpha holds, and it does not depend on the density. Mind what it rests on: g = 1 is an upper limit, not a derived value. A fan that catches the stream evenly over its disc would turn it at 2/3 of the rim on average and keep up 0.14, and 0.16 already let the alpha open. And the photons do not get the matching counter-turn, so angular momentum is not conserved in this rule. In a closed account a spinning body in a field without a whirl of its own cannot keep up a net whirl at all; the rule stands in for a supply that Mathis describes but this field does not carry. Mathis also has the proton's outer spin at c (bottom.pdf), where this one settles at a fifth of that.
+
+**Does it correct itself?** Hardly, by the same table: whether the neutrons circle at 1.0 or 3.0 changes a proton's balance by 1 to 3 %. The sign is the wanted one (neutrons closer in, a little more push), but L goes as the third power of the push, so 3 % is about 10 % in L, while the runs of §15.95 wandered by 25 %.
+
+**Checks (cfm97).** Off: the 131 lines of a short held run are the same as with cfm96. On, with the spin inertia made small (3e3): s goes from 0.3125 to 0.19 to 0.22 within 3 tu and stays there. Second new knob, `CFM_D_DRIVE=v` (held runs): the neutrons are carried round the axis at a set speed; prints their sideways and inward force and the protons' stream and spin torque.
+
+**Set for the night (tc111/q111e.sh, ESTELLE, from 02:00 on 2027-01-01, only once the PC is idle).** Four held alphas with carried neutrons (r 1.5 at 0.0107 and 0.05, then r 1.1 and 1.9 at 0.0107) and three free stacks with the earned spin, seeds 2, 1, 3, starting spin 0.21. Written down beforehand:
+- Speed of the neutrons: no effect on the protons' stream or spin torque beyond 2 %, even at 0.05.
+- Spin of the protons in the free stacks: about 0.207 outside, 0.200 for the facing ones, steady within 0.01 while the alphas are whole.
+- Lives between 1500 and 4500 tu like the fixed pushes of 0.19 to 0.21, so no lasting hold. If two of the three stay whole for 6000 tu, this is wrong and the small correction is enough.
+
 ## 12. Out of scope for this step
 
 Moving or rotating bodies (atom-mode coupling), the Godot live view, >44M photons,

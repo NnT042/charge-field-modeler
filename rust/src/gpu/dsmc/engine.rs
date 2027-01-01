@@ -597,6 +597,9 @@ pub struct DsmcEngine {
     pub shell_bodies: Vec<crate::baryon_shells::ShellBody>,
     /// Doc §15.11: photons currently held in each body's tank.
     pub held: Vec<i64>,
+    /// Doc §15.96: each body's own factor on the sprinkler (`maze_swirl`), 1 by
+    /// default; the harness sets it to the proton's earned spin.
+    pub swirl_scale: Vec<f64>,
     shells_buf: wgpu::Buffer,
     ballkeys_buf: wgpu::Buffer,
 
@@ -761,6 +764,7 @@ impl DsmcEngine {
             gather_params_buf,
             sorter,
             held: vec![0; n_bodies.max(1)],
+            swirl_scale: vec![1.0; n_bodies.max(1)],
             shell_bodies,
             shells_buf,
             ballkeys_buf,
@@ -1082,7 +1086,7 @@ impl DsmcEngine {
             data[b * BALLKEY_STRIDE + 6][3] = if body.lepton { 1.0 } else { n_copies as f32 };
             // Doc §15.92: keyframe 0's velocity.w = sprinkler speed (factor x
             // the outer spin's signed equatorial surface speed; 0 = off).
-            data[b * BALLKEY_STRIDE + 2][3] = if body.lepton { 0.0 } else { (self.config.rough.maze_swirl * body.signs[3] * body.speeds[3]) as f32 };
+            data[b * BALLKEY_STRIDE + 2][3] = if body.lepton { 0.0 } else { (self.config.rough.maze_swirl * self.swirl_scale.get(b).copied().unwrap_or(1.0) * body.signs[3] * body.speeds[3]) as f32 };
             let lv = body.unresolved_levels();
             let th9 = body.angles[0].rem_euclid(std::f64::consts::TAU);
             data[b * BALLKEY_STRIDE + 36] = [lv.len() as f32, body.photon_radius() as f32, th9 as f32, body.rate(0) as f32];

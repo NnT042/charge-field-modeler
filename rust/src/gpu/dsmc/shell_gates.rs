@@ -2216,6 +2216,17 @@ fn far_line(far: &[i64], time: f64) -> String {
     out
 }
 
+/// Doc §15.96: carries every neutron `d` (arc length) round the z axis on its
+/// own circle.
+fn carry(x: &mut [DVec3], classes: &[&str], d: f64) {
+    for (p, _) in x.iter_mut().zip(classes).filter(|(_, c)| **c == "neutron") {
+        let r = p.truncate().length();
+        if r > 1e-9 {
+            *p = glam::DQuat::from_rotation_z(d / r) * *p;
+        }
+    }
+}
+
 fn src_tab(t: &Totals, b: usize, time: f64) -> SrcTab {
     let s = super::gpu_types::TALLY_SCALE * time;
     let v = |x: &[i64]| DVec3::new(x[0] as f64, x[1] as f64, x[2] as f64) / s;
@@ -2933,8 +2944,47 @@ fn report_deuteron() {
     let rad: Vec<f64> = is_e.iter().map(|&e| if e { r_e } else { contact / 2.0 }).collect();
     let m_tot: f64 = m_b.iter().sum();
     let mut engine = make(&x, &classes, &ors);
+    // Doc §15.96 earned spin (off by default): CFM_D_FAN = g > 0 makes each
+    // proton's outer spin s (equatorial surface speed in c, 0..1) a running
+    // number that sets its sprinkler (CFM_D_SWIRL x s, so use SWIRL=1). The
+    // incoming charge turns the proton like wind a fan (Mathis solidlight.pdf,
+    // "the incoming charge (current) is the cause of the spin"); what it throws
+    // out sideways takes spin away:
+    //   I ds/dt = g R W + (measured axial torque of the photons)
+    // W = axial momentum per tu brought in through the two halves, each counted
+    // toward the body. g = 1: all of it turned sideways at the rim (R = 1), the
+    // most a fan can do; g itself is not sourced, and the photons are not given
+    // the matching counter-turn. CFM_D_FAN_S0 = spin at the start,
+    // CFM_D_FAN_I = spin inertia (default 2/5 M). The gyro part (LSPIN) is left alone.
+    let fan: f64 = env("CFM_D_FAN", "0").parse().unwrap();
+    let fan_i: f64 = env("CFM_D_FAN_I", &format!("{}", 0.4 * mass)).parse().unwrap();
+    let is_p: Vec<bool> = classes.iter().map(|c| *c == "proton").collect();
+    let mut spin_s: Vec<f64> = vec![env("CFM_D_FAN_S0", "0.3125").parse().unwrap(); n];
+    if fan > 0.0 {
+        assert!(engine.config.rough.maze_swirl > 0.0, "CFM_D_FAN needs CFM_D_SWIRL (1)");
+        for b in (0..n).filter(|&b| is_p[b]) {
+            engine.swirl_scale[b] = spin_s[b];
+        }
+        println!("earned spin: fan {fan}, start {}, spin inertia {fan_i:e}", spin_s[0]);
+    }
+    // Per body: stream W and axial torque of this log interval.
+    let mut fan_w = vec![0.0f64; n];
+    let mut fan_t = vec![0.0f64; n];
+    // Doc §15.96 CFM_D_DRIVE = v (held runs only): the neutrons are carried round
+    // the z axis at this speed on their starting circle, to see what their
+    // motion changes. Prints each neutron's mean sideways and inward force.
+    let drive: f64 = env("CFM_D_DRIVE", "0").parse().unwrap();
+    let mut drive_f = vec![(0.0f64, 0.0f64); n];
+    if drive != 0.0 {
+        assert!(freeze, "CFM_D_DRIVE needs CFM_D_FREEZE=1");
+        println!("neutrons carried round the axis at {drive}");
+    }
     engine.set_body_poses(&ctx, &x, Some(&q));
     for _ in 0..fix {
+        if drive != 0.0 {
+            carry(&mut x, &classes, drive * dt);
+            engine.set_body_poses(&ctx, &x, Some(&q));
+        }
         engine.step_flux(&ctx);
     }
     let mut win = vec![DVec3::ZERO; n];
@@ -3060,6 +3110,27 @@ fn report_deuteron() {
             }
             orb[b] += (x[b] - cen_orb).cross(j).z;
             win[b] += j;
+            if fan > 0.0 || drive != 0.0 {
+                let a = q[b] * DVec3::Z;
+                let tq = DVec3::new(t.sh_torque[b][0], t.sh_torque[b][1], t.sh_torque[b][2]).dot(a);
+                let mut w = 0.0;
+                for c in 0..(n + 1) * 4 {
+                    let i = (b * SRC_CATS + c) * 6;
+                    let p = DVec3::new(t.src_in[i] as f64, t.src_in[i + 1] as f64, t.src_in[i + 2] as f64).dot(a) / super::gpu_types::TALLY_SCALE;
+                    w += if c & 2 != 0 { -p } else { p };
+                }
+                fan_w[b] += w;
+                fan_t[b] += tq;
+                if fan > 0.0 && is_p[b] {
+                    spin_s[b] = (spin_s[b] + (fan * w + tq) / fan_i).clamp(0.0, 1.0);
+                    engine.swirl_scale[b] = spin_s[b];
+                }
+                if drive != 0.0 && is_n[b] {
+                    let u = DVec3::new(x[b].x, x[b].y, 0.0).normalize_or_zero();
+                    drive_f[b].0 += j.dot(DVec3::Z.cross(u));
+                    drive_f[b].1 -= j.dot(u);
+                }
+            }
             caps[b] += t.feed[b].iter().sum::<i64>();
             if !freeze {
                 let vb = v[b];
@@ -3067,6 +3138,9 @@ fn report_deuteron() {
                 x[b] += v[b] * dt;
             }
             fsum[b] += j;
+        }
+        if drive != 0.0 {
+            carry(&mut x, &classes, drive * dt);
         }
         if contact > 0.0 {
             let mut contacts_now = 0;
@@ -3352,6 +3426,14 @@ fn report_deuteron() {
                 }
                 orb = vec![0.0; n];
             }
+            if fan > 0.0 || drive != 0.0 {
+                line += " | spin, stream in, spin torque";
+                for b in (0..n).filter(|&b| is_p[b]) {
+                    line += &format!(" {:.4} {:.0} {:+.0}", if fan > 0.0 { spin_s[b] } else { engine.config.rough.maze_swirl }, fan_w[b] / tw, fan_t[b] / tw);
+                }
+                fan_w = vec![0.0; n];
+                fan_t = vec![0.0; n];
+            }
             line += &format!(" | contact steps {n_contacts}");
             line += " | captures/time";
             for b in 0..n {
@@ -3389,6 +3471,12 @@ fn report_deuteron() {
         let head = format!("\"layout\":\"{pair}\",\"sep\":{sep0},\"lambda\":{lambda},\"n_a\":{n_a},\"phi\":{phi},\"r_d\":{r_d},\"hole\":{d_hole},\"pipe\":\"{}\",\"lane\":{}", env("CFM_D_PIPE", ""), env("CFM_D_PIPE_LANE", "0"));
         let bl: Vec<(String, DVec3, DVec3)> = (0..n).map(|b| (classes[b].to_string(), x[b], q[b] * DVec3::Z)).collect();
         m.write(&map_out, &head, n_a, &bl);
+    }
+    if drive != 0.0 {
+        for b in (0..n).filter(|&b| is_n[b]) {
+            let tm = steps_done.max(1) as f64 * dt;
+            println!("carried neutron {b}: r {:.2} speed {drive}: sideways force {:+.1}, inward {:+.1}", x[b].truncate().length(), drive_f[b].0 / tm, drive_f[b].1 / tm);
+        }
     }
     // Doc §15.21 screen summary: mean interaction force per body over the
     // run, its component toward the cluster centre (+ = compressive), and
